@@ -23,6 +23,7 @@
                 <li>
                     <div>
                         <a href="{{ path('statistics.display') }}" class="btn btn-default navbar-btn">Home</a>
+                        <a href="{{ path('about.display') }}" class="btn btn-default navbar-btn">About us</a>
                     </div>
                 </li>
             </ul>
@@ -34,12 +35,12 @@
     {% block body %}{% endblock %}
 </div>
 
-<footer class="navbar navbar-inverse navbar-fixed-bottom">
-    <div class="navbar-inner">
+<hr/>
+<footer>
         <div class="container">
+            <p class="text-muted">ValoPerf was created under Riot Games "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
             <p class="text-muted">Release: {{ application_version_number }}</p>
         </div>
-    </div>
 </footer>
 </body>
 </html>
