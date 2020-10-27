@@ -2,4 +2,23 @@
 
 {% block body %}
     {{ form(form) }}
+
+    {% if statistics is defined %}
+        <table class="table">
+            <tbody>
+                <tr>
+                    <td>Kill average</td>
+                    <td>{{ statistics.killAverage }}</td>
+                </tr>
+                <tr>
+                    <td>Death average</td>
+                    <td>{{ statistics.deathAverage }}</td>
+                </tr>
+                <tr>
+                    <td>Assist average</td>
+                    <td>{{ statistics.assistAverage }}</td>
+                </tr>
+            </tbody>
+        </table>
+    {% endif %}
 {% endblock %}

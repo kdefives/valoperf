@@ -23,6 +23,9 @@ class StatsController extends AbstractController
      */
     public function display(Request $request) : Response
     {
+        /**
+         * @var Statistics $stats
+         */
         $stats = new Statistics();
 
         $form = $this->createForm(StatisticsType::class, $stats);
@@ -31,9 +34,16 @@ class StatsController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid())
         {
+            // Fill job from data form
+            $stats = $form->getData();
+
+            // Calculate player statistics
+            $stats->calculateStats();
+
             // Display form
             return $this->render('statistics/display.html.twig', [
                 'form' => $form->createView(),
+                'statistics' => $stats
             ]);
         }
 
