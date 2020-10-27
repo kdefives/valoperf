@@ -1,0 +1,3 @@
+FROM mariadb:10.2.34
+
+#EXPOSE 3306

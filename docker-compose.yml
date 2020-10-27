@@ -1,0 +1,64 @@
+version: '3.7'
+
+services:
+  database-valoperf:
+    #build:
+      #context: ./database
+    image: mariadb:10.2.34
+    environment:
+      - MYSQL_ROOT_PASSWORD=${DATABASE_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${DATABASE_NAME}
+      - MYSQL_USER=${DATABASE_USER}
+      - MYSQL_PASSWORD=${DATABASE_PASSWORD}
+    ports:
+      - "60901:3306"
+    networks:
+      - decathlon
+      - adminer_database
+
+  php-fpm-valoperf:
+    build:
+      context: .
+      dockerfile: ./docker/php-fpm/Dockerfile
+      target: php-fpm
+    depends_on:
+      - database-valoperf
+    environment:
+      - APP_ENV=${APP_ENV}
+      - APP_SECRET=${APP_SECRET}
+      #- DATABASE_URL=mysql://${DATABASE_USER}:${DATABASE_PASSWORD}@database:3306/${DATABASE_NAME}?serverVersion=5.7
+    volumes:
+      - ./app:/var/www
+    networks:
+      - decathlon
+
+  nginx-valoperf:
+    build:
+      context: .
+      dockerfile: ./docker/nginx/Dockerfile
+    volumes:
+      - ./app:/var/www
+      - ./docker/nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./docker/nginx/sites/:/etc/nginx/sites-available
+      - ./docker/nginx/conf.d/:/etc/nginx/conf.d
+      - ./docker/logs:/var/log
+    depends_on:
+      - php-fpm-valoperf
+    ports:
+      - "80:80"
+    networks:
+      - decathlon
+      - adminer_database
+
+  adminer:
+    image: adminer
+    networks:
+      - adminer_database
+    ports:
+      - "8080:8080"
+
+
+networks:
+  adminer_database:
+    external: true
+  decathlon:
