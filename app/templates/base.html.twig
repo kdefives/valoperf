@@ -15,7 +15,7 @@
 <nav class="navbar navbar-default">
     <div class="container-fluid">
         <div class="navbar-header">
-            <a class="navbar-brand" href="#">ValoPerf - Analyze your performances in Valorant</a>
+            <a class="navbar-brand" href="{{ path('statistics.display') }}">ValoPerf - Analyze your performances in Valorant</a>
         </div>
 
         <div class="collapse navbar-collapse">
@@ -36,9 +36,9 @@
 </div>
 
 <hr/>
-<footer>
+<footer class="footer mt-auto py-3">
         <div class="container">
-            <p class="text-muted">ValoPerf was created under Riot Games "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+            <p class="text-muted"><a href="{{ path('privacyPolicy.display') }}">Privacy policy and legal mentions</a></p>
             <p class="text-muted">Release: {{ application_version_number }}</p>
         </div>
 </footer>

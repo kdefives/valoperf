@@ -22,4 +22,15 @@ class DefaultController extends AbstractController
     {
         return $this->render('about/display.html.twig');
     }
+
+    /**
+     *
+     * @Route("/privacy-policy", name="privacyPolicy.display", methods={"GET"})
+     *
+     * @return Response
+     */
+    public function displayPrivacyPolicy() : Response
+    {
+        return $this->render('privacyPolicy/display.html.twig');
+    }
 }
