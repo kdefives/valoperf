@@ -4,6 +4,8 @@ namespace App\Controller;
 
 use App\Form\StatisticsType;
 use App\Model\Statistics;
+use App\Service\RiotApiService;
+use GuzzleHttp\Exception\GuzzleException;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -19,13 +21,13 @@ class StatsController extends AbstractController
      *
      * @Route("/", name="statistics.display", methods={"GET","POST"})
      *
+     * @param Request $request
+     * @param RiotApiService $riotApiService
      * @return Response
+     * @throws GuzzleException
      */
-    public function display(Request $request) : Response
+    public function display(Request $request, RiotApiService $riotApiService) : Response
     {
-        /**
-         * @var Statistics $stats
-         */
         $stats = new Statistics();
 
         $form = $this->createForm(StatisticsType::class, $stats);
@@ -34,6 +36,9 @@ class StatsController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid())
         {
+            // @TODO: Continue the logic...
+            $riotApiService->getValorantAgents();
+
             // Fill job from data form
             $stats = $form->getData();
 

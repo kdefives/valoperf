@@ -5,6 +5,10 @@
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
     locale: 'en'
+    riot_api_url: '%env(resolve:RIOT_API_URL)%'
+    riot_api_key: '%env(resolve:RIOT_API_KEY)%'
+    cache_path: '%env(resolve:CACHE_PATH)%'
+    cache_default_lifetime: '%env(resolve:CACHE_DEFAULT_LIFETIME)%'
 
 services:
     # default configuration for services in *this* file
