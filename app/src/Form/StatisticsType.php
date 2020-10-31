@@ -20,7 +20,7 @@ class StatisticsType extends AbstractType
                 'choices' => Statistics::SEARCH_PERIOD
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Show own stats using Riot Sign On'
+                'label' => 'Show my stats using Riot Sign On'
             ])
         ;
     }
