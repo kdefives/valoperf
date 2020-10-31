@@ -16,20 +16,11 @@ class StatisticsType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder
-            ->add('username', null, [
-                'required'   => true,
-                'attr' => [
-                    'placeholder' => 'G2Mixwell#1234'
-                ]
-            ])
-            ->add('region', ChoiceType::class, [
-                'choices' => Statistics::REGIONS
-            ])
-            ->add('searchTimeline', ChoiceType::class, [
-                'choices' => Statistics::SEARCH_TIMELINE
+            ->add('searchPeriod', ChoiceType::class, [
+                'choices' => Statistics::SEARCH_PERIOD
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Show statistics'
+                'label' => 'Show own stats using Riot Sign On'
             ])
         ;
     }

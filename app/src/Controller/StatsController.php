@@ -37,7 +37,7 @@ class StatsController extends AbstractController
         if ($form->isSubmitted() && $form->isValid())
         {
             // @TODO: Continue the logic...
-            $riotApiService->getValorantAgents();
+            //$riotApiService->getValorantAgents();
 
             // Fill job from data form
             $stats = $form->getData();

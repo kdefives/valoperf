@@ -7,21 +7,9 @@ namespace App\Model;
 class Statistics
 {
     /**
-     * List of Valorant available regions
+     * Representation (in number of day) of search time to search statistics
      */
-    const REGIONS = array(
-        'AP' => 'AP',
-        'BR' => 'BR',
-        'EU' => 'EU',
-        'KR' => 'KR',
-        'LATAM' => 'LATAM',
-        'NA' => 'NA'
-    );
-
-    /**
-     * Representation (in number of day) of search time to serch statistics
-     */
-    const SEARCH_TIMELINE = array(
+    const SEARCH_PERIOD = array(
         'Since 1 week' => 7, //day
         'Since 1 month' => 30, //day
         'Since 3 month' => 90, //day
@@ -30,25 +18,11 @@ class Statistics
     );
 
     /**
-     * @var string $username
-     *
-     * Riot tag id (ie. wit#1234) used to display statistics
-     */
-    private $username;
-
-    /**
-     * @var string $region
-     *
-     * Riot region used to displayed statistics
-     */
-    private $region;
-
-    /**
-     * @var int $searchTimeline
+     * @var int $searchPeriod
      *
      * Timeline used to search statistics in the past (ie. last 1 weeks, last 1 one month...)
      */
-    private $searchTimeline;
+    private $searchPeriod;
 
     /**
      * @var float $killAverage
@@ -72,51 +46,19 @@ class Statistics
     private $assistAverage;
 
     /**
-     * @return string
-     */
-    public function getUsername(): string
-    {
-        return $this->username;
-    }
-
-    /**
-     * @param string $username
-     */
-    public function setUsername(string $username): void
-    {
-        $this->username = $username;
-    }
-
-    /**
-     * @return string
-     */
-    public function getRegion(): string
-    {
-        return $this->region;
-    }
-
-    /**
-     * @param string $region
-     */
-    public function setRegion(string $region): void
-    {
-        $this->region = $region;
-    }
-
-    /**
      * @return int
      */
-    public function getSearchTimeline(): int
+    public function getSearchPeriod(): int
     {
-        return $this->searchTimeline;
+        return $this->searchPeriod;
     }
 
     /**
-     * @param int $searchTimeline
+     * @param int $searchPeriod
      */
-    public function setSearchTimeline(int $searchTimeline): void
+    public function setSearchPeriod(int $searchPeriod): void
     {
-        $this->searchTimeline = $searchTimeline;
+        $this->searchPeriod = $searchPeriod;
     }
 
     /**

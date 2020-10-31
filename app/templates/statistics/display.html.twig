@@ -7,7 +7,11 @@
     <p>The idea behind ValoPerf is to give you more visibility about your progression in term of skill.</p>
 
     <h3>How to use ValoPerf?</h3>
-    <p>Just fill the form below with your Valorant game ID, select your region and click on "Show statistics" button to display your game statistics.</p>
+    <ol>
+        <li>Select the period that you want to analyze</li>
+        <li>Click on the button below the form to display you statistics.</li>
+        <li>ValoPerf will ask you to connect to the Riot Sign On. It is a mandatory step required by Riot to get your game statistics. Keep cool, Valoperf do not save any personal data, your data stay your and will never be shared unless we ask you explicit authorization.</li>
+    </ol>
 
     <hr/>
 
@@ -16,19 +20,63 @@
     {% if statistics is defined %}
         <hr/>
         <h3>Statistics</h3>
+        <h5>Player: Wit#1234 - Region: Europe</h5>
         <table class="table">
             <tbody>
+                <th>
+                    <td>Use rate</td>
+                    <td>Win rate</td>
+                    <td>Average K/D/A</td>
+                    <td>Average score</td>
+                    <td>Average usage ability 1 per round</td>
+                    <td>Average usage ability 2 per round</td>
+                    <td>Average usage ultimate per round</td>
+                    <td>Average damage per round</td>
+                    <td>Headshot rate</td>
+                    <td>Bodyshot rate</td>
+                    <td>Legshot rate</td>
+                </th>
                 <tr>
-                    <td>Kill average</td>
-                    <td>{{ statistics.killAverage }}</td>
+                    <td>All</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>10/7/8</td>
+                    <td>300</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td>160</td>
+                    <td>20%</td>
+                    <td>60%</td>
+                    <td>20%</td>
                 </tr>
                 <tr>
-                    <td>Death average</td>
-                    <td>{{ statistics.deathAverage }}</td>
+                    <td>Sage</td>
+                    <td>50%</td>
+                    <td>50%</td>
+                    <td>10/7/8</td>
+                    <td>300</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>0.3</td>
+                    <td>160</td>
+                    <td>20%</td>
+                    <td>60%</td>
+                    <td>20%</td>
                 </tr>
                 <tr>
-                    <td>Assist average</td>
-                    <td>{{ statistics.assistAverage }}</td>
+                    <td>Omen</td>
+                    <td>50%</td>
+                    <td>50%</td>
+                    <td>10/7/8</td>
+                    <td>300</td>
+                    <td>2</td>
+                    <td>2</td>
+                    <td>0.3</td>
+                    <td>160</td>
+                    <td>20%</td>
+                    <td>60%</td>
+                    <td>20%</td>
                 </tr>
             </tbody>
         </table>
