@@ -36,8 +36,8 @@ class StatsController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid())
         {
-            // @TODO: Continue the logic...
-            //$riotApiService->getValorantAgents();
+            // Get valorant agents from Riot API
+            $valorantAgents = $riotApiService->getValorantAgents();
 
             // Fill job from data form
             $stats = $form->getData();
@@ -48,7 +48,8 @@ class StatsController extends AbstractController
             // Display form
             return $this->render('statistics/display.html.twig', [
                 'form' => $form->createView(),
-                'statistics' => $stats
+                'statistics' => $stats,
+                'agentsCollection' => $valorantAgents
             ]);
         }
 

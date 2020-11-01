@@ -4,7 +4,9 @@
 namespace App\Service;
 
 
+use App\Dto\ContentDto;
 use Doctrine\Common\Cache\FilesystemCache;
+use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
 use GuzzleHttp\HandlerStack;
@@ -12,7 +14,7 @@ use Kevinrob\GuzzleCache\CacheMiddleware;
 use Kevinrob\GuzzleCache\Storage\DoctrineCacheStorage;
 use Kevinrob\GuzzleCache\Strategy\GreedyCacheStrategy;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
-use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Serializer\SerializerInterface;
 
 /**
  * Class RiotApiService to call API
@@ -26,11 +28,19 @@ class RiotApiService
     private $httpClient;
 
     /**
+     * @var SerializerInterface $serializer
+     */
+    private $serializer;
+
+    /**
      * RiotApiService constructor.
      * @param ParameterBagInterface $params
      */
-    public function __construct(ParameterBagInterface $params)
+    public function __construct(ParameterBagInterface $params, SerializerInterface $serializer)
     {
+        $this->serializer = $serializer;
+
+        //// Initialize greedy cache for Riot API valorant
         // Create a HandlerStack
         $stack = HandlerStack::create();
 
@@ -60,22 +70,29 @@ class RiotApiService
     }
 
     /**
-     * @return array
+     * @return Collection
      * @throws GuzzleException
      */
-    public function getValorantAgents() :array
+    public function getValorantAgents() : Collection
     {
         try {
-            $apiRequest = $this->httpClient->request(
-                Request::METHOD_GET,
-                '/val/content/v1/contents'
-            );
+            //@TODO: Mocked for the moment until we got Riot API key
+            //$apiRequest = $this->httpClient->request(
+            //    Request::METHOD_GET,
+            //    '/val/content/v1/contents'
+            //);
+            //$content = json_decode((string)$apiRequest->getBody());
 
+            //@TODO: This line will have to be removed when got Riot API key
+            $jsonResult = file_get_contents('/var/www/examples/valorantContentResult.json');
 
-            $content = json_decode((string)$apiRequest->getBody());
-            //dd($content);
+            // Deserialize
+            /**
+             * @var ContentDto $contentDto
+             */
+            $contentDto = $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
 
-            return array();
+            return $contentDto->getCharacters();
 
         } catch (GuzzleException $e) {
             throw $e;
