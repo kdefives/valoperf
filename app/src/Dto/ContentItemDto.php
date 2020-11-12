@@ -3,7 +3,10 @@
 
 namespace App\Dto;
 
-
+/**
+ * Class ContentItemDto
+ * @package App\Dto
+ */
 class ContentItemDto
 {
     /**

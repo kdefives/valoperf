@@ -43,6 +43,9 @@ class StatsController extends AbstractController
             $stats = $form->getData();
 
             // Calculate player statistics
+            $valorantMatches = $riotApiService->getMatches();
+            //dd($valorantMatches);
+
             $stats->calculateStats();
 
             // Display form

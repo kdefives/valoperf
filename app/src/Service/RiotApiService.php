@@ -5,7 +5,9 @@ namespace App\Service;
 
 
 use App\Dto\ContentDto;
+use App\Dto\MatchDto;
 use Doctrine\Common\Cache\FilesystemCache;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -67,6 +69,17 @@ class RiotApiService
             ],
             'base_uri' => $params->get('riot_api_url'),
         ]);
+    }
+
+    public function getMatches() : Collection
+    {
+        //@TODO: This line will have to be removed when got Riot API key
+        $jsonResult = file_get_contents('/var/www/examples/valorantMatchResult.json');
+
+        //@TODO: Create DTO and unserialiaed here...
+        $matches = new ArrayCollection();
+        $matches[] = $this->serializer->deserialize($jsonResult, MatchDto::class, 'json');
+        return $matches;
     }
 
     /**
