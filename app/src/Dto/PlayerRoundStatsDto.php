@@ -3,13 +3,15 @@
 
 namespace App\Dto;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+
 /**
  * Class PlayerRoundStatsDto
  * @package App\Dto
  */
 class PlayerRoundStatsDto
 {
-    //@TODO : Continue to add attributes (kills, damage, economy and ability)
 
     /**
      * @var string $puuid
@@ -17,9 +19,38 @@ class PlayerRoundStatsDto
     private $puuid;
 
     /**
+     * @var Collection<KillDto> $kills
+     */
+    private $kills;
+
+    /**
+     * @var Collection<DamageDto> $damage;
+     */
+    private $damage;
+
+    /**
      * @var int $score
      */
     private $score;
+
+    /**
+     * @var EconomyDto $economy
+     */
+    private $economy;
+
+    /**
+     * @var AbilityDto $ability
+     */
+    private $ability;
+
+    /**
+     * PlayerRoundStatsDto constructor.
+     */
+    public function __construct()
+    {
+        $this->kills = new ArrayCollection();
+        $this->damage = new ArrayCollection();
+    }
 
     /**
      * @return string
@@ -53,5 +84,83 @@ class PlayerRoundStatsDto
         $this->score = $score;
     }
 
+    /**
+     * @return Collection
+     */
+    public function getKills(): Collection
+    {
+        return $this->kills;
+    }
 
+    /**
+     * @param KillDto $kill
+     */
+    public function addKill(KillDto $kill): void
+    {
+        $this->kills[] = $kill;
+    }
+
+    /**
+     * @param KillDto $kill
+     */
+    public function removeKill(KillDto $kill): void
+    {
+        $this->kills->removeElement($kill);
+    }
+
+    /**
+     * @return Collection
+     */
+    public function getDamage(): Collection
+    {
+        return $this->damage;
+    }
+
+    /**
+     * @param DamageDto $damage
+     */
+    public function addDamage(DamageDto $damage): void
+    {
+        $this->damage[] = $damage;
+    }
+
+    /**
+     * @param DamageDto $damage
+     */
+    public function removeDamage(DamageDto $damage): void
+    {
+        $this->damage->removeElement($damage);
+    }
+
+    /**
+     * @return EconomyDto
+     */
+    public function getEconomy(): EconomyDto
+    {
+        return $this->economy;
+    }
+
+    /**
+     * @param EconomyDto $economy
+     */
+    public function setEconomy(EconomyDto $economy): void
+    {
+        $this->economy = $economy;
+    }
+
+    /**
+     * @return AbilityDto
+     */
+    public function getAbility(): AbilityDto
+    {
+        return $this->ability;
+    }
+
+    /**
+     * @param AbilityDto $ability
+     */
+    public function setAbility(AbilityDto $ability): void
+    {
+        $this->ability = $ability;
+    }
 }
