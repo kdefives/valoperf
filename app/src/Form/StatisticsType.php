@@ -3,11 +3,9 @@
 namespace App\Form;
 
 use App\Model\Statistics;
-use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
-use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
@@ -20,7 +18,7 @@ class StatisticsType extends AbstractType
                 'choices' => Statistics::SEARCH_PERIOD
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Show my stats using Riot Sign On'
+                'label' => 'Show stats »'
             ])
         ;
     }

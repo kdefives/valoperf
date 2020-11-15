@@ -19,7 +19,7 @@ class StatsController extends AbstractController
 {
     /**
      *
-     * @Route("/", name="statistics.display", methods={"GET","POST"})
+     * @Route("/statistics", name="statistics.display", methods={"GET","POST"})
      *
      * @param Request $request
      * @param RiotApiService $riotApiService
