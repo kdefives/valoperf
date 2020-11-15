@@ -37,13 +37,14 @@ class StatsController extends AbstractController
         if ($form->isSubmitted() && $form->isValid())
         {
             // Get valorant agents from Riot API
-            $valorantAgents = $riotApiService->getValorantAgents();
+            $valorantAgents = "";
+            //$valorantAgents = $riotApiService->getValorantAgents();
 
             // Fill job from data form
             $stats = $form->getData();
 
             // Calculate player statistics
-            $valorantMatches = $riotApiService->getMatches();
+            //$valorantMatches = $riotApiService->getMatches();
             //dd($valorantMatches);
 
             $stats->calculateStats();
