@@ -25,4 +25,19 @@ class FinderController extends AbstractController
     {
         return $this->render('finder/display.html.twig');
     }
+
+    /**
+     *
+     * @Route("/become-player-requester", name="finder.becomePlayerRequest", methods={"GET"})
+     *
+     * @return Response
+     */
+    public function becomePlayerRequesterFinder() : Response
+    {
+        $this->addFlash(
+            'success',
+            'GG! You are now a "Player Requester", other players looking for mates will now be able to contact you!'
+        );
+        return $this->redirectToRoute('finder.display');
+    }
 }

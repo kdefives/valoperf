@@ -1,5 +1,29 @@
 {% extends 'base.html.twig' %}
 {% block body %}
+    <div class="container">
+        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+            <h1 class="h2">Find your mates</h1>
+        </div>
 
+        {# read and display all flash messages #}
+        {% for label, messages in app.flashes %}
+            {% for message in messages %}
+                <div class="alert alert-{{ label }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endfor %}
 
+        <div class="row">
+            <div class="col-md-6">
+                <h2>Looking for a mate</h2>
+                <p>ValoPerf will analyze you game statistics and will provide you a list of teammates who are playing at the same time and with the same skill level as you. For privacy reasons we cannot provide you players Riot tag directly, that is why you can contact this players by private messages to share your Riot ID.</p>
+                <p><a class="btn btn-primary" href="#" role="button">Find my mates »</a></p>            </div>
+            <div class="col-md-6">
+                <h2>Be visible for others players</h2>
+                <p>If you want, you can request to become a "Player Requester". By doing this, you give authorizations to ValoPerf to collect your game statistics so that others players could contact you by private messages. Obviously, you can revoke this authorizations when you want.</p>
+                <p><a class="btn btn-primary float-left" href="{{ path('finder.becomePlayerRequest') }}" role="button">Become a Player Requester »</a></p>
+                <p><a class="btn btn-primary disabled float-right" href="#" role="button">Revoke authorizations »</a></p>            </div>
+        </div>
+    </div>
 {% endblock %}
