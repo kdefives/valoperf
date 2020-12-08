@@ -18,12 +18,50 @@
             <div class="col-md-6">
                 <h2>Looking for a mate</h2>
                 <p>ValoPerf will analyze you game statistics and will provide you a list of teammates who are playing at the same time and with the same skill level as you. For privacy reasons we cannot provide you players Riot tag directly, that is why you can contact this players by private messages to share your Riot ID.</p>
-                <p><a class="btn btn-primary" href="#" role="button">Find my mates »</a></p>            </div>
+                {{ form(form) }}
+            </div>
             <div class="col-md-6">
                 <h2>Be visible for others players</h2>
                 <p>If you want, you can request to become a "Player Requester". By doing this, you give authorizations to ValoPerf to collect your game statistics so that others players could contact you by private messages. Obviously, you can revoke this authorizations when you want.</p>
                 <p><a class="btn btn-primary float-left" href="{{ path('finder.becomePlayerRequest') }}" role="button">Become a Player Requester »</a></p>
-                <p><a class="btn btn-primary disabled float-right" href="#" role="button">Revoke authorizations »</a></p>            </div>
+                <p><a class="btn btn-secondary disabled float-right" href="#" role="button">Revoke authorizations »</a></p>
+            </div>
         </div>
+
+        {% if playerRequesters is not empty %}
+
+            {{ knp_pagination_render(playerRequesters) }}
+
+            <div class="table-responsive">
+                <table class="table table-striped table-sm">
+                    <thead>
+                    <tr>
+                        <td>Username</td>
+                        <td>Rank</td>
+                        <td>Relevance</td>
+                        <td>Main agent 1</td>
+                        <td>Main agent 2</td>
+                        <td>Main agent 3</td>
+                        <td></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                        {% for player in playerRequesters %}
+                            <tr>
+                                <td>{{ player.username|e }}</td>
+                                <td>{{ player.rank|e }}</td>
+                                <td>{{ player.relevance|e }} %</td>
+                                <td>{{ player.mainAgent1|e }}</td>
+                                <td>{{ player.mainAgent2|e }}</td>
+                                <td>{{ player.mainAgent3|e }}</td>
+                                <td><a class="btn btn-secondary btn-sm btn-info" href="#" role="button">Contact player »</a></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {{ knp_pagination_render(playerRequesters) }}
+        {% endif %}
     </div>
 {% endblock %}

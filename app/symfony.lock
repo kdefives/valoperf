@@ -102,6 +102,12 @@
     "kevinrob/guzzle-cache-middleware": {
         "version": "v3.3.1"
     },
+    "knplabs/knp-components": {
+        "version": "v3.0.0"
+    },
+    "knplabs/knp-paginator-bundle": {
+        "version": "v5.4.1"
+    },
     "laminas/laminas-code": {
         "version": "3.4.1"
     },
@@ -378,6 +384,19 @@
     },
     "symfony/string": {
         "version": "v5.1.7"
+    },
+    "symfony/translation": {
+        "version": "3.3",
+        "recipe": {
+            "repo": "github.com/symfony/recipes",
+            "branch": "master",
+            "version": "3.3",
+            "ref": "2ad9d2545bce8ca1a863e50e92141f0b9d87ffcd"
+        },
+        "files": [
+            "config/packages/translation.yaml",
+            "translations/.gitignore"
+        ]
     },
     "symfony/translation-contracts": {
         "version": "v2.3.0"

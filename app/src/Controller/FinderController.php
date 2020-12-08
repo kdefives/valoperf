@@ -4,7 +4,12 @@
 namespace App\Controller;
 
 
+use App\Form\FinderType;
+use App\Model\PlayerRequester;
+use Doctrine\Common\Collections\ArrayCollection;
+use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 
@@ -17,13 +22,56 @@ class FinderController extends AbstractController
 
     /**
      *
-     * @Route("/mate-finder", name="finder.display", methods={"GET"})
+     * @Route("/mate-finder", name="finder.display", methods={"GET","POST"})
      *
+     * @param Request $request
+     * @param PaginatorInterface $paginator
      * @return Response
      */
-    public function displayFinder() : Response
+    public function displayFinder(Request $request, PaginatorInterface $paginator) : Response
     {
-        return $this->render('finder/display.html.twig');
+        $playerRequestersPaginated = '';
+
+        $form = $this->createForm(FinderType::class);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid() || !empty($request->query->get('page')))
+        {
+            $playerRequesters = $this->initPlayerRequesterExampleList();
+            $playerRequestersPaginated = $paginator->paginate(
+                $playerRequesters, // All data to be paginated
+                $request->query->getInt('page', 1), // Current page number, 1 by default if no page number set in URL
+                10 // Number of job per page
+            );
+        }
+
+        return $this->render('finder/display.html.twig', [
+            'form' => $form->createView(),
+            'playerRequesters' => $playerRequestersPaginated
+        ]);
+    }
+
+    /**
+     * @return ArrayCollection<PlayerRequester>
+     */
+    private function initPlayerRequesterExampleList(): ArrayCollection
+    {
+        $list = new ArrayCollection();
+
+        for ($i = 1; $i <= 20; $i++)
+        {
+            $player = new PlayerRequester();
+            $player->setUsername('Player_'.$i);
+            $player->setRank('Radiant');
+            $player->setRelevance(100-$i);
+            $player->setMainAgent1('Omen');
+            $player->setMainAgent2('Brimstone');
+            $player->setMainAgent3('Raze');
+
+            $list->add($player);
+        }
+
+        return $list;
     }
 
     /**
