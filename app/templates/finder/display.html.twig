@@ -5,14 +5,9 @@
             <h1 class="h2">Find your mates</h1>
         </div>
 
-        {# read and display all flash messages #}
-        {% for label, messages in app.flashes %}
-            {% for message in messages %}
-                <div class="alert alert-{{ label }}" role="alert">
-                    {{ message }}
-                </div>
-            {% endfor %}
-        {% endfor %}
+        <div id="become-player-requester-successfully" class="alert alert-success d-none" role="alert">
+            GG! You are now a "Player Requester", other players looking for mates will now be able to contact you!
+        </div>
 
         <div class="row">
             <div class="col-md-6">
@@ -79,8 +74,8 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <div id="mail_confirmation_alert" class="alert alert-danger d-none" role="alert">
-                        Mail confirmation is different from mail.
+                    <div id="mail_confirmation_error" class="alert alert-danger d-none" role="alert">
+                        {# Here error message will be populated by JQuery #}
                     </div>
                     {{ form_start(becomePlayerRequesterForm, {'attr': {'id': 'form_become_player_requester'}}) }}
                     {{ form_end(becomePlayerRequesterForm) }}

@@ -1,17 +1,37 @@
 const $ = require('jquery');
 
-/**
- * This function validate email and email confirmation are same before sending form.
- */
-$('#form_become_player_requester').submit(function( event ) {
+$(document).ready(function() {
+    $('#form_become_player_requester').submit(function (event) {
+        // Disable form submit
+        event.preventDefault();
 
-    const mail = $('#become_player_requester_mail').val();
-    const mail_confirmation = $('#become_player_requester_mailConfirmation').val();
+        // Get inputs from from
+        const formData = new FormData(this);
+        const formUrl = this.action
+        const formMethod = this.method
 
-    if(mail !== mail_confirmation){
-        $('#mail_confirmation_alert').removeClass('d-none');
-        return false;
-    }
+        // process the form
+        $.ajax({
+            type        : formMethod, // define the type of HTTP verb we want to use (POST for our form)
+            url         : formUrl, // the url where we want to POST
+            data        : formData, // our data object
+            dataType    : 'json', // what type of data do we expect back from the server
+            encode          : true,
+            processData: false,
+            contentType: false
+        })
+            // using the done promise callback
+            .done(function(data) {
 
-    //@TODO : Remplacer par une requete ajax qui va tester la validiter du mail
+                if(data.error !== '') // Error detected
+                {
+                    const divMailConfirmationError = $('#mail_confirmation_error');
+                    divMailConfirmationError.html(data.error);
+                    divMailConfirmationError.removeClass('d-none');
+                }else{ // Everything is OK
+                    $('#become-player-requester-successfully').removeClass('d-none');
+                    $('#staticBackdrop').modal('toggle');
+                }
+            });
+    })
 });

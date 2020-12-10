@@ -90,14 +90,33 @@ class FinderController extends AbstractController
      *
      * @Route("/become-player-requester", name="finder.becomePlayerRequest", methods={"POST"})
      *
+     * @param Request $request
      * @return Response
      */
-    public function becomePlayerRequesterFinder() : Response
+    public function becomePlayerRequesterFinder(Request $request) : Response
     {
-        $this->addFlash(
-            'success',
-            'GG! You are now a "Player Requester", other players looking for mates will now be able to contact you!'
-        );
-        return $this->redirectToRoute('finder.display');
+        $becomePlayerRequesterForm = $this->createForm(BecomePlayerRequesterType::class);
+
+        $becomePlayerRequesterForm->handleRequest($request);
+
+        // Check the form is valid and Assert conditions are fullfilled
+        if ($becomePlayerRequesterForm->isSubmitted() && $becomePlayerRequesterForm->isValid())
+        {
+            /**
+             * @var PlayerRequester $playerRequester
+             */
+            $playerRequester = $becomePlayerRequesterForm->getData();
+
+            // Check confirmation mail is same as mail filled
+            if($playerRequester->getMail() !== $playerRequester->getMailConfirmation())
+            {
+                return $this->json(['error' => 'Emails below are different, please check confirmaton mail.']);
+            }
+
+            return $this->json(['error' => '']);
+        }
+
+        //Form not valid
+        return $this->json(['error' => 'The mail is not a valid email address.']);
     }
 }
