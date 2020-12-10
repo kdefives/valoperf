@@ -30,6 +30,7 @@ $(document).ready(function() {
                     divMailConfirmationError.removeClass('d-none');
                 }else{ // Everything is OK
                     $('#become-player-requester-successfully').removeClass('d-none');
+                    $('#button-become-player-requester').prop("disabled", true);
                     $('#staticBackdrop').modal('toggle');
                 }
             });
