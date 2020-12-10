@@ -3,12 +3,28 @@
 
 namespace App\Model;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
 /**
  * Class PlayerRequester
  * @package App\Model
  */
 class PlayerRequester
 {
+    /**
+     * @var string $mail
+     * @Assert\NotBlank
+     * @Assert\Email
+     */
+    private $mail;
+
+    /**
+     * @var string $mailConfirmation
+     * @Assert\NotBlank
+     * @Assert\Email
+     */
+    private $mailConfirmation;
+
     /**
      * @var string $username
      */
@@ -135,5 +151,35 @@ class PlayerRequester
         $this->mainAgent3 = $mainAgent3;
     }
 
+    /**
+     * @return string
+     */
+    public function getMail(): string
+    {
+        return $this->mail;
+    }
 
+    /**
+     * @param string $mail
+     */
+    public function setMail(string $mail): void
+    {
+        $this->mail = $mail;
+    }
+
+    /**
+     * @return string
+     */
+    public function getMailConfirmation(): string
+    {
+        return $this->mailConfirmation;
+    }
+
+    /**
+     * @param string $mailConfirmation
+     */
+    public function setMailConfirmation(string $mailConfirmation): void
+    {
+        $this->mailConfirmation = $mailConfirmation;
+    }
 }

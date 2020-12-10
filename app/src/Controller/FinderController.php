@@ -4,6 +4,7 @@
 namespace App\Controller;
 
 
+use App\Form\BecomePlayerRequesterType;
 use App\Form\FinderType;
 use App\Model\PlayerRequester;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -32,8 +33,18 @@ class FinderController extends AbstractController
     {
         $playerRequestersPaginated = '';
 
+        // Main form for looking for mates
         $form = $this->createForm(FinderType::class);
         $form->handleRequest($request);
+
+        // Secondary form to become a player requester
+        $becomePlayerRequesterForm = $this->createForm(
+            BecomePlayerRequesterType::class,
+            null,
+            [
+                'action' => $this->generateUrl('finder.becomePlayerRequest')
+            ]
+        );
 
         if ($form->isSubmitted() && $form->isValid() || !empty($request->query->get('page')))
         {
@@ -47,6 +58,7 @@ class FinderController extends AbstractController
 
         return $this->render('finder/display.html.twig', [
             'form' => $form->createView(),
+            'becomePlayerRequesterForm' => $becomePlayerRequesterForm->createView(),
             'playerRequesters' => $playerRequestersPaginated
         ]);
     }
@@ -76,7 +88,7 @@ class FinderController extends AbstractController
 
     /**
      *
-     * @Route("/become-player-requester", name="finder.becomePlayerRequest", methods={"GET"})
+     * @Route("/become-player-requester", name="finder.becomePlayerRequest", methods={"POST"})
      *
      * @return Response
      */
