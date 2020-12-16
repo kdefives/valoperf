@@ -10,7 +10,9 @@ RUN chmod +x /usr/bin/wait-for-it
 
 RUN apt-get update \
     && apt-get install -y ssh zip unzip libpq-dev git \
-    && docker-php-ext-install pdo mysqli pdo_mysql
+    && docker-php-ext-install pdo mysqli pdo_mysql \
+    && apt-get install -y nodejs npm \
+    && npm install npm@latest -g
 
 RUN mkdir /root/.composer/
 
@@ -20,9 +22,16 @@ RUN curl https://get.symfony.com/cli/installer | bash && mv /root/.symfony/bin/s
 
 COPY app/ /var/www
 
+RUN chmod -R 777 /var/www
+
+RUN npm install -g yarn
+    #yarn install \
+    #yarn add sass-loader@^9.0.1 node-sass@4.14.1 --only=dev \
+    #yarn add sass-loader@^10.0.0 sass --only=dev
+
 # php-fpm image
 FROM base as php-fpm
 
 EXPOSE 9000
 
-CMD composer install; wait-for-it database-valoperf:3306 -- php bin/console doctrine:migrations:migrate --no-interaction ;  php-fpm
+CMD composer install; yarn install ; yarn add sass-loader@^9.0.1 sass --only=dev ; yarn encore dev ; wait-for-it database-valoperf:3306 -- php bin/console doctrine:migrations:migrate --no-interaction ;  php-fpm
