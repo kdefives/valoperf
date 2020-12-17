@@ -1,6 +1,8 @@
 const $ = require('jquery');
 
 $(document).ready(function() {
+
+    // Submit form to become player requester
     $('#form_become_player_requester').submit(function (event) {
         // Disable form submit
         event.preventDefault();
@@ -23,14 +25,23 @@ $(document).ready(function() {
             // using the done promise callback
             .done(function(data) {
 
-                if(data.error !== '') // Error detected
+                if(data.status === 'error') // Form return a status ERROR in json
                 {
+                    // Add error message in the div block and display it
                     const divMailConfirmationError = $('#mail_confirmation_error');
-                    divMailConfirmationError.html(data.error);
+                    divMailConfirmationError.html(data.message);
                     divMailConfirmationError.removeClass('d-none');
+
                 }else{ // Everything is OK
-                    $('#become-player-requester-successfully').removeClass('d-none');
+                    // Add successful message in the div and display it
+                    const divBecomePlayerSuccess = $('#become-player-requester-successfully');
+                    divBecomePlayerSuccess.html(data.message);
+                    divBecomePlayerSuccess.removeClass('d-none');
+
+                    // Disable form button
                     $('#button-become-player-requester').prop("disabled", true);
+
+                    // Close the modal
                     $('#staticBackdrop').modal('toggle');
                 }
             });

@@ -110,13 +110,22 @@ class FinderController extends AbstractController
             // Check confirmation mail is same as mail filled
             if($playerRequester->getMail() !== $playerRequester->getMailConfirmation())
             {
-                return $this->json(['error' => 'Emails below are different, please check confirmaton mail.']);
+                return $this->json([
+                    'status' => 'error',
+                    'message' => 'Emails below are different, please check confirmaton mail.'
+                ]);
             }
 
-            return $this->json(['error' => '']);
+            return $this->json([
+                'status' => 'success',
+                'message' => 'GG! You are now a "Player Requester", other players looking for mates will now be able to contact you!'
+            ]);
         }
 
         //Form not valid
-        return $this->json(['error' => 'The mail is not a valid email address.']);
+        return $this->json([
+            'status' => 'error',
+            'message' => 'The mail is not a valid email address.'
+        ]);
     }
 }
