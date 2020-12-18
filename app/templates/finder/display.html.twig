@@ -11,12 +11,12 @@
         <div class="row">
             <div class="col-md-6">
                 <h2>Looking for a mate</h2>
-                <p>ValoPerf will analyze you game statistics and will provide you a list of teammates who are playing at the same time and with the same skill level as you. For privacy reasons we cannot provide you players Riot tag directly, that is why you can contact this players by private messages to share your Riot ID.</p>
+                <p>ValoPerf will analyze you game statistics and will provide you a list of teammates who are playing at the same time and with the same skill level as you. For privacy reasons we cannot display player Riot tags publicly, that is why you can contact this players by private messages to share your Riot ID.</p>
                 {{ form(form) }}
             </div>
             <div class="col-md-6">
                 <h2>Be visible for others players</h2>
-                <p>If you want, you can request to become a "Player Requester". By doing this, you give authorizations to ValoPerf to collect your game statistics so that others players could contact you by private messages. Obviously, you can revoke this authorizations when you want.</p>
+                <p>If you want, you can request to become a "Player Requester". By doing this, you give authorization to ValoPerf to collect your game statistics so that others players could contact you by mail. Obviously, you can revoke this authorizations when you want.</p>
                 {# Button trigger modal to become a player requester #}
                 <button id="button-become-player-requester" type="button" class="btn btn-primary float-left" data-toggle="modal" data-target="#staticBackdrop">
                     Become a Player Requester »
@@ -76,6 +76,7 @@
                     <div id="mail_confirmation_error" class="alert alert-danger d-none" role="alert">
                         {# Here error message will be populated by JQuery #}
                     </div>
+                    <p>ValoPerf will inform you by using this mail address if a player want to play with you.<br><strong>Don't worry, ValoPerf keep your mail address private.</strong></p>
                     {{ form_start(becomePlayerRequesterForm, {'attr': {'id': 'form_become_player_requester'}}) }}
                     {{ form_end(becomePlayerRequesterForm) }}
                 </div>
