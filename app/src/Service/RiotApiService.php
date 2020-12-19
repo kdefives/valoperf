@@ -4,18 +4,14 @@
 namespace App\Service;
 
 
+use App\Dto\Account\AccountDto;
 use App\Dto\ContentDto;
 use App\Dto\MatchDto;
-use Doctrine\Common\Cache\FilesystemCache;
+use App\Dto\ValMatch\MatchlistDto;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use GuzzleHttp\HandlerStack;
-use Kevinrob\GuzzleCache\CacheMiddleware;
-use Kevinrob\GuzzleCache\Storage\DoctrineCacheStorage;
-use Kevinrob\GuzzleCache\Strategy\GreedyCacheStrategy;
-use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 use Symfony\Component\Serializer\SerializerInterface;
 
 /**
@@ -24,10 +20,6 @@ use Symfony\Component\Serializer\SerializerInterface;
  */
 class RiotApiService
 {
-    /**
-     * @var Client $httpClient
-     */
-    private $httpClient;
 
     /**
      * @var Client $httpClientRiotApi
@@ -40,47 +32,33 @@ class RiotApiService
     private $serializer;
 
     /**
+     * @var string $accountRiotApiBaseUri
+     */
+    private $accountRiotApiBaseUri;
+
+    /**
+     * @var string $valMatchRiotApiBaseUri
+     */
+    private $valMatchRiotApiBaseUri;
+
+    /**
      * RiotApiService constructor.
-     * @param ParameterBagInterface $params
      * @param SerializerInterface $serializer
      * @param Client $httpClientRiotApi
+     * @param string $accountRiotApiBaseUri
+     * @param string $valMatchRiotApiBaseUri
      */
     public function __construct(
-        ParameterBagInterface $params,
         SerializerInterface $serializer,
-        Client $httpClientRiotApi
+        Client $httpClientRiotApi,
+        string $accountRiotApiBaseUri,
+        string $valMatchRiotApiBaseUri
     )
     {
         $this->serializer = $serializer;
         $this->httpClientRiotApi = $httpClientRiotApi;
-
-        //// Initialize greedy cache for Riot API valorant
-        // Create a HandlerStack
-        $stack = HandlerStack::create();
-
-        // Add cache middleware to the top of the stack with `push`
-        // Greedy caching
-        $stack->push(
-            new CacheMiddleware(
-                new GreedyCacheStrategy(
-                    new DoctrineCacheStorage(
-                        new FilesystemCache($params->get('cache_path'))
-                    ),
-                    $params->get('cache_default_lifetime') // the TTL in seconds
-                    //new KeyValueHttpHeader(['Authorization']) // Optional - specify the headers that can change the cache key
-                )
-            ),
-            'greedy-cache'
-        );
-
-        // Initialize the client with the handler option
-        $this->httpClient = new Client([
-            'handler' => $stack,
-            'headers' => [
-                'X-Riot-Token' => $params->get('riot_api_key')
-            ],
-            'base_uri' => $params->get('riot_api_url'),
-        ]);
+        $this->accountRiotApiBaseUri = $accountRiotApiBaseUri;
+        $this->valMatchRiotApiBaseUri = $valMatchRiotApiBaseUri;
     }
 
     public function getMatches() : Collection
@@ -122,5 +100,52 @@ class RiotApiService
         } catch (GuzzleException $e) {
             throw $e;
         }
+    }
+
+    /**
+     * @param string $gameName
+     * @param string $tagLine
+     * @return string Puuid of the $gameName # $tagLine
+     * @throws GuzzleException
+     *
+     * Get the Puuid from Riot API using gameName#tagLine.
+     */
+    public function getPuuid(string $gameName, string $tagLine): string
+    {
+        $apiRequest = $this->httpClientRiotApi->request(
+            'GET',
+            $this->accountRiotApiBaseUri.'/riot/account/v1/accounts/by-riot-id/'.$gameName.'/'.$tagLine
+        );
+
+        $jsonContent = $apiRequest->getBody()->__toString();
+
+        /**
+         * @var AccountDto $accountDto
+         */
+        $accountDto = $this->serializer->deserialize($jsonContent, AccountDto::class, 'json');
+
+        return $accountDto->getPuuid();
+    }
+
+    /**
+     * @param string $puuid
+     * @return Collection Return Collection of matches of the $puuid
+     * @throws GuzzleException
+     */
+    public function getMatchLists(string $puuid): Collection
+    {
+        $apiRequest = $this->httpClientRiotApi->request(
+            'GET',
+            $this->valMatchRiotApiBaseUri.'/val/match/v1/matchlists/by-puuid/'.$puuid
+        );
+
+        $jsonContent = $apiRequest->getBody()->__toString();
+
+        /**
+         * @var MatchlistDto $matchlistDto
+         */
+        $matchlistDto = $this->serializer->deserialize($jsonContent, MatchlistDto::class, 'json');
+
+        return $matchlistDto->getHistorys();
     }
 }
