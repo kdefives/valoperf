@@ -11,6 +11,8 @@ use App\Service\RiotApiService;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use GuzzleHttp\Exception\GuzzleException;
+use Monolog\Logger;
+use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
@@ -27,21 +29,32 @@ class SynchronizeStatisticsCommand extends Command
     private $riotApiService;
 
     /**
-     * @var EntityManager
+     * @var EntityManager $entityManager
      */
     private $entityManager;
+
+    /**
+     * @var Logger
+     */
+    private $logger;
 
     /**
      * SynchronizeStatisticsCommand constructor.
      * @param RiotApiService $riotApiService
      * @param EntityManagerInterface $entityManager
+     * @param LoggerInterface $logger
      */
-    public function __construct(RiotApiService $riotApiService, EntityManagerInterface $entityManager)
+    public function __construct(
+        RiotApiService $riotApiService,
+        EntityManagerInterface $entityManager,
+        LoggerInterface $logger
+    )
     {
         parent::__construct();
 
         $this->riotApiService = $riotApiService;
         $this->entityManager = $entityManager;
+        $this->logger = $logger;
     }
 
     protected function configure()
