@@ -4,6 +4,8 @@
 namespace App\Command;
 
 
+use App\Dto\MatchDto;
+use App\Dto\ValMatch\MatchlistEntryDto;
 use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\ORM\EntityManager;
@@ -69,11 +71,37 @@ class SynchronizeStatisticsCommand extends Command
          */
         foreach ($players as $player)
         {
+            // Get puuid of player
             $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
 
+            // Get matchlists of player
             $matchlist = $this->riotApiService->getMatchLists($puuid);
+
+            //TODO: Remove entry from $matchlist if matchId already in database
+
+            /**
+             * @var MatchlistEntryDto $matchEntryDto
+             */
+            foreach ($matchlist as $matchEntryDto) // Loop all matches
+            {
+                // Get match details
+                $matchDto = $this->riotApiService->getMatch($matchEntryDto->getMatchId());
+
+                // Persist game statistics of player
+                $this->addGameStatististic($matchDto, $player);
+                dd('ok');
+            }
         }
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * @param MatchDto $matchDto
+     * @param Player $player
+     */
+    private function addGameStatististic(MatchDto $matchDto, Player $player)
+    {
+        //@TODO...
     }
 }

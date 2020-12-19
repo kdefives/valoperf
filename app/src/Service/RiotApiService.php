@@ -129,7 +129,7 @@ class RiotApiService
 
     /**
      * @param string $puuid
-     * @return Collection Return Collection of matches of the $puuid
+     * @return Collection Return a collection of matches of $puuid.
      * @throws GuzzleException
      */
     public function getMatchLists(string $puuid): Collection
@@ -147,5 +147,22 @@ class RiotApiService
         $matchlistDto = $this->serializer->deserialize($jsonContent, MatchlistDto::class, 'json');
 
         return $matchlistDto->getHistorys();
+    }
+
+    /**
+     * @param string $matchId
+     * @return MatchDto Return matchDto informations of $matchId
+     * @throws GuzzleException
+     */
+    public function getMatch(string $matchId): MatchDto
+    {
+        $apiRequest = $this->httpClientRiotApi->request(
+            'GET',
+            $this->valMatchRiotApiBaseUri.'/val/match/v1/matches/'.$matchId
+        );
+
+        $jsonContent = $apiRequest->getBody()->__toString();
+
+        return $this->serializer->deserialize($jsonContent, MatchDto::class, 'json');
     }
 }
