@@ -30,6 +30,11 @@ class RiotApiService
     private $httpClient;
 
     /**
+     * @var Client $httpClientRiotApi
+     */
+    private $httpClientRiotApi;
+
+    /**
      * @var SerializerInterface $serializer
      */
     private $serializer;
@@ -37,10 +42,17 @@ class RiotApiService
     /**
      * RiotApiService constructor.
      * @param ParameterBagInterface $params
+     * @param SerializerInterface $serializer
+     * @param Client $httpClientRiotApi
      */
-    public function __construct(ParameterBagInterface $params, SerializerInterface $serializer)
+    public function __construct(
+        ParameterBagInterface $params,
+        SerializerInterface $serializer,
+        Client $httpClientRiotApi
+    )
     {
         $this->serializer = $serializer;
+        $this->httpClientRiotApi = $httpClientRiotApi;
 
         //// Initialize greedy cache for Riot API valorant
         // Create a HandlerStack

@@ -17,6 +17,7 @@
         "phpdocumentor/reflection-docblock": "^5.2",
         "psr/cache": "^1.0",
         "sensio/framework-extra-bundle": "^5.5",
+        "spatie/guzzle-rate-limiter-middleware": "^2.0",
         "symfony/apache-pack": "^1.0",
         "symfony/cache": "^5.1",
         "symfony/console": "5.1.*",
