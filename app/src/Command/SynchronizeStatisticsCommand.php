@@ -6,8 +6,10 @@ namespace App\Command;
 
 use App\Dto\MatchDto;
 use App\Dto\ValMatch\MatchlistEntryDto;
+use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use GuzzleHttp\Exception\GuzzleException;
@@ -77,32 +79,50 @@ class SynchronizeStatisticsCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
+        // Get all players from database
         $players = $this->entityManager->getRepository(Player::class)->findAll();
 
         /**
          * @var Player $player
          */
+        // Loop all players to check if statistics have to be synchronized
         foreach ($players as $player)
         {
             // Get puuid of player
             $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
 
             // Get matchlists of player
-            $matchlist = $this->riotApiService->getMatchLists($puuid);
+            $matchlists = $this->riotApiService->getMatchLists($puuid);
 
-            //TODO: Remove entry from $matchlist if matchId already in database
+            // Get matchIds from matchlists
+            $matchIds = $matchlists->map(function(MatchlistEntryDto $match){
+                return $match->getMatchId();
+            })->toArray();
 
-            /**
-             * @var MatchlistEntryDto $matchEntryDto
-             */
-            foreach ($matchlist as $matchEntryDto) // Loop all matches
+            // Get matchlists already in database
+            $gameStatistics = $this->entityManager->getRepository(GameStatistic::class)->findBy(
+                array(
+                    'player' => $player,
+                    'matchId' => $matchIds
+                )
+            );
+
+            // Create array containing only existingMatchIds from database
+            $existingMatchIds = array_map(function(GameStatistic $gameStatistic){
+                return $gameStatistic->getMatchId();
+            }, $gameStatistics);
+
+            // Get matchId not already in database
+            $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
+
+            // Loop all matchIds not already synchronized to get data
+            foreach ($matchIdsToSynchronize as $matchId)
             {
                 // Get match details
-                $matchDto = $this->riotApiService->getMatch($matchEntryDto->getMatchId());
+                $matchDto = $this->riotApiService->getMatch($matchId);
 
                 // Persist game statistics of player
                 $this->addGameStatististic($matchDto, $player);
-                dd('ok');
             }
         }
 
@@ -116,5 +136,6 @@ class SynchronizeStatisticsCommand extends Command
     private function addGameStatististic(MatchDto $matchDto, Player $player)
     {
         //@TODO...
+        dd('OK');
     }
 }
