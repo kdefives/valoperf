@@ -52,7 +52,7 @@ services:
 
     Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerSecond:
         class: Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddleware
-        factory: [ 'Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddleware', perMinute ]
+        factory: [ 'Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddleware', perSecond ]
         arguments: [ '%env(int:RIOT_API_RATE_LIMIT_PER_SECOND)%' ]
 
     GuzzleHttp\HandlerStack:

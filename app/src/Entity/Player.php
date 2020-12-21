@@ -34,6 +34,11 @@ class Player
      */
     private $gameStatistics;
 
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $puuid;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -94,6 +99,18 @@ class Player
                 $gameStatistic->setPlayer(null);
             }
         }
+
+        return $this;
+    }
+
+    public function getPuuid(): ?string
+    {
+        return $this->puuid;
+    }
+
+    public function setPuuid(string $puuid): self
+    {
+        $this->puuid = $puuid;
 
         return $this;
     }

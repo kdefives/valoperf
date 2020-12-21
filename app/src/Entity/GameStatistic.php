@@ -45,17 +45,17 @@ class GameStatistic
     /**
      * @ORM\Column(type="smallint")
      */
-    private $headshotRate;
+    private $headshotCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $bodyshotRate;
+    private $bodyshotCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $legshotRate;
+    private $legshotCounter;
 
     /**
      * @ORM\ManyToOne(targetEntity=Player::class, inversedBy="gameStatistics")
@@ -133,38 +133,38 @@ class GameStatistic
         return $this;
     }
 
-    public function getHeadshotRate(): ?int
+    public function getHeadshotCounter(): ?int
     {
-        return $this->headshotRate;
+        return $this->headshotCounter;
     }
 
-    public function setHeadshotRate(int $headshotRate): self
+    public function setHeadshotCounter(int $headshotCounter): self
     {
-        $this->headshotRate = $headshotRate;
+        $this->headshotCounter = $headshotCounter;
 
         return $this;
     }
 
-    public function getBodyshotRate(): ?int
+    public function getBodyshotCounter(): ?int
     {
-        return $this->bodyshotRate;
+        return $this->bodyshotCounter;
     }
 
-    public function setBodyshotRate(int $bodyshotRate): self
+    public function setBodyshotCounter(int $bodyshotCounter): self
     {
-        $this->bodyshotRate = $bodyshotRate;
+        $this->bodyshotCounter = $bodyshotCounter;
 
         return $this;
     }
 
-    public function getLegshotRate(): ?int
+    public function getLegshotCounter(): ?int
     {
-        return $this->legshotRate;
+        return $this->legshotCounter;
     }
 
-    public function setLegshotRate(int $legshotRate): self
+    public function setLegshotCounter(int $legshotCounter): self
     {
-        $this->legshotRate = $legshotRate;
+        $this->legshotCounter = $legshotCounter;
 
         return $this;
     }
