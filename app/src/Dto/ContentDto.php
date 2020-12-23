@@ -48,7 +48,7 @@ class ContentDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<ContentItemDto>
      */
     public function getCharacters(): Collection
     {
@@ -64,7 +64,7 @@ class ContentDto
     }
 
     /**
-     * @param ContentItemDto $characters
+     * @param ContentItemDto $character
      */
     public function removeCharacter(ContentItemDto $character): void
     {

@@ -8,7 +8,6 @@ use App\Dto\Account\AccountDto;
 use App\Dto\ContentDto;
 use App\Dto\MatchDto;
 use App\Dto\ValMatch\MatchlistDto;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
@@ -42,64 +41,52 @@ class RiotApiService
     private $valMatchRiotApiBaseUri;
 
     /**
+     * @var string $valContentRiotApiBaseUri
+     */
+    private $valContentRiotApiBaseUri;
+
+    /**
      * RiotApiService constructor.
      * @param SerializerInterface $serializer
      * @param Client $httpClientRiotApi
      * @param string $accountRiotApiBaseUri
      * @param string $valMatchRiotApiBaseUri
+     * @param string $valContentRiotApiBaseUri
      */
     public function __construct(
         SerializerInterface $serializer,
         Client $httpClientRiotApi,
         string $accountRiotApiBaseUri,
-        string $valMatchRiotApiBaseUri
+        string $valMatchRiotApiBaseUri,
+        string $valContentRiotApiBaseUri
     )
     {
         $this->serializer = $serializer;
         $this->httpClientRiotApi = $httpClientRiotApi;
         $this->accountRiotApiBaseUri = $accountRiotApiBaseUri;
         $this->valMatchRiotApiBaseUri = $valMatchRiotApiBaseUri;
-    }
-
-    public function getMatches() : Collection
-    {
-        //@TODO: This line will have to be removed when got Riot API key
-        $jsonResult = file_get_contents('/var/www/examples/valorantMatchResult.json');
-
-        //@TODO: Create DTO and unserialiaed here...
-        $matches = new ArrayCollection();
-        $matches[] = $this->serializer->deserialize($jsonResult, MatchDto::class, 'json');
-        return $matches;
+        $this->valContentRiotApiBaseUri = $valContentRiotApiBaseUri;
     }
 
     /**
-     * @return Collection
+     * @return Collection<
      * @throws GuzzleException
      */
     public function getValorantAgents() : Collection
     {
-        try {
-            //@TODO: Mocked for the moment until we got Riot API key
-            //$apiRequest = $this->httpClient->request(
-            //    Request::METHOD_GET,
-            //    '/val/content/v1/contents'
-            //);
-            //$content = json_decode((string)$apiRequest->getBody());
+        $apiRequest = $this->httpClientRiotApi->request(
+            'GET',
+            $this->valContentRiotApiBaseUri.'/val/content/v1/contents'
+        );
+        $jsonResult = $apiRequest->getBody()->__toString();
 
-            //@TODO: This line will have to be removed when got Riot API key
-            $jsonResult = file_get_contents('/var/www/examples/valorantContentResult.json');
+        // Deserialize
+        /**
+         * @var ContentDto $contentDto
+         */
+        $contentDto = $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
 
-            // Deserialize
-            /**
-             * @var ContentDto $contentDto
-             */
-            $contentDto = $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
-
-            return $contentDto->getCharacters();
-
-        } catch (GuzzleException $e) {
-            throw $e;
-        }
+        return $contentDto->getCharacters();
     }
 
     /**

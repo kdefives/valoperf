@@ -4,6 +4,7 @@
 namespace App\Command;
 
 
+use App\Dto\ContentItemDto;
 use App\Dto\DamageDto;
 use App\Dto\MatchDto;
 use App\Dto\PlayerDto;
@@ -13,6 +14,7 @@ use App\Dto\ValMatch\MatchlistEntryDto;
 use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMException;
@@ -92,6 +94,22 @@ class SynchronizeStatisticsCommand extends Command
     {
         $totalMatchProcessed = 0;
 
+        // Get Valorant agents
+        /**
+         * @var Collection<ContentItemDto>
+         */
+        $valorantAgents = $this->riotApiService->getValorantAgents();
+
+        // Create a MAP of agents for later needs
+        $valAgentsMap = [];
+        /**
+         * @var ContentItemDto $agent
+         */
+        foreach ($valorantAgents as $agent)
+        {
+            $valAgentsMap[strtolower($agent->getId())] = $agent->getName();
+        }
+
         // Get all players from database
         $players = $this->entityManager->getRepository(Player::class)->findAll();
 
@@ -154,7 +172,7 @@ class SynchronizeStatisticsCommand extends Command
                 if($matchDto->getMatchInfo()->isCompleted())
                 {
                     // Persist game statistics of player
-                    $this->addGameStatististicToPlayer($matchDto, $player);
+                    $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap);
                 }
             }
         }
@@ -181,11 +199,11 @@ class SynchronizeStatisticsCommand extends Command
      * This function create a GameStatistic from $matchDto info and add it to the $player.
      * @throws ORMException
      */
-    private function addGameStatististicToPlayer(MatchDto $matchDto, Player $player)
+    private function addGameStatististicToPlayer(
+        MatchDto $matchDto,
+        Player $player,
+        array $valAgentsMap)
     {
-        /**
-         * @var GameStatistic $gameStatistic
-         */
         $gameStatistic = new GameStatistic();
         $gameStatistic->setPlayer($player);
 
@@ -208,8 +226,10 @@ class SynchronizeStatisticsCommand extends Command
          */
         $playerDto = $playerDtoCollection->first();
 
-        // Fill stats data
-        $gameStatistic->setPlayedAgent($playerDto->getCharacterId());
+        // Fill agents played name
+        $gameStatistic->setPlayedAgent($valAgentsMap[$playerDto->getCharacterId()]);
+
+        // Fill statistics
         $gameStatistic->setAssistCounter($playerDto->getStats()->getAssists());
         $gameStatistic->setKillCounter($playerDto->getStats()->getKills());
         $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
