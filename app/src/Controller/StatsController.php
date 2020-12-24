@@ -2,10 +2,11 @@
 
 namespace App\Controller;
 
+use App\Entity\GameStatistic;
+use App\Entity\Player;
 use App\Form\StatisticsType;
 use App\Model\Statistics;
-use App\Service\RiotApiService;
-use GuzzleHttp\Exception\GuzzleException;
+use App\Repository\GameStatisticRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,12 +23,13 @@ class StatsController extends AbstractController
      * @Route("/statistics", name="statistics.display", methods={"GET","POST"})
      *
      * @param Request $request
-     * @param RiotApiService $riotApiService
      * @return Response
-     * @throws GuzzleException
      */
-    public function display(Request $request, RiotApiService $riotApiService) : Response
+    public function display(Request $request) : Response
     {
+        /**
+         * @var Statistics $stats
+         */
         $stats = new Statistics();
 
         $form = $this->createForm(StatisticsType::class, $stats);
@@ -36,24 +38,34 @@ class StatsController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid())
         {
-            // Get valorant agents from Riot API
-            $valorantAgents = "";
-            //$valorantAgents = $riotApiService->getValorantAgents();
-
             // Fill job from data form
             $stats = $form->getData();
 
             // Calculate player statistics
-            //$valorantMatches = $riotApiService->getMatches();
-            //dd($valorantMatches);
+            //$stats->calculateStat();
 
-            $stats->calculateStats();
+            $player = $this->getUser();
+
+            //@TODO: To delete after tests...
+            $player = new Player();
+
+            /**
+             * @var GameStatisticRepository $gameStatisticRepository
+             */
+            $gameStatisticRepository = $this->getDoctrine()
+                ->getRepository(GameStatistic::class);
+
+            // Get playerStats grouped by agents
+            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsByPlayer($player, 'playedAgent');
+            $playerStats = $gameStatisticRepository->findAggregatedStatsByPlayer($player);
+
 
             // Display form
             return $this->render('statistics/display.html.twig', [
                 'form' => $form->createView(),
                 'statistics' => $stats,
-                'agentsCollection' => $valorantAgents
+                'playerStatsByAgent' => $playerStatsByAgent,
+                'playerStats' => $playerStats
             ]);
         }
 

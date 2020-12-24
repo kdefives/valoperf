@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\GameStatistic;
+use App\Entity\Player;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -17,6 +18,41 @@ class GameStatisticRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, GameStatistic::class);
+    }
+
+    /**
+     * @param Player $player
+     * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
+     * @return array Return aggregated statistics of $player
+     */
+    public function findAggregatedStatsByPlayer(Player $player, string $groupByField = null): array
+    {
+        // @TODO: To be replaced later...
+        //$playerId = $player->getId();
+        $playerId = 1;
+
+        // automatically knows to select GameStatistic
+        // the "gs" is an alias you'll use in the rest of the query
+        $qb = $this->createQueryBuilder('gs')
+            ->select('AVG(gs.killCounter) as killAverage')
+            ->addSelect('AVG(gs.deathCounter) as deathAverage')
+            ->addSelect('AVG(gs.assistCounter) as assistAverage')
+            ->addSelect('AVG(gs.score) as scoreAverage')
+            ->addSelect('SUM(gs.headshotCounter) as totalHeadshot')
+            ->addSelect('SUM(gs.bodyshotCounter) as totalBodyshot')
+            ->addSelect('SUM(gs.legshotCounter) as totalLegshot')
+            ->where('gs.player = :player_id')
+            ->setParameter('player_id', $playerId);
+
+        if(!is_null($groupByField))
+        {
+            $qb->addSelect('gs.'.$groupByField);
+            $qb->groupBy('gs.'.$groupByField);
+        }
+
+        $query = $qb->getQuery();
+
+        return $query->execute();
     }
 
     // /**
