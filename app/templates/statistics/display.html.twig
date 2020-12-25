@@ -8,51 +8,53 @@
         </div>
         {{ form(form) }}
 
-        {% if playerStats is empty %}
-            <div class="container">
-                <p>Data analysis in progress...</p>
-            </div>
-        {% else %}
-            <div class="table-responsive">
-                <table class="table table-striped table-sm">
-                    <thead>
-                        <tr>
-                            <td>Agent</td>
-                            <td>Use rate</td>
-                            <td>Win rate</td>
-                            <td>Average K/D/A</td>
-                            <td>Average score</td>
-                            <td>Headshot rate</td>
-                            <td>Bodyshot rate</td>
-                            <td>Legshot rate</td>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>All</td>
-                            <td></td>
-                            <td></td>
-                            <td>{{ playerStats[0]['killAverage']|round }} / {{ playerStats[0]['deathAverage']|round }} / {{ playerStats[0]['assistAverage']|round }}</td>
-                            <td>{{ playerStats[0]['scoreAverage']|round }}</td>
-                            <td>{{ playerStats[0]['totalHeadshot'] }}</td>
-                            <td>{{ playerStats[0]['totalBodyshot'] }}</td>
-                            <td>{{ playerStats[0]['totalLegshot'] }}</td>
-                        </tr>
-                        {% for stats in playerStatsByAgent %}
+        {% if playerStatsGlobal is defined %}
+            {% if playerStatsGlobal is empty %}
+                <div class="container">
+                    <p>Data analysis in progress...</p>
+                </div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm">
+                        <thead>
                             <tr>
-                                <td>{{ stats['playedAgent'] }}</td>
-                                <td></td>
-                                <td></td>
-                                <td>{{ stats['killAverage']|round }} / {{ playerStats[0]['deathAverage']|round }} / {{ playerStats[0]['assistAverage']|round }}</td>
-                                <td>{{ stats['scoreAverage']|round }}</td>
-                                <td>{{ stats['totalHeadshot'] }}</td>
-                                <td>{{ stats['totalBodyshot'] }}</td>
-                                <td>{{ stats['totalLegshot'] }}</td>
+                                <td>Agent</td>
+                                <td>Use rate</td>
+                                <td>Win rate</td>
+                                <td>Average K/D/A</td>
+                                <td>Average score</td>
+                                <td>Headshot rate</td>
+                                <td>Bodyshot rate</td>
+                                <td>Legshot rate</td>
                             </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>All</td>
+                                <td></td>
+                                <td></td>
+                                <td>{{ playerStatsGlobal.killAverage }} / {{ playerStatsGlobal.deathAverage }} / {{ playerStatsGlobal.assistAverage }}</td>
+                                <td>{{ playerStatsGlobal.scoreAverage }}</td>
+                                <td>{{ playerStatsGlobal.totalHeadshot }}</td>
+                                <td>{{ playerStatsGlobal.totalBodyshot }}</td>
+                                <td>{{ playerStatsGlobal.totalLegshot }}</td>
+                            </tr>
+                            {% for keyAgent, stats in playerStatsByAgent %}
+                                <tr>
+                                    <td>{{ keyAgent }}</td>
+                                    <td></td>
+                                    <td></td>
+                                    <td>{{ stats.killAverage }} / {{ stats.deathAverage }} / {{ stats.assistAverage }}</td>
+                                    <td>{{ stats.scoreAverage }}</td>
+                                    <td>{{ stats.totalHeadshot }}</td>
+                                    <td>{{ stats.totalBodyshot }}</td>
+                                    <td>{{ stats.totalLegshot }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
         {% endif %}
     </div>
 {% endblock %}

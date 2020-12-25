@@ -4,8 +4,8 @@ namespace App\Controller;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
-use App\Form\StatisticsType;
-use App\Model\Statistics;
+use App\Form\ShowStatisticsFormType;
+use App\Model\ShowStatisticsForm;
 use App\Repository\GameStatisticRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -28,11 +28,11 @@ class StatsController extends AbstractController
     public function display(Request $request) : Response
     {
         /**
-         * @var Statistics $stats
+         * @var ShowStatisticsForm $stats
          */
-        $stats = new Statistics();
+        $stats = new ShowStatisticsForm();
 
-        $form = $this->createForm(StatisticsType::class, $stats);
+        $form = $this->createForm(ShowStatisticsFormType::class, $stats);
 
         $form->handleRequest($request);
 
@@ -42,13 +42,8 @@ class StatsController extends AbstractController
             $stats = $form->getData();
 
             // Calculate player statistics
-            //$stats->calculateStat();
-
             $player = $this->getUser();
-
-            //@TODO: To delete after tests...
-            $player = new Player();
-
+            $player = new Player();  //@TODO: Delete this line after RSO implemented
             /**
              * @var GameStatisticRepository $gameStatisticRepository
              */
@@ -56,16 +51,15 @@ class StatsController extends AbstractController
                 ->getRepository(GameStatistic::class);
 
             // Get playerStats grouped by agents
-            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsByPlayer($player, 'playedAgent');
-            $playerStats = $gameStatisticRepository->findAggregatedStatsByPlayer($player);
-
+            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy($player, 'playedAgent');
+            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats($player);
 
             // Display form
             return $this->render('statistics/display.html.twig', [
                 'form' => $form->createView(),
                 'statistics' => $stats,
                 'playerStatsByAgent' => $playerStatsByAgent,
-                'playerStats' => $playerStats
+                'playerStatsGlobal' => $playerStatsGlobal
             ]);
         }
 

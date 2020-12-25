@@ -2,20 +2,20 @@
 
 namespace App\Form;
 
-use App\Model\Statistics;
+use App\Model\ShowStatisticsForm;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
-class StatisticsType extends AbstractType
+class ShowStatisticsFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder
             ->add('searchPeriod', ChoiceType::class, [
-                'choices' => Statistics::SEARCH_PERIOD
+                'choices' => ShowStatisticsForm::SEARCH_PERIOD
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'Show stats »'
@@ -26,7 +26,7 @@ class StatisticsType extends AbstractType
     public function configureOptions(OptionsResolver $resolver)
     {
         $resolver->setDefaults([
-            'data_class' => Statistics::class,
+            'data_class' => ShowStatisticsForm::class,
         ]);
     }
 }

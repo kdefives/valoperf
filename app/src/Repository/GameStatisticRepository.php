@@ -4,7 +4,10 @@ namespace App\Repository;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
+use App\Model\AggregatedGameStatistic;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -25,7 +28,7 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
      * @return array Return aggregated statistics of $player
      */
-    public function findAggregatedStatsByPlayer(Player $player, string $groupByField = null): array
+    private function findAggregatedStats(Player $player, string $groupByField = null): array
     {
         // @TODO: To be replaced later...
         //$playerId = $player->getId();
@@ -53,6 +56,56 @@ class GameStatisticRepository extends ServiceEntityRepository
         $query = $qb->getQuery();
 
         return $query->execute();
+    }
+
+    /**
+     * @param Player $player
+     * @return AggregatedGameStatistic
+     * Return $player global statistics.
+     */
+    public function findGlobalStats(Player $player): AggregatedGameStatistic
+    {
+        $arrayResult = $this->findAggregatedStats($player);
+
+        $aggredatedGameStat = new AggregatedGameStatistic();
+        $aggredatedGameStat->setKillAverage($arrayResult[0]['killAverage']);
+        $aggredatedGameStat->setDeathAverage($arrayResult[0]['deathAverage']);
+        $aggredatedGameStat->setAssistAverage($arrayResult[0]['assistAverage']);
+        $aggredatedGameStat->setScoreAverage($arrayResult[0]['scoreAverage']);
+        $aggredatedGameStat->setTotalHeadshot($arrayResult[0]['totalHeadshot']);
+        $aggredatedGameStat->setTotalBodyShot($arrayResult[0]['totalBodyshot']);
+        $aggredatedGameStat->setTotalLegshot($arrayResult[0]['totalLegshot']);
+
+        return $aggredatedGameStat;
+    }
+
+    /**
+     * @param Player $player
+     * @param string $groupByField Field to groupBy statistics using $groupByField field.
+     * @return Collection<AggregatedGameStatistic> Each key of collection returned are $groupByField.
+     */
+    public function findAggregatedStatsGroupBy(Player $player, string $groupByField): Collection
+    {
+        $arrayResult = $this->findAggregatedStats($player, $groupByField);
+
+        $collection = new ArrayCollection();
+
+        // Loop all result and fill the collection
+        foreach ($arrayResult as $entry)
+        {
+            $aggredatedGameStat = new AggregatedGameStatistic();
+            $aggredatedGameStat->setKillAverage($entry['killAverage']);
+            $aggredatedGameStat->setDeathAverage($entry['deathAverage']);
+            $aggredatedGameStat->setAssistAverage($entry['assistAverage']);
+            $aggredatedGameStat->setScoreAverage($entry['scoreAverage']);
+            $aggredatedGameStat->setTotalHeadshot($entry['totalHeadshot']);
+            $aggredatedGameStat->setTotalBodyShot($entry['totalBodyshot']);
+            $aggredatedGameStat->setTotalLegshot($entry['totalLegshot']);
+
+            $collection->set($entry[$groupByField], $aggredatedGameStat);
+        }
+
+        return $collection;
     }
 
     // /**
