@@ -41,9 +41,9 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->addSelect('AVG(gs.deathCounter) as deathAverage')
             ->addSelect('AVG(gs.assistCounter) as assistAverage')
             ->addSelect('AVG(gs.score) as scoreAverage')
-            ->addSelect('SUM(gs.headshotCounter) as totalHeadshot')
-            ->addSelect('SUM(gs.bodyshotCounter) as totalBodyshot')
-            ->addSelect('SUM(gs.legshotCounter) as totalLegshot')
+            ->addSelect('AVG(gs.headshotCounter) as headshotAverage')
+            ->addSelect('AVG(gs.bodyshotCounter) as bodyshotAverage')
+            ->addSelect('AVG(gs.legshotCounter) as legshotAverage')
             ->where('gs.player = :player_id')
             ->setParameter('player_id', $playerId);
 
@@ -72,9 +72,9 @@ class GameStatisticRepository extends ServiceEntityRepository
         $aggredatedGameStat->setDeathAverage($arrayResult[0]['deathAverage']);
         $aggredatedGameStat->setAssistAverage($arrayResult[0]['assistAverage']);
         $aggredatedGameStat->setScoreAverage($arrayResult[0]['scoreAverage']);
-        $aggredatedGameStat->setTotalHeadshot($arrayResult[0]['totalHeadshot']);
-        $aggredatedGameStat->setTotalBodyShot($arrayResult[0]['totalBodyshot']);
-        $aggredatedGameStat->setTotalLegshot($arrayResult[0]['totalLegshot']);
+        $aggredatedGameStat->setHeadshotAverage($arrayResult[0]['headshotAverage']);
+        $aggredatedGameStat->setBodyshotAverage($arrayResult[0]['bodyshotAverage']);
+        $aggredatedGameStat->setLegshotAverage($arrayResult[0]['legshotAverage']);
 
         return $aggredatedGameStat;
     }
@@ -98,9 +98,9 @@ class GameStatisticRepository extends ServiceEntityRepository
             $aggredatedGameStat->setDeathAverage($entry['deathAverage']);
             $aggredatedGameStat->setAssistAverage($entry['assistAverage']);
             $aggredatedGameStat->setScoreAverage($entry['scoreAverage']);
-            $aggredatedGameStat->setTotalHeadshot($entry['totalHeadshot']);
-            $aggredatedGameStat->setTotalBodyShot($entry['totalBodyshot']);
-            $aggredatedGameStat->setTotalLegshot($entry['totalLegshot']);
+            $aggredatedGameStat->setHeadshotAverage($entry['headshotAverage']);
+            $aggredatedGameStat->setBodyshotAverage($entry['bodyshotAverage']);
+            $aggredatedGameStat->setLegshotAverage($entry['legshotAverage']);
 
             $collection->set($entry[$groupByField], $aggredatedGameStat);
         }

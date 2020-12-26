@@ -43,19 +43,19 @@ class AggregatedGameStatistic
     private $scoreAverage;
 
     /**
-     * @var int
+     * @var float
      */
-    private $totalHeadshot;
+    private $headshotAverage;
 
     /**
-     * @var int
+     * @var float
      */
-    private $totalBodyShot;
+    private $bodyshotAverage;
 
     /**
-     * @var int
+     * @var float
      */
-    private $totalLegshot;
+    private $legshotAverage;
 
     /**
      * @return int
@@ -154,50 +154,101 @@ class AggregatedGameStatistic
     }
 
     /**
-     * @return int
+     * @return float
      */
-    public function getTotalHeadshot(): int
+    public function getHeadshotAverage(): float
     {
-        return $this->totalHeadshot;
+        return $this->headshotAverage;
     }
 
     /**
-     * @param int $totalHeadshot
+     * @param float $headshotAverage
      */
-    public function setTotalHeadshot(int $totalHeadshot): void
+    public function setHeadshotAverage(float $headshotAverage): void
     {
-        $this->totalHeadshot = $totalHeadshot;
+        $this->headshotAverage = $headshotAverage;
     }
 
     /**
-     * @return int
+     * @return float
      */
-    public function getTotalBodyShot(): int
+    public function getBodyshotAverage(): float
     {
-        return $this->totalBodyShot;
+        return $this->bodyshotAverage;
     }
 
     /**
-     * @param int $totalBodyShot
+     * @param float $bodyshotAverage
      */
-    public function setTotalBodyShot(int $totalBodyShot): void
+    public function setBodyshotAverage(float $bodyshotAverage): void
     {
-        $this->totalBodyShot = $totalBodyShot;
+        $this->bodyshotAverage = $bodyshotAverage;
     }
 
     /**
-     * @return int
+     * @return float
      */
-    public function getTotalLegshot(): int
+    public function getLegshotAverage(): int
     {
-        return $this->totalLegshot;
+        return $this->legshotAverage;
     }
 
     /**
-     * @param int $totalLegshot
+     * @param float $legshotAverage
      */
-    public function setTotalLegshot(int $totalLegshot): void
+    public function setLegshotAverage(float $legshotAverage): void
     {
-        $this->totalLegshot = $totalLegshot;
+        $this->legshotAverage = $legshotAverage;
+    }
+
+    /**
+     * @return float|null Value of the headshot rate. Null value returned if all averages
+     * are equal to zero (impossible to devide by zero).
+     * Calcul the headshot rate by using headshot, bodyshot and legshot.
+     */
+    public function getHeadshotRate(): ?float
+    {
+        $totalAverages = $this->headshotAverage + $this->bodyshotAverage + $this->legshotAverage;
+        // Impossible to divide by 0
+        if($totalAverages == 0)
+        {
+            return null;
+        }
+
+        return $this->headshotAverage * 100 / $totalAverages;
+    }
+
+    /**
+     * @return float|null Value of the bodyshot rate. Null value returned if all averages
+     * are equal to zero (impossible to devide by zero).
+     * Calcul the bodyshot rate by using headshot, bodyshot and legshot.
+     */
+    public function getBodyshotRate(): ?float
+    {
+        $totalAverages = $this->headshotAverage + $this->bodyshotAverage + $this->legshotAverage;
+        // Impossible to divide by 0
+        if($totalAverages == 0)
+        {
+            return null;
+        }
+
+        return $this->bodyshotAverage * 100 / $totalAverages;
+    }
+
+    /**
+     * @return float|null Value of the legshot rate. Null value returned if all averages
+     * are equal to zero (impossible to devide by zero).
+     * Calcul the legshot rate by using headshot, bodyshot and legshot.
+     */
+    public function getLegshotRate(): ?float
+    {
+        $totalAverages = $this->headshotAverage + $this->bodyshotAverage + $this->legshotAverage;
+        // Impossible to divide by 0
+        if($totalAverages == 0)
+        {
+            return null;
+        }
+
+        return $this->legshotAverage * 100 / $totalAverages;
     }
 }
