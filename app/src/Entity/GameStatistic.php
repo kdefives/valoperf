@@ -68,6 +68,11 @@ class GameStatistic
      */
     private $matchId;
 
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $playtimeMillis;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -189,6 +194,18 @@ class GameStatistic
     public function setMatchId(string $matchId): self
     {
         $this->matchId = $matchId;
+
+        return $this;
+    }
+
+    public function getPlaytimeMillis(): ?int
+    {
+        return $this->playtimeMillis;
+    }
+
+    public function setPlaytimeMillis(int $playtimeMillis): self
+    {
+        $this->playtimeMillis = $playtimeMillis;
 
         return $this;
     }

@@ -186,7 +186,7 @@ class SynchronizeStatisticsCommand extends Command
 
         $this->logger->notice(
             count($players).' player(s) processed - '.
-            $totalMatchProcessed. ' matche(s) processed '.
+            $totalMatchProcessed. ' match(es) processed '.
             'Execution time of script : '.$execution_time.' sec'
         );
 
@@ -196,8 +196,10 @@ class SynchronizeStatisticsCommand extends Command
     /**
      * @param MatchDto $matchDto
      * @param Player $player
-     * This function create a GameStatistic from $matchDto info and add it to the $player.
+     * @param array $valAgentsMap
      * @throws ORMException
+     *
+     * This function create a GameStatistic from $matchDto info and add it to the $player.
      */
     private function addGameStatististicToPlayer(
         MatchDto $matchDto,
@@ -207,7 +209,7 @@ class SynchronizeStatisticsCommand extends Command
         $gameStatistic = new GameStatistic();
         $gameStatistic->setPlayer($player);
 
-        // Filter to get only info $player
+        // Filter to get only match info of $player
         $playerDtoCollection = $matchDto->getPlayers()->filter(
             function(PlayerDto $playerDto) use ($player){
                 return $playerDto->getPuuid() == $player->getPuuid();
@@ -235,6 +237,7 @@ class SynchronizeStatisticsCommand extends Command
         $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
         $gameStatistic->setMatchId($matchDto->getMatchInfo()->getMatchId());
         $gameStatistic->setScore($playerDto->getStats()->getScore());
+        $gameStatistic->setPlaytimeMillis($playerDto->getStats()->getPlaytimeMillis());
 
         $totalHeadshots = 0;
         $totalBodyshots = 0;
