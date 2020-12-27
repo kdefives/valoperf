@@ -9,7 +9,7 @@
         {{ form(form) }}
 
         {% if playerStatsGlobal is defined %}
-            {% if playerStatsGlobal is empty %}
+            {% if playerStatsGlobal is null %}
                 <div class="container">
                     <p>Data analysis in progress...</p>
                 </div>
@@ -31,7 +31,7 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td></td>
+                                <td>{{ playerStatsGlobal.winRate is not null ? playerStatsGlobal.winRate|round(2)~' %' : 'n/a' }}</td>
                                 <td>{{ playerStatsGlobal.killAverage }} / {{ playerStatsGlobal.deathAverage }} / {{ playerStatsGlobal.assistAverage }}</td>
                                 <td>{{ playerStatsGlobal.scoreAverage }}</td>
                                 <td>{{ playerStatsGlobal.headshotRate is not null ? playerStatsGlobal.headshotRate|round(2)~' %' : 'n/a' }}</td>
@@ -63,8 +63,8 @@
                             {% for keyAgent, stats in playerStatsByAgent %}
                                 <tr>
                                     <td>{{ keyAgent }}</td>
-                                    <td>{{ stats.matchCount }} </td>
-                                    <td></td>
+                                    <td>{{ stats.matchCount }}</td>
+                                    <td>{{ stats.winRate is not null ? stats.winRate|round(2)~' %' : 'n/a' }}</td>
                                     <td>{{ stats.killAverage }} / {{ stats.deathAverage }} / {{ stats.assistAverage }}</td>
                                     <td>{{ stats.scoreAverage }}</td>
                                     <td>{{ stats.headshotRate is not null ? stats.headshotRate|round(2)~' %' : 'n/a' }}</td>

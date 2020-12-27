@@ -47,6 +47,7 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->addSelect('AVG(gs.bodyshotCounter) as bodyshotAverage')
             ->addSelect('AVG(gs.legshotCounter) as legshotAverage')
             ->addSelect("COUNT('*') as matchCount")
+            ->addSelect('SUM(gs.won) as winCount')
             ->where('gs.player = :player_id')
             ->setParameter('player_id', $playerId);
 
@@ -65,12 +66,18 @@ class GameStatisticRepository extends ServiceEntityRepository
 
     /**
      * @param Player $player
-     * @return AggregatedGameStatistic
-     * Return $player global statistics.
+     * @return AggregatedGameStatistic|null
+     * Return $player global statistics. Null returned if not data found.
      */
-    public function findGlobalStats(Player $player): AggregatedGameStatistic
+    public function findGlobalStats(Player $player): ?AggregatedGameStatistic
     {
         $arrayResult = $this->findAggregatedStats($player);
+
+        // Return null if no data found
+        if($arrayResult[0]['matchCount'] == 0)
+        {
+            return null;
+        }
 
         $aggregatedGameStat = new AggregatedGameStatistic();
         $aggregatedGameStat->setKillAverage($arrayResult[0]['killAverage']);
@@ -81,6 +88,7 @@ class GameStatisticRepository extends ServiceEntityRepository
         $aggregatedGameStat->setBodyshotAverage($arrayResult[0]['bodyshotAverage']);
         $aggregatedGameStat->setLegshotAverage($arrayResult[0]['legshotAverage']);
         $aggregatedGameStat->setMatchCount($arrayResult[0]['matchCount']);
+        $aggregatedGameStat->setWinCount($arrayResult[0]['winCount']);
 
         return $aggregatedGameStat;
     }
@@ -108,6 +116,7 @@ class GameStatisticRepository extends ServiceEntityRepository
             $aggregatedGameStat->setBodyshotAverage($entry['bodyshotAverage']);
             $aggregatedGameStat->setLegshotAverage($entry['legshotAverage']);
             $aggregatedGameStat->setMatchCount($entry['matchCount']);
+            $aggregatedGameStat->setWinCount($entry['winCount']);
 
             $collection->set($entry[$groupByField], $aggregatedGameStat);
         }

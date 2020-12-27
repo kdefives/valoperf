@@ -20,7 +20,7 @@ class AggregatedGameStatistic
     /**
      * @var int
      */
-    private $winRate;
+    private $winCount;
 
     /**
      * @var int
@@ -76,17 +76,17 @@ class AggregatedGameStatistic
     /**
      * @return int
      */
-    public function getWinRate(): int
+    public function getWinCount(): int
     {
-        return $this->winRate;
+        return $this->winCount;
     }
 
     /**
-     * @param int $winRate
+     * @param int $winCount
      */
-    public function setWinRate(int $winRate): void
+    public function setWinCount(int $winCount): void
     {
-        $this->winRate = $winRate;
+        $this->winCount = $winCount;
     }
 
     /**
@@ -250,5 +250,20 @@ class AggregatedGameStatistic
         }
 
         return $this->legshotAverage * 100 / $totalAverages;
+    }
+
+    /**
+     * @return float|null Win rate value in percentage. Null returned if total match
+     * is equals to zero (because divide by 0 impossible).
+     */
+    public function getWinRate(): ?float
+    {
+        // Impossible to divide by 0
+        if($this->matchCount == 0)
+        {
+            return null;
+        }
+
+        return $this->winCount * 100 / $this->matchCount;
     }
 }
