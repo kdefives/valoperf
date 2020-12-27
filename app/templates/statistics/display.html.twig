@@ -50,7 +50,7 @@
                         <thead>
                             <tr>
                                 <td>Agent</td>
-                                <td>Use rate</td>
+                                <td>Match counter</td>
                                 <td>Win rate</td>
                                 <td>Average K/D/A</td>
                                 <td>Average score</td>
@@ -63,7 +63,7 @@
                             {% for keyAgent, stats in playerStatsByAgent %}
                                 <tr>
                                     <td>{{ keyAgent }}</td>
-                                    <td></td>
+                                    <td>{{ stats.matchCount }} </td>
                                     <td></td>
                                     <td>{{ stats.killAverage }} / {{ stats.deathAverage }} / {{ stats.assistAverage }}</td>
                                     <td>{{ stats.scoreAverage }}</td>

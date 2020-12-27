@@ -28,7 +28,9 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
      * @return array Return aggregated statistics of $player
      */
-    private function findAggregatedStats(Player $player, string $groupByField = null): array
+    private function findAggregatedStats(
+        Player $player,
+        string $groupByField = null): array
     {
         // @TODO: To be replaced later...
         //$playerId = $player->getId();
@@ -44,6 +46,7 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->addSelect('AVG(gs.headshotCounter) as headshotAverage')
             ->addSelect('AVG(gs.bodyshotCounter) as bodyshotAverage')
             ->addSelect('AVG(gs.legshotCounter) as legshotAverage')
+            ->addSelect("COUNT('*') as matchCount")
             ->where('gs.player = :player_id')
             ->setParameter('player_id', $playerId);
 
@@ -52,6 +55,8 @@ class GameStatisticRepository extends ServiceEntityRepository
             $qb->addSelect('gs.'.$groupByField);
             $qb->groupBy('gs.'.$groupByField);
         }
+
+        $qb->orderBy('matchCount', 'DESC');
 
         $query = $qb->getQuery();
 
@@ -67,16 +72,17 @@ class GameStatisticRepository extends ServiceEntityRepository
     {
         $arrayResult = $this->findAggregatedStats($player);
 
-        $aggredatedGameStat = new AggregatedGameStatistic();
-        $aggredatedGameStat->setKillAverage($arrayResult[0]['killAverage']);
-        $aggredatedGameStat->setDeathAverage($arrayResult[0]['deathAverage']);
-        $aggredatedGameStat->setAssistAverage($arrayResult[0]['assistAverage']);
-        $aggredatedGameStat->setScoreAverage($arrayResult[0]['scoreAverage']);
-        $aggredatedGameStat->setHeadshotAverage($arrayResult[0]['headshotAverage']);
-        $aggredatedGameStat->setBodyshotAverage($arrayResult[0]['bodyshotAverage']);
-        $aggredatedGameStat->setLegshotAverage($arrayResult[0]['legshotAverage']);
+        $aggregatedGameStat = new AggregatedGameStatistic();
+        $aggregatedGameStat->setKillAverage($arrayResult[0]['killAverage']);
+        $aggregatedGameStat->setDeathAverage($arrayResult[0]['deathAverage']);
+        $aggregatedGameStat->setAssistAverage($arrayResult[0]['assistAverage']);
+        $aggregatedGameStat->setScoreAverage($arrayResult[0]['scoreAverage']);
+        $aggregatedGameStat->setHeadshotAverage($arrayResult[0]['headshotAverage']);
+        $aggregatedGameStat->setBodyshotAverage($arrayResult[0]['bodyshotAverage']);
+        $aggregatedGameStat->setLegshotAverage($arrayResult[0]['legshotAverage']);
+        $aggregatedGameStat->setMatchCount($arrayResult[0]['matchCount']);
 
-        return $aggredatedGameStat;
+        return $aggregatedGameStat;
     }
 
     /**
@@ -93,16 +99,17 @@ class GameStatisticRepository extends ServiceEntityRepository
         // Loop all result and fill the collection
         foreach ($arrayResult as $entry)
         {
-            $aggredatedGameStat = new AggregatedGameStatistic();
-            $aggredatedGameStat->setKillAverage($entry['killAverage']);
-            $aggredatedGameStat->setDeathAverage($entry['deathAverage']);
-            $aggredatedGameStat->setAssistAverage($entry['assistAverage']);
-            $aggredatedGameStat->setScoreAverage($entry['scoreAverage']);
-            $aggredatedGameStat->setHeadshotAverage($entry['headshotAverage']);
-            $aggredatedGameStat->setBodyshotAverage($entry['bodyshotAverage']);
-            $aggredatedGameStat->setLegshotAverage($entry['legshotAverage']);
+            $aggregatedGameStat = new AggregatedGameStatistic();
+            $aggregatedGameStat->setKillAverage($entry['killAverage']);
+            $aggregatedGameStat->setDeathAverage($entry['deathAverage']);
+            $aggregatedGameStat->setAssistAverage($entry['assistAverage']);
+            $aggregatedGameStat->setScoreAverage($entry['scoreAverage']);
+            $aggregatedGameStat->setHeadshotAverage($entry['headshotAverage']);
+            $aggregatedGameStat->setBodyshotAverage($entry['bodyshotAverage']);
+            $aggregatedGameStat->setLegshotAverage($entry['legshotAverage']);
+            $aggregatedGameStat->setMatchCount($entry['matchCount']);
 
-            $collection->set($entry[$groupByField], $aggredatedGameStat);
+            $collection->set($entry[$groupByField], $aggregatedGameStat);
         }
 
         return $collection;

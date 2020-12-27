@@ -15,7 +15,7 @@ class AggregatedGameStatistic
     /**
      * @var int
      */
-    private $totalMatchPlayed;
+    private $matchCount;
 
     /**
      * @var int
@@ -60,17 +60,17 @@ class AggregatedGameStatistic
     /**
      * @return int
      */
-    public function getTotalMatchPlayed(): int
+    public function getMatchCount(): int
     {
-        return $this->totalMatchPlayed;
+        return $this->matchCount;
     }
 
     /**
-     * @param int $totalMatchPlayed
+     * @param int $matchCount
      */
-    public function setTotalMatchPlayed(int $totalMatchPlayed): void
+    public function setMatchCount(int $matchCount): void
     {
-        $this->totalMatchPlayed = $totalMatchPlayed;
+        $this->matchCount = $matchCount;
     }
 
     /**
