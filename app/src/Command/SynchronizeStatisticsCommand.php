@@ -4,12 +4,15 @@
 namespace App\Command;
 
 
+use App\Dto\ContentDto;
 use App\Dto\ContentItemDto;
 use App\Dto\DamageDto;
 use App\Dto\MatchDto;
 use App\Dto\PlayerDto;
 use App\Dto\PlayerRoundStatsDto;
 use App\Dto\RoundResultDto;
+use App\Dto\TeamDto;
+use App\Dto\ValContent\ActDto;
 use App\Dto\ValMatch\MatchlistEntryDto;
 use App\Entity\GameStatistic;
 use App\Entity\Player;
@@ -94,21 +97,12 @@ class SynchronizeStatisticsCommand extends Command
     {
         $totalMatchProcessed = 0;
 
-        // Get Valorant agents
-        /**
-         * @var Collection<ContentItemDto>
-         */
-        $valorantAgents = $this->riotApiService->getValorantAgents();
+        // Get Valorant content information
+        $valorantContent = $this->riotApiService->getValorantContent();
 
-        // Create a MAP of agents for later needs
-        $valAgentsMap = [];
-        /**
-         * @var ContentItemDto $agent
-         */
-        foreach ($valorantAgents as $agent)
-        {
-            $valAgentsMap[strtolower($agent->getId())] = $agent->getName();
-        }
+        // Get MAP of agents and seasons for later needs
+        $valAgentsMap = $this->getValorantAgents($valorantContent);
+        $valSeasonsMap = $this->getSeasons($valorantContent);
 
         // Get all players from database
         $players = $this->entityManager->getRepository(Player::class)->findAll();
@@ -172,7 +166,7 @@ class SynchronizeStatisticsCommand extends Command
                 if($matchDto->getMatchInfo()->isCompleted())
                 {
                     // Persist game statistics of player
-                    $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap);
+                    $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
                 }
             }
         }
@@ -194,17 +188,65 @@ class SynchronizeStatisticsCommand extends Command
     }
 
     /**
+     * @param ContentDto $contentDto Information that will be processed to get agents
+     * informations.
+     * @return array Array containing valorant agent names using agentID as key.
+     */
+    private function getValorantAgents(ContentDto $contentDto): array
+    {
+        // Create a MAP of agents for later needs
+        $valAgentsMap = [];
+
+        // Get characters info
+        $valorantAgents = $contentDto->getCharacters();
+
+        /**
+         * @var ContentItemDto $agent
+         */
+        foreach ($valorantAgents as $agent)
+        {
+            $valAgentsMap[strtolower($agent->getId())] = $agent->getName();
+        }
+
+        return $valAgentsMap;
+    }
+
+    /**
+     * @param ContentDto $contentDto Information that will be processed to get seasons
+     * information.
+     * @return array Array containing Valorant seasons name (ie. act) using seasonID as key.
+     */
+    private function getSeasons(ContentDto $contentDto): array
+    {
+        // Create a MAP of agents for later needs
+        $valSeasonsMap = [];
+
+        // Get characters info
+        $acts = $contentDto->getActs();
+
+        /**
+         * @var ActDto $act
+         */
+        foreach ($acts as $act)
+        {
+            $valSeasonsMap[strtolower($act->getId())] = $act->getName();
+        }
+
+        return $valSeasonsMap;
+    }
+
+    /**
      * @param MatchDto $matchDto
      * @param Player $player
      * @param array $valAgentsMap
-     * @throws ORMException
-     *
-     * This function create a GameStatistic from $matchDto info and add it to the $player.
+     * @param array $valSeasonsMap
+     * @throws ORMException This function create a GameStatistic from $matchDto info and add it to the $player.
      */
     private function addGameStatististicToPlayer(
         MatchDto $matchDto,
         Player $player,
-        array $valAgentsMap)
+        array $valAgentsMap,
+        array $valSeasonsMap)
     {
         $gameStatistic = new GameStatistic();
         $gameStatistic->setPlayer($player);
@@ -231,13 +273,42 @@ class SynchronizeStatisticsCommand extends Command
         // Fill agents played name
         $gameStatistic->setPlayedAgent($valAgentsMap[$playerDto->getCharacterId()]);
 
-        // Fill statistics
+        // Fill statistics matchInfo
+        $gameStatistic->setGameStartMillis($matchDto->getMatchInfo()->getGameStartMillis());
+        $gameStatistic->setMatchId($matchDto->getMatchInfo()->getMatchId());
+        $gameStatistic->setQueueId($matchDto->getMatchInfo()->getQueueId());
+        $gameStatistic->setSeason($valSeasonsMap[$matchDto->getMatchInfo()->getSeasonId()]);
+
+        // Fill statistics match player info
         $gameStatistic->setAssistCounter($playerDto->getStats()->getAssists());
         $gameStatistic->setKillCounter($playerDto->getStats()->getKills());
         $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
-        $gameStatistic->setMatchId($matchDto->getMatchInfo()->getMatchId());
         $gameStatistic->setScore($playerDto->getStats()->getScore());
         $gameStatistic->setPlaytimeMillis($playerDto->getStats()->getPlaytimeMillis());
+
+        // Check if player won or loose
+        /**
+         * @var Collection<TeamDto> $winningTeamDtoCollection
+         */
+        $winningTeamDtoCollection = $matchDto->getTeams()->filter(
+            function(TeamDto $teamDto){
+                return $teamDto->isWon();
+        });
+        // Control check
+        if($winningTeamDtoCollection->count() != 1)
+        {
+            $this->logger->error(
+                'More than 1 team won the matchId '. $matchDto->getMatchInfo()->getMatchId()
+            );
+        }
+        /**
+         * @var TeamDto $winningTeamDto
+         */
+        $winningTeamDto = $winningTeamDtoCollection->first();
+        $gameStatistic->setWon(false); // Init to false
+        if($playerDto->getTeamId() == $winningTeamDto->getTeamId()){
+            $gameStatistic->setWon(true);
+        }
 
         $totalHeadshots = 0;
         $totalBodyshots = 0;

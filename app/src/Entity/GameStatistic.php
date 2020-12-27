@@ -69,9 +69,29 @@ class GameStatistic
     private $matchId;
 
     /**
-     * @ORM\Column(type="integer")
+     * @ORM\Column(type="bigint")
      */
     private $playtimeMillis;
+
+    /**
+     * @ORM\Column(type="string", length=50)
+     */
+    private $queueId;
+
+    /**
+     * @ORM\Column(type="bigint")
+     */
+    private $gameStartMillis;
+
+    /**
+     * @ORM\Column(type="string", length=50)
+     */
+    private $season;
+
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $won;
 
     public function getId(): ?int
     {
@@ -198,14 +218,62 @@ class GameStatistic
         return $this;
     }
 
-    public function getPlaytimeMillis(): ?int
+    public function getPlaytimeMillis(): ?string
     {
         return $this->playtimeMillis;
     }
 
-    public function setPlaytimeMillis(int $playtimeMillis): self
+    public function setPlaytimeMillis(string $playtimeMillis): self
     {
         $this->playtimeMillis = $playtimeMillis;
+
+        return $this;
+    }
+
+    public function getQueueId(): ?string
+    {
+        return $this->queueId;
+    }
+
+    public function setQueueId(string $queueId): self
+    {
+        $this->queueId = $queueId;
+
+        return $this;
+    }
+
+    public function getGameStartMillis(): ?string
+    {
+        return $this->gameStartMillis;
+    }
+
+    public function setGameStartMillis(string $gameStartMillis): self
+    {
+        $this->gameStartMillis = $gameStartMillis;
+
+        return $this;
+    }
+
+    public function getSeason(): ?string
+    {
+        return $this->season;
+    }
+
+    public function setSeason(string $season): self
+    {
+        $this->season = $season;
+
+        return $this;
+    }
+
+    public function getWon(): ?bool
+    {
+        return $this->won;
+    }
+
+    public function setWon(bool $won): self
+    {
+        $this->won = $won;
 
         return $this;
     }

@@ -69,10 +69,10 @@ class RiotApiService
     }
 
     /**
-     * @return Collection<
+     * @return ContentDto Valorant content informations DTO (agents ID, seasons ID, maps ID...)
      * @throws GuzzleException
      */
-    public function getValorantAgents() : Collection
+    public function getValorantContent() : ContentDto
     {
         $apiRequest = $this->httpClientRiotApi->request(
             'GET',
@@ -84,9 +84,7 @@ class RiotApiService
         /**
          * @var ContentDto $contentDto
          */
-        $contentDto = $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
-
-        return $contentDto->getCharacters();
+        return $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
     }
 
     /**
