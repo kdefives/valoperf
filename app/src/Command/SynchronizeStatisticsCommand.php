@@ -295,19 +295,27 @@ class SynchronizeStatisticsCommand extends Command
                 return $teamDto->isWon();
         });
         // Control check
-        if($winningTeamDtoCollection->count() != 1)
+        if($winningTeamDtoCollection->count() > 1)
         {
-            $this->logger->error(
+            $this->logger->warning(
                 'More than 1 team won the matchId '. $matchDto->getMatchInfo()->getMatchId()
             );
         }
         /**
          * @var TeamDto $winningTeamDto
          */
-        $winningTeamDto = $winningTeamDtoCollection->first();
         $gameStatistic->setWon(false); // Init to false
-        if($playerDto->getTeamId() == $winningTeamDto->getTeamId()){
-            $gameStatistic->setWon(true);
+        if($winningTeamDtoCollection->count() > 0)
+        {
+            $winningTeamDto = $winningTeamDtoCollection->first();
+            if ($playerDto->getTeamId() == $winningTeamDto->getTeamId())
+            {
+                $gameStatistic->setWon(true);
+            }
+        }else{
+            $this->logger->debug(
+                'Equality match detected for match ID '. $matchDto->getMatchInfo()->getMatchId()
+            );
         }
 
         $totalHeadshots = 0;
