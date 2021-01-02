@@ -25,11 +25,13 @@ class GameStatisticRepository extends ServiceEntityRepository
 
     /**
      * @param Player $player
+     * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
      * @return array Return aggregated statistics of $player
      */
     private function findAggregatedStats(
         Player $player,
+        string $queueId,
         string $groupByField = null): array
     {
         // @TODO: To be replaced later...
@@ -49,7 +51,9 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->addSelect("COUNT('*') as matchCount")
             ->addSelect('SUM(gs.won) as winCount')
             ->where('gs.player = :player_id')
-            ->setParameter('player_id', $playerId);
+            ->andWhere('gs.queueId = :queue_id')
+            ->setParameter('player_id', $playerId)
+            ->setParameter('queue_id', $queueId);
 
         if(!is_null($groupByField))
         {
@@ -66,12 +70,13 @@ class GameStatisticRepository extends ServiceEntityRepository
 
     /**
      * @param Player $player
+     * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
      * @return AggregatedGameStatistic|null
      * Return $player global statistics. Null returned if not data found.
      */
-    public function findGlobalStats(Player $player): ?AggregatedGameStatistic
+    public function findGlobalStats(Player $player, string $queueId): ?AggregatedGameStatistic
     {
-        $arrayResult = $this->findAggregatedStats($player);
+        $arrayResult = $this->findAggregatedStats($player, $queueId);
 
         // Return null if no data found
         if($arrayResult[0]['matchCount'] == 0)
@@ -96,11 +101,15 @@ class GameStatisticRepository extends ServiceEntityRepository
     /**
      * @param Player $player
      * @param string $groupByField Field to groupBy statistics using $groupByField field.
+     * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
      * @return Collection<AggregatedGameStatistic> Each key of collection returned are $groupByField.
      */
-    public function findAggregatedStatsGroupBy(Player $player, string $groupByField): Collection
+    public function findAggregatedStatsGroupBy(
+        Player $player,
+        string $groupByField,
+        string $queueId): Collection
     {
-        $arrayResult = $this->findAggregatedStats($player, $groupByField);
+        $arrayResult = $this->findAggregatedStats($player, $queueId, $groupByField);
 
         $collection = new ArrayCollection();
 

@@ -2,7 +2,7 @@
 
 namespace App\Form;
 
-use App\Model\ShowStatisticsForm;
+use App\Form\Model\ShowStatisticsForm;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -16,6 +16,9 @@ class ShowStatisticsFormType extends AbstractType
         $builder
             ->add('searchPeriod', ChoiceType::class, [
                 'choices' => ShowStatisticsForm::SEARCH_PERIOD
+            ])
+            ->add('queueId', ChoiceType::class, [
+                'choices' => ShowStatisticsForm::QUEUE_ID
             ])
             ->add('save', SubmitType::class, [
                 'label' => 'Show stats »'

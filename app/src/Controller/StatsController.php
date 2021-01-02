@@ -5,7 +5,7 @@ namespace App\Controller;
 use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Form\ShowStatisticsFormType;
-use App\Model\ShowStatisticsForm;
+use App\Form\Model\ShowStatisticsForm;
 use App\Repository\GameStatisticRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -50,9 +50,14 @@ class StatsController extends AbstractController
             $gameStatisticRepository = $this->getDoctrine()
                 ->getRepository(GameStatistic::class);
 
-            // Get playerStats grouped by agents
-            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy($player, 'playedAgent');
-            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats($player);
+            // Get playerStats grouped by agents for the selected queue ID
+            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy(
+                $player,
+                'playedAgent',
+                $stats->getQueueId());
+
+            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats(
+                $player, $stats->getQueueId());
 
             // Display form
             return $this->render('statistics/display.html.twig', [

@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Model;
+namespace App\Form\Model;
 
 /**
  * Class ShowStatisticsForm
@@ -20,12 +20,22 @@ class ShowStatisticsForm
         'Since the beginning of the game' => 999999999 //day
     );
 
+    const QUEUE_ID = array(
+        'Competitive' => 'competitive', // ranked
+        'Unranked' => 'unrated' // Unranked
+    );
+
     /**
-     * @var int $searchPeriod
+     * @var int
      *
      * Timeline used to search statistics in the past (ie. last 1 weeks, last 1 one month...)
      */
     private $searchPeriod;
+
+    /**
+     * @var string
+     */
+    private $queueId;
 
     /**
      * @return int
@@ -41,5 +51,21 @@ class ShowStatisticsForm
     public function setSearchPeriod(int $searchPeriod): void
     {
         $this->searchPeriod = $searchPeriod;
+    }
+
+    /**
+     * @return string
+     */
+    public function getQueueId(): string
+    {
+        return $this->queueId;
+    }
+
+    /**
+     * @param string $queueId
+     */
+    public function setQueueId(string $queueId): void
+    {
+        $this->queueId = $queueId;
     }
 }
