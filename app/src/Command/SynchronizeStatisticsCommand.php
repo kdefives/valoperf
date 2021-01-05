@@ -104,8 +104,12 @@ class SynchronizeStatisticsCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
-        //@TODO: Lock management to avoid multiple execution
-
+        // Lock management to ensure this command is executed once a time
+        $lock = $this->lockFactory->createLock('sync-stats');
+        if (!$lock->acquire()) {
+            $this->logger->warning('Console command already running. By pass this run.');
+            return Command::SUCCESS;
+        }
 
         $totalMatchProcessed = 0;
 
@@ -123,17 +127,15 @@ class SynchronizeStatisticsCommand extends Command
          * @var Player $player
          */
         // Loop all players to check if statistics have to be synchronized
-        foreach ($players as $player)
-        {
+        foreach ($players as $player) {
             // Get puuid of player
             $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
 
             // Refresh player PUUID in database if changed
-            if($player->getPuuid() !== $puuid)
-            {
-                $this->logger->warning('Puuid of player '.$player->getGameName().'#'.
-                    $player->getTagLine().' has changed from '.$player->getPuuid().
-                    ' to '.$puuid
+            if ($player->getPuuid() !== $puuid) {
+                $this->logger->warning('Puuid of player ' . $player->getGameName() . '#' .
+                    $player->getTagLine() . ' has changed from ' . $player->getPuuid() .
+                    ' to ' . $puuid
                 );
                 $player->setPuuid($puuid);
 
@@ -146,7 +148,7 @@ class SynchronizeStatisticsCommand extends Command
             $matchlists = $this->riotApiService->getMatchLists($puuid);
 
             // Get matchIds from matchlists
-            $matchIds = $matchlists->map(function(MatchlistEntryDto $match){
+            $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {
                 return $match->getMatchId();
             })->toArray();
 
@@ -159,7 +161,7 @@ class SynchronizeStatisticsCommand extends Command
             );
 
             // Create array containing only existingMatchIds from database
-            $existingMatchIds = array_map(function(GameStatistic $gameStatistic){
+            $existingMatchIds = array_map(function (GameStatistic $gameStatistic) {
                 return $gameStatistic->getMatchId();
             }, $gameStatistics);
 
@@ -167,16 +169,14 @@ class SynchronizeStatisticsCommand extends Command
             $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
 
             // Loop all matchIds not already synchronized to get data
-            foreach ($matchIdsToSynchronize as $matchId)
-            {
-                $this->logger->notice('Processing matchId '.$matchId.' ...');
+            foreach ($matchIdsToSynchronize as $matchId) {
+                $this->logger->notice('Processing matchId ' . $matchId . ' ...');
 
                 // Get match details
                 $matchDto = $this->riotApiService->getMatch($matchId);
                 $totalMatchProcessed++;
 
-                if($matchDto->getMatchInfo()->isCompleted())
-                {
+                if ($matchDto->getMatchInfo()->isCompleted()) {
                     // Persist game statistics of player
                     $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
                 }
@@ -191,10 +191,13 @@ class SynchronizeStatisticsCommand extends Command
         $execution_time = ($endTimeCommand - $this->startTimeCommand);
 
         $this->logger->notice(
-            count($players).' player(s) processed - '.
-            $totalMatchProcessed. ' match(es) processed '.
-            'Execution time of script : '.$execution_time.' sec'
+            count($players) . ' player(s) processed - ' .
+            $totalMatchProcessed . ' match(es) processed ' .
+            'Execution time of script : ' . $execution_time . ' sec'
         );
+
+        // Release the lock for next run
+        $lock->release();
 
         return Command::SUCCESS;
     }
