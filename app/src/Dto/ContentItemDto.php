@@ -10,9 +10,14 @@ namespace App\Dto;
 class ContentItemDto
 {
     /**
-     * @var string $name
+     * @var string
      */
     private $name;
+
+    /**
+     * @var string
+     */
+    private $id;
 
     /**
      * @return string
@@ -30,5 +35,19 @@ class ContentItemDto
         $this->name = $name;
     }
 
+    /**
+     * @return string
+     */
+    public function getId(): string
+    {
+        return $this->id;
+    }
 
+    /**
+     * @param string $id
+     */
+    public function setId(string $id): void
+    {
+        $this->id = $id;
+    }
 }

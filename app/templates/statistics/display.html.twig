@@ -8,69 +8,74 @@
         </div>
         {{ form(form) }}
 
-        <div class="table-responsive">
-            <table class="table table-striped table-sm">
-                <thead>
-                <tr>
-                    <td>Agent</td>
-                    <td>Use rate</td>
-                    <td>Win rate</td>
-                    <td>Average K/D/A</td>
-                    <td>Average score</td>
-                    <td>Average usage ability 1 per round</td>
-                    <td>Average usage ability 2 per round</td>
-                    <td>Average usage ultimate per round</td>
-                    <td>Average damage per round</td>
-                    <td>Headshot rate</td>
-                    <td>Bodyshot rate</td>
-                    <td>Legshot rate</td>
-                </tr>
-                </thead>
-                <tbody>
-                <tr>
-                    <td>All</td>
-                    <td>-</td>
-                    <td>-</td>
-                    <td>10/7/8</td>
-                    <td>300</td>
-                    <td>-</td>
-                    <td>-</td>
-                    <td>-</td>
-                    <td>160</td>
-                    <td>20%</td>
-                    <td>60%</td>
-                    <td>20%</td>
-                </tr>
-                <tr>
-                    <td>Sage</td>
-                    <td>50%</td>
-                    <td>50%</td>
-                    <td>10/7/8</td>
-                    <td>300</td>
-                    <td>2</td>
-                    <td>2</td>
-                    <td>0.3</td>
-                    <td>160</td>
-                    <td>20%</td>
-                    <td>60%</td>
-                    <td>20%</td>
-                </tr>
-                <tr>
-                    <td>Omen</td>
-                    <td>50%</td>
-                    <td>50%</td>
-                    <td>10/7/8</td>
-                    <td>300</td>
-                    <td>2</td>
-                    <td>2</td>
-                    <td>0.3</td>
-                    <td>160</td>
-                    <td>20%</td>
-                    <td>60%</td>
-                    <td>20%</td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
+        {% if playerStatsGlobal is defined %}
+            {% if playerStatsGlobal is null %}
+                <div class="container">
+                    <p>Data analysis in progress...</p>
+                </div>
+            {% else %}
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h4>Global stats</h4>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <td>Win rate</td>
+                                <td>Average K/D/A</td>
+                                <td>Average score</td>
+                                <td>Headshot rate</td>
+                                <td>Bodyshot rate</td>
+                                <td>Legshot rate</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{{ playerStatsGlobal.winRate is not null ? playerStatsGlobal.winRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.killAverage }} / {{ playerStatsGlobal.deathAverage }} / {{ playerStatsGlobal.assistAverage }}</td>
+                                <td>{{ playerStatsGlobal.scoreAverage }}</td>
+                                <td>{{ playerStatsGlobal.headshotRate is not null ? playerStatsGlobal.headshotRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.bodyshotRate is not null ? playerStatsGlobal.bodyshotRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.legshotRate is not null ? playerStatsGlobal.legshotRate|round(2)~' %' : 'n/a' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h4>Detailed stats</h4>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-sm">
+                        <thead>
+                            <tr>
+                                <td>Agent</td>
+                                <td>Match counter</td>
+                                <td>Win rate</td>
+                                <td>Average K/D/A</td>
+                                <td>Average score</td>
+                                <td>Headshot rate</td>
+                                <td>Bodyshot rate</td>
+                                <td>Legshot rate</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for keyAgent, stats in playerStatsByAgent %}
+                                <tr>
+                                    <td>{{ keyAgent }}</td>
+                                    <td>{{ stats.matchCount }}</td>
+                                    <td>{{ stats.winRate is not null ? stats.winRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.killAverage }} / {{ stats.deathAverage }} / {{ stats.assistAverage }}</td>
+                                    <td>{{ stats.scoreAverage }}</td>
+                                    <td>{{ stats.headshotRate is not null ? stats.headshotRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.bodyshotRate is not null ? stats.bodyshotRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.legshotRate is not null ? stats.legshotRate|round(2)~' %' : 'n/a' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        {% endif %}
     </div>
 {% endblock %}
