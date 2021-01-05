@@ -27,6 +27,7 @@ use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Symfony\Component\Lock\LockFactory;
 
 class SynchronizeStatisticsCommand extends Command
 {
@@ -55,15 +56,22 @@ class SynchronizeStatisticsCommand extends Command
     private $startTimeCommand;
 
     /**
+     * @var LockFactory
+     */
+    private $lockFactory;
+
+    /**
      * SynchronizeStatisticsCommand constructor.
      * @param RiotApiService $riotApiService
      * @param EntityManagerInterface $entityManager
      * @param LoggerInterface $logger
+     * @param LockFactory $lockFactory
      */
     public function __construct(
         RiotApiService $riotApiService,
         EntityManagerInterface $entityManager,
-        LoggerInterface $logger
+        LoggerInterface $logger,
+        LockFactory $lockFactory
     )
     {
         parent::__construct();
@@ -71,6 +79,7 @@ class SynchronizeStatisticsCommand extends Command
         $this->riotApiService = $riotApiService;
         $this->entityManager = $entityManager;
         $this->logger = $logger;
+        $this->lockFactory = $lockFactory;
         $this->startTimeCommand = microtime(true);
     }
 
@@ -95,6 +104,9 @@ class SynchronizeStatisticsCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
+        //@TODO: Lock management to avoid multiple execution
+
+
         $totalMatchProcessed = 0;
 
         // Get Valorant content information
