@@ -1,5 +1,5 @@
 twig:
     default_path: '%kernel.project_dir%/templates'
     globals:
-        application_version_number: 'v0.1.0'
+        application_version_number: 'v0.2.0'
     form_themes: ['bootstrap_4_layout.html.twig']
