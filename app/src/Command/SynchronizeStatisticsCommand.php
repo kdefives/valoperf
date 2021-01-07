@@ -183,9 +183,6 @@ class SynchronizeStatisticsCommand extends Command
             }
         }
 
-        // Flush / commit in database
-        $this->entityManager->flush();
-
         // Calculate script execution time
         $endTimeCommand = microtime(true);
         $execution_time = ($endTimeCommand - $this->startTimeCommand);
@@ -370,5 +367,6 @@ class SynchronizeStatisticsCommand extends Command
 
         // Persist data from player in database
         $this->entityManager->persist($gameStatistic);
+        $this->entityManager->flush();
     }
 }
