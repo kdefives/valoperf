@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "030fdaf89da6a61d1d488a0381613b81",
+    "content-hash": "bad1f07dec8645d920f0a560a5bdc94e",
     "packages": [
         {
             "name": "composer/package-versions-deprecated",
@@ -1398,6 +1398,61 @@
                 "source": "https://github.com/doctrine/sql-formatter/tree/1.1.x"
             },
             "time": "2020-07-30T16:57:33+00:00"
+        },
+        {
+            "name": "facile-it/doctrine-mysql-come-back",
+            "version": "v1.9.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/facile-it/doctrine-mysql-come-back.git",
+                "reference": "086d205115e58e875e2ad5fe53eb8f4fcffc5855"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/facile-it/doctrine-mysql-come-back/zipball/086d205115e58e875e2ad5fe53eb8f4fcffc5855",
+                "reference": "086d205115e58e875e2ad5fe53eb8f4fcffc5855",
+                "shasum": ""
+            },
+            "require": {
+                "doctrine/dbal": "^2.11",
+                "php": "^7.3"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^2.12.17",
+                "phpspec/prophecy-phpunit": "^2.0",
+                "phpunit/phpunit": "^9.4"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Facile\\DoctrineMySQLComeBack\\Doctrine\\DBAL\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "Apache-2.0"
+            ],
+            "authors": [
+                {
+                    "name": "Luca Bo",
+                    "email": "luca.boeri@facile.it"
+                }
+            ],
+            "description": "Auto reconnect on Doctrine MySql has gone away exceptions on doctrine/dbal",
+            "keywords": [
+                "Connection",
+                "doctrine",
+                "exception",
+                "has gone away",
+                "mysql",
+                "reconnect",
+                "refresh"
+            ],
+            "support": {
+                "issues": "https://github.com/facile-it/doctrine-mysql-come-back/issues",
+                "source": "https://github.com/facile-it/doctrine-mysql-come-back/tree/v1.9.0"
+            },
+            "time": "2020-10-31T10:07:52+00:00"
         },
         {
             "name": "friendsofphp/proxy-manager-lts",
