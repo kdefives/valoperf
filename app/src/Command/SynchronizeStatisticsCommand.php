@@ -105,7 +105,7 @@ class SynchronizeStatisticsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         // Lock management to ensure this command is executed once a time
-        $lock = $this->lockFactory->createLock('sync-stats');
+        $lock = $this->lockFactory->createLock('sync-stats', 3600);
         if (!$lock->acquire()) {
             $this->logger->warning('Console command already running. By pass this run.');
             return Command::SUCCESS;
