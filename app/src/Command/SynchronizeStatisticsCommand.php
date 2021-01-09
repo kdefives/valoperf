@@ -18,6 +18,7 @@ use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\Common\Collections\Collection;
+use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\ORMException;
@@ -34,6 +35,9 @@ class SynchronizeStatisticsCommand extends Command
 
     // the name of the command (the part after "bin/console")
     protected static $defaultName = 'app:sync-statistics';
+
+    // use 60m as wait_timeout (default MySQL:480m, used hoster:10sec)
+    const MYSQL_WAIT_TIMEOUT = 3600;
 
     /**
      * @var RiotApiService $riotApiService
@@ -101,6 +105,7 @@ class SynchronizeStatisticsCommand extends Command
      * @return int
      * @throws GuzzleException
      * @throws ORMException
+     * @throws Exception
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
@@ -110,6 +115,13 @@ class SynchronizeStatisticsCommand extends Command
             $this->logger->warning('Console command already running. By pass this run.');
             return Command::SUCCESS;
         }
+
+        /*
+        Change database wait_timeout because due to HTTP rate limiter (for Riot),
+        we could reach the limit of wait_timeout if the value is too low (eg. 10 sec)
+        */
+        $this->entityManager->getConnection()->executeQuery('SET SESSION wait_timeout = '. self::MYSQL_WAIT_TIMEOUT);
+        $this->logger->notice('Database variable wait_time set to '. self::MYSQL_WAIT_TIMEOUT .' for this session');
 
         $totalMatchProcessed = 0;
 
