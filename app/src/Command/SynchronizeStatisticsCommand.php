@@ -27,17 +27,23 @@ use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Lock\LockFactory;
 
 class SynchronizeStatisticsCommand extends Command
 {
 
-    // the name of the command (the part after "bin/console")
+    // The name of the command (the part after "bin/console")
     protected static $defaultName = 'app:sync-statistics';
 
-    // use 60m as wait_timeout (default MySQL:480m, used hoster:10sec)
+    // Use 60m as wait_timeout (default MySQL:480m, used hoster:10sec)
     const MYSQL_WAIT_TIMEOUT = 3600;
+
+    // Lock TTL used with LockFactory
+    const LOCK_TTL = 3600;
+
+    const FIRST_STATS_INIT_COMMAND_OPTION = 'firstStatsInit';
 
     /**
      * @var RiotApiService $riotApiService
@@ -96,7 +102,14 @@ class SynchronizeStatisticsCommand extends Command
             // the full command description shown when running the command with
             // the "--help" option
             ->setHelp('This command allows you to synchronize player statistics from Riot API...')
-        ;
+
+            // Command option to sync stats for newcomer only
+            ->addOption(
+                self::FIRST_STATS_INIT_COMMAND_OPTION,
+                null,
+                InputOption::VALUE_NONE,
+                'Execute this command only for newcomers (first stats initialization).',
+            );
     }
 
     /**
@@ -110,10 +123,20 @@ class SynchronizeStatisticsCommand extends Command
     protected function execute(InputInterface $input, OutputInterface $output)
     {
         // Lock management to ensure this command is executed once a time
-        $lock = $this->lockFactory->createLock('sync-stats', 3600);
+        $lockName = $input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION) ? 'sync-stats-first-init' : 'sync-stats';
+        $lock = $this->lockFactory->createLock($lockName, self::LOCK_TTL);
         if (!$lock->acquire()) {
-            $this->logger->warning('Console command already running. By pass this run.');
+            $this->logger->warning('Lock name '.$lockName.' cannot be acquire. '.
+                'Seems this command already running. This run will be bypassed.');
             return Command::SUCCESS;
+        }
+
+        // Display command option value
+        if($input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION))
+        {
+            $this->logger->notice('FIRST_STATS_INIT_COMMAND_OPTION selected, players with field isStatsInitalized set to false will be processed...');
+        }else{
+            $this->logger->notice('FIRST_STATS_INIT_COMMAND_OPTION selected, players with field isStatsInitalized set to true will be processed...');
         }
 
         /*
@@ -132,8 +155,9 @@ class SynchronizeStatisticsCommand extends Command
         $valAgentsMap = $this->getValorantAgents($valorantContent);
         $valSeasonsMap = $this->getSeasons($valorantContent);
 
-        // Get all players from database
-        $players = $this->entityManager->getRepository(Player::class)->findAll();
+        // Get players that will be processed depending of command option (newcomer or not)
+        $players = $this->entityManager->getRepository(Player::class)->findBy(
+            ['isStatsInitialized' => !$input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION)]);
 
         /**
          * @var Player $player
@@ -143,17 +167,12 @@ class SynchronizeStatisticsCommand extends Command
             // Get puuid of player
             $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
 
-            // Refresh player PUUID in database if changed
+            // Log if PUUID changed
             if ($player->getPuuid() !== $puuid) {
                 $this->logger->warning('Puuid of player ' . $player->getGameName() . '#' .
                     $player->getTagLine() . ' has changed from ' . $player->getPuuid() .
                     ' to ' . $puuid
                 );
-                $player->setPuuid($puuid);
-
-                // Persist data from player in database
-                $this->entityManager->persist($player);
-                $this->entityManager->flush();
             }
 
             // Get matchlists of player
@@ -192,6 +211,16 @@ class SynchronizeStatisticsCommand extends Command
                     // Persist game statistics of player
                     $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
                 }
+            }
+
+            // Set this player isStatsInitialized to true and set PUUID if changed
+            if($input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION)){
+                $player->setPuuid($puuid);
+                $player->setIsStatsInitialized(true);
+
+                // Persist data from player in database
+                $this->entityManager->persist($player);
+                $this->entityManager->flush();
             }
         }
 

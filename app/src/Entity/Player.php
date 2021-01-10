@@ -39,6 +39,11 @@ class Player
      */
     private $puuid;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $isStatsInitialized;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -111,6 +116,18 @@ class Player
     public function setPuuid(string $puuid): self
     {
         $this->puuid = $puuid;
+
+        return $this;
+    }
+
+    public function getIsStatsInitialized(): ?bool
+    {
+        return $this->isStatsInitialized;
+    }
+
+    public function setIsStatsInitialized(bool $isStatsInitialized): self
+    {
+        $this->isStatsInitialized = $isStatsInitialized;
 
         return $this;
     }
