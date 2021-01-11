@@ -44,6 +44,11 @@ class Player
      */
     private $isStatsInitialized;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $isStatsInitInProgress;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -128,6 +133,18 @@ class Player
     public function setIsStatsInitialized(bool $isStatsInitialized): self
     {
         $this->isStatsInitialized = $isStatsInitialized;
+
+        return $this;
+    }
+
+    public function getIsStatsInitInProgress(): ?bool
+    {
+        return $this->isStatsInitInProgress;
+    }
+
+    public function setIsStatsInitInProgress(bool $isStatsInitInProgress): self
+    {
+        $this->isStatsInitInProgress = $isStatsInitInProgress;
 
         return $this;
     }

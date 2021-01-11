@@ -18,78 +18,61 @@ use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
 use GuzzleHttp\Exception\GuzzleException;
 use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
-use Symfony\Component\Console\Input\InputInterface;
-use Symfony\Component\Console\Input\InputOption;
-use Symfony\Component\Console\Output\OutputInterface;
-use Symfony\Component\Lock\LockFactory;
 
-class SynchronizeStatisticsCommand extends Command
+/**
+ * Class AbstractSyncStatsCommand
+ * @package App\Command
+ *
+ * This command is an abstract class and should never been called.
+ */
+class AbstractSyncStatsCommand extends Command
 {
-
-    // The name of the command (the part after "bin/console")
-    protected static $defaultName = 'app:sync-statistics';
-
-    // Use 60m as wait_timeout (default MySQL:480m, used hoster:10sec)
-    const MYSQL_WAIT_TIMEOUT = 3600;
-
-    // Lock TTL used with LockFactory
-    const LOCK_TTL = 3600;
-
-    const FIRST_STATS_INIT_COMMAND_OPTION = 'firstStatsInit';
+    protected static $defaultName = 'app:abstract-sync-stats';
 
     /**
      * @var RiotApiService $riotApiService
      */
-    private $riotApiService;
+    protected $riotApiService;
 
     /**
      * @var EntityManager $entityManager
      */
-    private $entityManager;
+    protected $entityManager;
 
     /**
      * @var Logger
      */
-    private $logger;
+    protected $logger;
 
     /**
      * @var float|string
      */
-    private $startTimeCommand;
+    protected $startTimeCommand;
 
     /**
-     * @var LockFactory
-     */
-    private $lockFactory;
-
-    /**
-     * SynchronizeStatisticsCommand constructor.
+     * AbstractSyncStatsCommand constructor.
      * @param RiotApiService $riotApiService
      * @param EntityManagerInterface $entityManager
      * @param LoggerInterface $logger
-     * @param LockFactory $lockFactory
      */
-    public function __construct(
+    protected function __construct(
         RiotApiService $riotApiService,
         EntityManagerInterface $entityManager,
-        LoggerInterface $logger,
-        LockFactory $lockFactory
-    )
+        LoggerInterface $logger)
     {
         parent::__construct();
 
         $this->riotApiService = $riotApiService;
         $this->entityManager = $entityManager;
         $this->logger = $logger;
-        $this->lockFactory = $lockFactory;
         $this->startTimeCommand = microtime(true);
     }
 
@@ -97,147 +80,11 @@ class SynchronizeStatisticsCommand extends Command
     {
         $this
             // the short description shown while running "php bin/console list"
-            ->setDescription('Synchronize player statistics from Riot API.')
+            ->setDescription('This command is an abstract class and should never been called.')
 
             // the full command description shown when running the command with
             // the "--help" option
-            ->setHelp('This command allows you to synchronize player statistics from Riot API...')
-
-            // Command option to sync stats for newcomer only
-            ->addOption(
-                self::FIRST_STATS_INIT_COMMAND_OPTION,
-                null,
-                InputOption::VALUE_NONE,
-                'Execute this command only for newcomers (first stats initialization).',
-            );
-    }
-
-    /**
-     * @param InputInterface $input
-     * @param OutputInterface $output
-     * @return int
-     * @throws GuzzleException
-     * @throws ORMException
-     * @throws Exception
-     */
-    protected function execute(InputInterface $input, OutputInterface $output)
-    {
-        // Lock management to ensure this command is executed once a time
-        $lockName = $input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION) ? 'sync-stats-first-init' : 'sync-stats';
-        $lock = $this->lockFactory->createLock($lockName, self::LOCK_TTL);
-        if (!$lock->acquire()) {
-            $this->logger->warning('Lock name '.$lockName.' cannot be acquire. '.
-                'Seems this command already running. This run will be bypassed.');
-            return Command::SUCCESS;
-        }
-
-        // Display command option value
-        if($input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION))
-        {
-            $this->logger->notice('FIRST_STATS_INIT_COMMAND_OPTION selected, players with field isStatsInitalized set to false will be processed...');
-        }else{
-            $this->logger->notice('FIRST_STATS_INIT_COMMAND_OPTION selected, players with field isStatsInitalized set to true will be processed...');
-        }
-
-        /*
-        Change database wait_timeout because due to HTTP rate limiter (for Riot),
-        we could reach the limit of wait_timeout if the value is too low (eg. 10 sec)
-        */
-        $this->entityManager->getConnection()->executeQuery('SET SESSION wait_timeout = '. self::MYSQL_WAIT_TIMEOUT);
-        $this->logger->notice('Database variable wait_time set to '. self::MYSQL_WAIT_TIMEOUT .' for this session');
-
-        $totalMatchProcessed = 0;
-
-        // Get Valorant content information
-        $valorantContent = $this->riotApiService->getValorantContent();
-
-        // Get MAP of agents and seasons for later needs
-        $valAgentsMap = $this->getValorantAgents($valorantContent);
-        $valSeasonsMap = $this->getSeasons($valorantContent);
-
-        // Get players that will be processed depending of command option (newcomer or not)
-        $players = $this->entityManager->getRepository(Player::class)->findBy(
-            ['isStatsInitialized' => !$input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION)]);
-
-        /**
-         * @var Player $player
-         */
-        // Loop all players to check if statistics have to be synchronized
-        foreach ($players as $player) {
-            // Get puuid of player
-            $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
-
-            // Log if PUUID changed
-            if ($player->getPuuid() !== $puuid) {
-                $this->logger->warning('Puuid of player ' . $player->getGameName() . '#' .
-                    $player->getTagLine() . ' has changed from ' . $player->getPuuid() .
-                    ' to ' . $puuid
-                );
-            }
-
-            // Get matchlists of player
-            $matchlists = $this->riotApiService->getMatchLists($puuid);
-
-            // Get matchIds from matchlists
-            $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {
-                return $match->getMatchId();
-            })->toArray();
-
-            // Get matchlists already in database
-            $gameStatistics = $this->entityManager->getRepository(GameStatistic::class)->findBy(
-                array(
-                    'player' => $player,
-                    'matchId' => $matchIds
-                )
-            );
-
-            // Create array containing only existingMatchIds from database
-            $existingMatchIds = array_map(function (GameStatistic $gameStatistic) {
-                return $gameStatistic->getMatchId();
-            }, $gameStatistics);
-
-            // Get matchId not already in database
-            $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
-
-            // Loop all matchIds not already synchronized to get data
-            foreach ($matchIdsToSynchronize as $matchId) {
-                $this->logger->notice('Processing matchId ' . $matchId . ' ...');
-
-                // Get match details
-                $matchDto = $this->riotApiService->getMatch($matchId);
-                $totalMatchProcessed++;
-
-                if ($matchDto->getMatchInfo()->isCompleted()) {
-                    // Persist game statistics of player
-                    $this->addGameStatististicToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
-                }
-            }
-
-            // Set this player isStatsInitialized to true and set PUUID if changed
-            if($input->getOption(self::FIRST_STATS_INIT_COMMAND_OPTION)){
-                $player->setPuuid($puuid);
-                $player->setIsStatsInitialized(true);
-
-                // Persist data from player in database
-                $this->entityManager->persist($player);
-                $this->entityManager->flush();
-            }
-        }
-
-        // Calculate script execution time
-        $endTimeCommand = microtime(true);
-        $execution_time = ($endTimeCommand - $this->startTimeCommand);
-
-        $this->logger->notice(
-            count($players) . ' player(s) processed - ' .
-            $totalMatchProcessed . ' match(es) processed ' .
-            'Execution time of script : ' . $execution_time . ' sec'
-        );
-
-        // Release the lock for next run
-        $lock->release();
-
-        return Command::SUCCESS;
+            ->setHelp('This command is an abstract class and should never been called.');
     }
 
     /**
@@ -245,7 +92,7 @@ class SynchronizeStatisticsCommand extends Command
      * informations.
      * @return array Array containing valorant agent names using agentID as key.
      */
-    private function getValorantAgents(ContentDto $contentDto): array
+    protected function getValorantAgents(ContentDto $contentDto): array
     {
         // Create a MAP of agents for later needs
         $valAgentsMap = [];
@@ -269,7 +116,7 @@ class SynchronizeStatisticsCommand extends Command
      * information.
      * @return array Array containing Valorant seasons name (ie. act) using seasonID as key.
      */
-    private function getSeasons(ContentDto $contentDto): array
+    protected function getSeasons(ContentDto $contentDto): array
     {
         // Create a MAP of agents for later needs
         $valSeasonsMap = [];
@@ -293,9 +140,12 @@ class SynchronizeStatisticsCommand extends Command
      * @param Player $player
      * @param array $valAgentsMap
      * @param array $valSeasonsMap
-     * @throws ORMException This function create a GameStatistic from $matchDto info and add it to the $player.
+     * @throws ORMException
+     *
+     * This function create and persist in database a GameStatistic from $matchDto info and
+     * add it to the $player.
      */
-    private function addGameStatististicToPlayer(
+    protected function addGameStatisticToPlayer(
         MatchDto $matchDto,
         Player $player,
         array $valAgentsMap,
@@ -346,7 +196,7 @@ class SynchronizeStatisticsCommand extends Command
         $winningTeamDtoCollection = $matchDto->getTeams()->filter(
             function(TeamDto $teamDto){
                 return $teamDto->isWon();
-        });
+            });
         // Control check
         if($winningTeamDtoCollection->count() > 1)
         {
@@ -409,5 +259,77 @@ class SynchronizeStatisticsCommand extends Command
         // Persist data from player in database
         $this->entityManager->persist($gameStatistic);
         $this->entityManager->flush();
+    }
+
+    /**
+     * @param Player $player
+     * @param array $valAgentsMap
+     * @param array $valSeasonsMap
+     * @return int Return the number of matches processed
+     * @throws ORMException
+     * @throws OptimisticLockException
+     * @throws GuzzleException
+     *
+     * This function process and synchronize all matches of $player.
+     */
+    protected function syncPlayerMatches(Player $player, array $valAgentsMap, array $valSeasonsMap): int
+    {
+        $matchProcessed = 0;
+
+        // Get puuid of player
+        $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
+
+        // Log if PUUID changed
+        if ($player->getPuuid() !== $puuid) {
+            $this->logger->warning('Puuid of player ' . $player->getGameName() . '#' .
+                $player->getTagLine() . ' has changed from ' . $player->getPuuid() .
+                ' to ' . $puuid
+            );
+
+            // Change player PUUID in database
+            $player->setPuuid($puuid);
+            $this->entityManager->persist($player);
+            $this->entityManager->flush();
+        }
+
+        // Get matchlists of player
+        $matchlists = $this->riotApiService->getMatchLists($puuid);
+
+        // Get matchIds from matchlists
+        $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {
+            return $match->getMatchId();
+        })->toArray();
+
+        // Get matchlists already in database
+        $gameStatistics = $this->entityManager->getRepository(GameStatistic::class)->findBy(
+            array(
+                'player' => $player,
+                'matchId' => $matchIds
+            )
+        );
+
+        // Create array containing only existingMatchIds from database
+        $existingMatchIds = array_map(function (GameStatistic $gameStatistic) {
+            return $gameStatistic->getMatchId();
+        }, $gameStatistics);
+
+        // Get matchId not already in database
+        $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
+
+        // Loop all matchIds not already synchronized to get data
+        foreach ($matchIdsToSynchronize as $matchId) {
+            $this->logger->notice('Processing matchId ' . $matchId . ' ...');
+
+            // Get match details
+            $matchDto = $this->riotApiService->getMatch($matchId);
+            $matchProcessed++;
+
+            if ($matchDto->getMatchInfo()->isCompleted()) {
+                // Persist game statistics of player
+                $this->addGameStatisticToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
+            }
+        }
+
+        return $matchProcessed;
     }
 }
