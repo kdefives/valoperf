@@ -63,7 +63,7 @@ class AbstractSyncStatsCommand extends Command
      * @param EntityManagerInterface $entityManager
      * @param LoggerInterface $logger
      */
-    protected function __construct(
+    public function __construct(
         RiotApiService $riotApiService,
         EntityManagerInterface $entityManager,
         LoggerInterface $logger)
