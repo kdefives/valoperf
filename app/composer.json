@@ -11,7 +11,6 @@
         "doctrine/doctrine-bundle": "^2.1",
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "doctrine/orm": "^2.7",
-        "facile-it/doctrine-mysql-come-back": "^1.8",
         "guzzlehttp/guzzle": "^7.2",
         "kevinrob/guzzle-cache-middleware": "^3.3",
         "knplabs/knp-paginator-bundle": "^5.4",
