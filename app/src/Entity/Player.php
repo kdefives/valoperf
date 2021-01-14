@@ -49,6 +49,16 @@ class Player
      */
     private $isStatsInitInProgress;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $isPlayerRequester;
+
+    /**
+     * @ORM\Column(type="string", length=255, nullable=true)
+     */
+    private $mail;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -145,6 +155,30 @@ class Player
     public function setIsStatsInitInProgress(bool $isStatsInitInProgress): self
     {
         $this->isStatsInitInProgress = $isStatsInitInProgress;
+
+        return $this;
+    }
+
+    public function getIsPlayerRequester(): ?bool
+    {
+        return $this->isPlayerRequester;
+    }
+
+    public function setIsPlayerRequester(bool $isPlayerRequester): self
+    {
+        $this->isPlayerRequester = $isPlayerRequester;
+
+        return $this;
+    }
+
+    public function getMail(): ?string
+    {
+        return $this->mail;
+    }
+
+    public function setMail(?string $mail): self
+    {
+        $this->mail = $mail;
 
         return $this;
     }
