@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
+use App\Form\Model\ShowStatisticsForm;
 use App\Model\AggregatedGameStatistic;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -26,12 +27,14 @@ class GameStatisticRepository extends ServiceEntityRepository
     /**
      * @param Player $player
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
+     * @param int $searchPeriod Only stats of this period will be returned
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
      * @return array Return aggregated statistics of $player
      */
     private function findAggregatedStats(
         Player $player,
         string $queueId,
+        int $searchPeriod,
         string $groupByField = null): array
     {
         // @TODO: To be replaced later...
@@ -55,6 +58,19 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->setParameter('player_id', $playerId)
             ->setParameter('queue_id', $queueId);
 
+        // Search Period
+        if($searchPeriod != ShowStatisticsForm::SEARCH_PERIOD['Since the beginning of the game'])
+        {
+            // Calculate search Period in milliseconds
+            $currentTimestampMillis = intval(microtime(true) * 1000);
+            $searchPeriodMillis = $searchPeriod * 86400000;
+            $fromSearchPeriodMillis = $currentTimestampMillis - $searchPeriodMillis;
+
+            $qb->andWhere('gs.gameStartMillis >= :game_start_millis');
+            $qb->setParameter('game_start_millis', $fromSearchPeriodMillis);
+        }
+
+        // GroupBy
         if(!is_null($groupByField))
         {
             $qb->addSelect('gs.'.$groupByField);
@@ -70,13 +86,16 @@ class GameStatisticRepository extends ServiceEntityRepository
 
     /**
      * @param Player $player
-     * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
+     * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
+     * @param int $searchPeriod Only stats of given period will be returned
      * @return AggregatedGameStatistic|null
      * Return $player global statistics. Null returned if not data found.
      */
-    public function findGlobalStats(Player $player, string $queueId): ?AggregatedGameStatistic
+    public function findGlobalStats(Player $player,
+                                    string $queueId,
+                                    int $searchPeriod): ?AggregatedGameStatistic
     {
-        $arrayResult = $this->findAggregatedStats($player, $queueId);
+        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod);
 
         // Return null if no data found
         if($arrayResult[0]['matchCount'] == 0)
@@ -102,14 +121,16 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param Player $player
      * @param string $groupByField Field to groupBy statistics using $groupByField field.
      * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
+     * @param int $searchPeriod Only stats of given period will be returned
      * @return Collection<AggregatedGameStatistic> Each key of collection returned are $groupByField.
      */
     public function findAggregatedStatsGroupBy(
         Player $player,
         string $groupByField,
-        string $queueId): Collection
+        string $queueId,
+        int $searchPeriod): Collection
     {
-        $arrayResult = $this->findAggregatedStats($player, $queueId, $groupByField);
+        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod, $groupByField);
 
         $collection = new ArrayCollection();
 

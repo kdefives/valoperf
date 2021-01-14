@@ -54,10 +54,13 @@ class StatsController extends AbstractController
             $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy(
                 $player,
                 'playedAgent',
-                $stats->getQueueId());
+                $stats->getQueueId(),
+                $stats->getSearchPeriod());
 
             $playerStatsGlobal = $gameStatisticRepository->findGlobalStats(
-                $player, $stats->getQueueId());
+                $player,
+                $stats->getQueueId(),
+                $stats->getSearchPeriod());
 
             // Display form
             return $this->render('statistics/display.html.twig', [
