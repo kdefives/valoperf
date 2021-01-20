@@ -19,8 +19,10 @@
     <link rel="icon" href="{{ asset('build/favicon.svg') }}">
 </head>
 <body class="d-flex flex-column h-100">
+
     <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
-        <a class="navbar-brand" href="{{ path('homepage.display') }}">ValoPerf - Performances analyzer</a>
+        <img class="brand-logo fixed-top" src="{{ asset('build/logo.jpeg') }}" alt="Valoperf logo" />
+
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -51,7 +53,7 @@
         <div class="container">
             <hr/>
             <span class="text-muted float-right">Release: {{ application_version_number }}</span>
-            <p>© 2020 ValoPerf · <a href="{{ path('privacyPolicy.display') }}">Privacy and legal mentions</a></p>
+            <p>© 2021 ValoPerf · <a href="{{ path('privacyPolicy.display') }}">Privacy and legal mentions</a></p>
         </div>
     </footer>
 

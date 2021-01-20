@@ -21,7 +21,8 @@ class ShowStatisticsFormType extends AbstractType
                 'choices' => ShowStatisticsForm::QUEUE_ID
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Show stats »'
+                'label' => 'Show stats »',
+                'attr' => ['class' => 'btn btn-light']
             ])
         ;
     }

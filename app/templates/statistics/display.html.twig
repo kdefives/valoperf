@@ -2,12 +2,16 @@
 
 {% block body %}
 
-    <div class="container">
-        <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-            <h1 class="h2">Statistics</h1>
+    <div class="background-red">
+        <div class="container">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">Statistics</h1>
+            </div>
+            {{ form(form) }}
         </div>
-        {{ form(form) }}
+    </div>
 
+    <div class="container">
         {% if playerStatsGlobal is defined %}
             {% if playerStatsGlobal is null %}
                 <div class="container">

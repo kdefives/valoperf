@@ -2,3 +2,66 @@
 body {
     padding-top: 3.5rem;
 }
+
+.jumbotron, .background-red {
+    background-color: #d9565c;
+    color: #fff;
+    border-radius: initial;
+}
+
+.background-red {
+    padding: 10px;
+}
+
+.bg-dark {
+    background-color: #1d1d1b !important;
+}
+
+h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .active > .nav-link, .navbar-dark .navbar-nav .nav-link.show, .navbar-dark .navbar-nav .nav-link.active {
+    color: #d9565c;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: rgba(255, 255, 255, 1);
+}
+
+.btn-primary {
+    color: #1d1d1b;
+}
+
+.brand-logo {
+    display: none;
+}
+
+@media (min-width: 1200px) {
+    .jumbotron {
+        padding-right: 20%;
+    }
+
+    .container {
+        width: 80%;
+    }
+
+    .cypher-img {
+        background-image: url("../images/cypher.png");
+        background-repeat: no-repeat;
+        width: 325px;
+        height: 619px;
+        background-size: 70%;
+        top: -40px;
+        right: -290px;
+    }
+
+    .navbar-collapse {
+        padding-left: 10%;
+    }
+
+    .brand-logo {
+        display: initial;
+        width: 100px;
+        height: 100px;
+        z-index: 2000;
+        left: 1.5%;
+        padding: 0 0 0 0 !important;
+    }
+}

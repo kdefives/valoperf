@@ -10,8 +10,10 @@ class FinderType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
-        $builder->add('save', SubmitType::class, [
-                'label' => 'Find my mates »'
+        $builder->add('save', SubmitType::class,
+            [
+                'label' => 'Find my mates »',
+                'attr'  => ['class' => 'btn btn-secondary btn-dark']
             ])
         ;
     }

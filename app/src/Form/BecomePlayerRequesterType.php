@@ -19,6 +19,7 @@ class BecomePlayerRequesterType extends AbstractType
             ->add('mailConfirmation')
             ->add('save', SubmitType::class, [
                 'label' => 'Become a Player Requester »',
+                'attr'  => ['class' => 'btn btn-secondary btn-dark']
             ])
         ;
     }
