@@ -34,34 +34,46 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
 }
 
 @media (min-width: 1200px) {
-    .jumbotron {
-        padding-right: 20%;
+
+    .container-xl, .container-lg, .container-md, .container-sm, .container {
+        max-width: 900px;
     }
 
-    .container {
-        width: 80%;
+    .jumbotron-subcontainer {
+        padding-right: 200px;
     }
 
     .cypher-img {
         background-image: url("../images/cypher.png");
         background-repeat: no-repeat;
-        width: 325px;
-        height: 619px;
-        background-size: 70%;
+        width: 227px;
+        height: 433px;
+        background-size: 227px 433px;
         top: -40px;
-        right: -290px;
-    }
-
-    .navbar-collapse {
-        padding-left: 10%;
+        right: 0;
     }
 
     .brand-logo {
         display: initial;
-        width: 100px;
-        height: 100px;
+        width: 150px;
+        height: 150px;
         z-index: 2000;
         left: 1.5%;
         padding: 0 0 0 0 !important;
+    }
+
+    #panel-stats-form, #panel-stats-display {
+        background-image: url("../images/vyper.png");
+        background-repeat: no-repeat;
+        background-size: 390px 572px;
+    }
+
+    #panel-stats-form {
+        background-position: right -120px top 0;
+    }
+
+    #panel-stats-display {
+        background-position: right -120px top -334px;
+        min-height: 240px;
     }
 }
