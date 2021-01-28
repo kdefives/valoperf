@@ -6,7 +6,13 @@
             <h1 class="display-3">Analyze your skill</h1>
             <p>ValoPerf allows any Valorant players to follow their game statistics using Riot Valorant API. We created this website to give you more visibility about your skill progression. </p>
             <p>ValoPerf is a free fan projects developed with love for Valorant gamers.</p>
-            <p><a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">Show my stats »</a></p>
+            <p>
+                {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">Show my stats »</a>
+                {% else %}
+                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">Show my stats with Riot ID »  <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-black-rbg.png') }}" alt="Riot logo"/></a>
+                {% endif %}
+            </p>
             <div class="cypher-img position-absolute">
             </div>
         </div>
@@ -19,7 +25,13 @@
             <div class="col-md-6">
                 <h2>Find your mates</h2>
                 <p>By analyzing your game statistics, ValoPerf allows you to find the most relevant players who are playing at the same time and with same skill level as you.</p>
-                <p><a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">Let's go »</a></p>
+                <p>
+                    {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">Let's go »</a>
+                    {% else %}
+                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">Let's go with Riot ID » <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-red-rgb.png') }}" alt="Riot logo"/></a>
+                    {% endif %}
+                </p>
             </div>
             <div class="col-md-6">
                 <h2>Partners</h2>

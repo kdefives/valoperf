@@ -33,6 +33,12 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     display: none;
 }
 
+.btn-riot-icon {
+    height: 1em;
+    width: 1em;
+    vertical-align: sub;
+}
+
 @media (min-width: 1200px) {
 
     .container-xl, .container-lg, .container-md, .container-sm, .container {
