@@ -1,0 +1,23 @@
+knpu_oauth2_client:
+    clients:
+        # configure your clients as described here: https://github.com/knpuniversity/oauth2-client-bundle#configuration
+        # will create service: "knpu.oauth2.client.foo_bar_oauth"
+        # an instance of: KnpU\OAuth2ClientBundle\Client\OAuth2Client
+        riot_oauth:
+            type: generic
+            provider_class: League\OAuth2\Client\Provider\Riot
+
+            # optional: a class that extends OAuth2Client
+            # client_class: Some\Custom\Client
+
+            # optional: if your provider has custom constructor options
+            provider_options:
+                url_authorization: '%env(RIOT_RSO_URL_AUTHORIZATION)%'
+                url_token: '%env(RIOT_RSO_URL_TOKEN)%'
+                url_user_info: '%env(RIOT_RSO_URL_USERINFO)%'
+
+            # now, all the normal options!
+            client_id: '%env(RIOT_RSO_CLIENT_ID)%'
+            client_secret: '%env(RIOT_RSO_CLIENT_SECRET)%'
+            redirect_route: connect_riot_check
+            redirect_params: {}

@@ -17,13 +17,15 @@ use Symfony\Component\Routing\Annotation\Route;
 /**
  * Class FinderController
  * @package App\Controller
+ *
+ * @Route("/mate-finder")
  */
 class FinderController extends AbstractController
 {
 
     /**
      *
-     * @Route("/mate-finder", name="finder.display", methods={"GET","POST"})
+     * @Route("/", name="finder.display", methods={"GET","POST"})
      *
      * @param Request $request
      * @param PaginatorInterface $paginator

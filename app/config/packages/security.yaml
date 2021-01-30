@@ -2,19 +2,30 @@ security:
     # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
     providers:
         # used to reload user from session & other features (e.g. switch_user)
-        in_memory: { memory: ~ }
+        #in_memory: { memory: ~ }
+        app_user_provider:
+            entity:
+                class: App\Entity\Player
+                property: id
     firewalls:
         dev:
             pattern: ^/(_(profiler|wdt)|css|images|js)/
             security: false
         main:
-            anonymous: ~
+            #anonymous: ~
+            anonymous: true
+            lazy: true
+            provider: app_user_provider
 
             # activate different ways to authenticate
             # https://symfony.com/doc/current/security.html#firewalls-authentication
 
             # https://symfony.com/doc/current/security/impersonating_user.html
            # switch_user: true
+
+            guard:
+                authenticators:
+                    - App\Security\RiotAuthenticator
 
 
     # Easy way to control access for large sections of your site
@@ -23,3 +34,8 @@ security:
         #- { path: ^/connect, role: IS_AUTHENTICATED_ANONYMOUSLY }
         #- { path: ^/*, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
+    access_control:
+        # @TODO : Remove comment below when authentication is activated
+        #- { path: ^/statistics, role: IS_AUTHENTICATED_REMEMBERED }
+        #- { path: ^/mate-finder, role: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/*, role: IS_AUTHENTICATED_ANONYMOUSLY }

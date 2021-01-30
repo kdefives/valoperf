@@ -102,6 +102,9 @@
     "guzzlehttp/psr7": {
         "version": "1.7.0"
     },
+    "kdefives/oauth2-riot": {
+        "version": "v0.1.0"
+    },
     "kevinrob/guzzle-cache-middleware": {
         "version": "v3.3.1"
     },
@@ -111,6 +114,18 @@
     "knplabs/knp-paginator-bundle": {
         "version": "v5.4.1"
     },
+    "knpuniversity/oauth2-client-bundle": {
+        "version": "1.20",
+        "recipe": {
+            "repo": "github.com/symfony/recipes-contrib",
+            "branch": "master",
+            "version": "1.20",
+            "ref": "80acc9223a205cbf5d9828fd616c82a374d281dd"
+        },
+        "files": [
+            "config/packages/knpu_oauth2_client.yaml"
+        ]
+    },
     "laminas/laminas-code": {
         "version": "3.4.1"
     },
@@ -119,6 +134,9 @@
     },
     "laminas/laminas-zendframework-bridge": {
         "version": "1.1.1"
+    },
+    "league/oauth2-client": {
+        "version": "2.6.0"
     },
     "monolog/monolog": {
         "version": "2.1.1"

@@ -14,13 +14,16 @@ use Symfony\Component\Routing\Annotation\Route;
 
 
 /**
+ * Class StatsController
+ * @package App\Controller
  *
+ * @Route("/statistics")
  */
 class StatsController extends AbstractController
 {
     /**
      *
-     * @Route("/statistics", name="statistics.display", methods={"GET","POST"})
+     * @Route("/", name="statistics.display", methods={"GET","POST"})
      *
      * @param Request $request
      * @return Response
