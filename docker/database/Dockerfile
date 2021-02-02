@@ -1,3 +1,3 @@
-FROM mariadb:10.3.27
+FROM mariadb:10.3.25
 
 #EXPOSE 3306
