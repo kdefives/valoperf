@@ -20,34 +20,34 @@
 </head>
 <body class="d-flex flex-column h-100">
 
-<div class="bg-dark fixed-top">
-    <div class="container">
-        <img class="brand-logo fixed-top" src="{{ asset('build/logo.jpeg') }}" alt="Valoperf logo" />
+    <div class="bg-dark fixed-top">
+        <div class="container">
+            <img class="brand-logo fixed-top" src="{{ asset('build/logo.jpeg') }}" alt="Valoperf logo" />
 
-        <nav class="navbar navbar-expand-md navbar-dark">
-            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+            <nav class="navbar navbar-expand-md navbar-dark">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarsExampleDefault" aria-controls="navbarsExampleDefault" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
 
-            <div class="collapse navbar-collapse" id="navbarsExampleDefault">
-                <ul class="navbar-nav mr-auto">
-                    <li class="nav-item {% if app.request.get('_route') == 'homepage.display' %}active{% endif %}">
-                        <a class="nav-link" href="{{ path('homepage.display') }}">Home</a>
-                    </li>
-                    <li class="nav-item {% if app.request.get('_route') == 'statistics.display' %}active{% endif %}">
-                        <a class="nav-link" href="{{ path('statistics.display') }}">Stats</a>
-                    </li>
-                    <li class="nav-item {% if app.request.get('_route') == 'finder.display' %}active{% endif %}">
-                        <a class="nav-link" href="{{ path('finder.display') }}">Mate finder</a>
-                    </li>
-                    <li class="nav-item {% if app.request.get('_route') == 'about.display' %}active{% endif %}">
-                        <a class="nav-link" href="{{ path('about.display') }}">About us</a>
-                    </li>
-                </ul>
-            </div>
-        </nav>
+                <div class="collapse navbar-collapse" id="navbarsExampleDefault">
+                    <ul class="navbar-nav mr-auto">
+                        <li class="nav-item {% if app.request.get('_route') == 'homepage.display' %}active{% endif %}">
+                            <a class="nav-link" href="{{ path('homepage.display') }}">Home</a>
+                        </li>
+                        <li class="nav-item {% if app.request.get('_route') == 'statistics.display' %}active{% endif %}">
+                            <a class="nav-link" href="{{ path('statistics.display') }}">Stats</a>
+                        </li>
+                        <li class="nav-item {% if app.request.get('_route') == 'finder.display' %}active{% endif %}">
+                            <a class="nav-link" href="{{ path('finder.display') }}">Mate finder</a>
+                        </li>
+                        <li class="nav-item {% if app.request.get('_route') == 'about.display' %}active{% endif %}">
+                            <a class="nav-link" href="{{ path('about.display') }}">About us</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
     </div>
-</div>
 
     <main role="main" class="flex-shrink-0">
         {% block body %}{% endblock %}
@@ -61,8 +61,31 @@
         </div>
     </footer>
 
+    {# Cookie consent popup #}
+    {% if chcookieconsent_isCookieConsentSavedByUser() == false %}
+        <div id="cookie-consent-popup" class="row">
+            <div class="col-md-4 col-sm-12 button-fixed">
+                <div class="p-3 pb-4 bg-custom text-white">
+                    <div class="row">
+                        <div class="col-10">
+                            <h2>Allow Cookies</h2>
+                        </div>
+                        <div class="col-2 text-center">
+                            <i id="cookie-consent-close-button" class="fas fa-times"></i>
+                        </div>
+                    </div>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
+                        tempor incididunt ut labore et dolore magna aliqua.
+                    </p>
+                    <button type="button" class="btn btn-danger w-100">Accept Cookies</button>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
 {% block javascripts %}
     {{ encore_entry_script_tags('app') }}
+    {{ encore_entry_script_tags('simpleCookieConsentUsingBootstrap_4') }}
 {% endblock %}
 </body>
 </html>
