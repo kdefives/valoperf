@@ -14,6 +14,19 @@
         {{ encore_entry_link_tags('app') }}
     {% endblock %}
 
+    {# Google Analytics only in PROD if cookie 'analytics' allowed #}
+    {% if app.environment == 'prod' and chcookieconsent_isCategoryAllowedByUser('analytics') == true %}
+        <!-- Global site tag (gtag.js) - Google Analytics -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-WP032600M8"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+
+            gtag('config', 'G-WP032600M8');
+        </script>
+    {% endif %}
+
     <title>{% block title %}ValoPerf - Analyze your performances in Valorant{% endblock %}</title>
 
     <link rel="icon" href="{{ asset('build/favicon.svg') }}">
