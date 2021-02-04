@@ -77,9 +77,13 @@
                     <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod
                         tempor incididunt ut labore et dolore magna aliqua.
                     </p>
-                    <button type="button" class="btn btn-danger w-100">Accept Cookies</button>
+                    <button id="cookie-consent-accept-all" type="button" class="btn btn-danger w-100">Accept Cookies</button>
                 </div>
             </div>
+        </div>
+
+        <div id="hidden-cookie-consent-form" class="d-none">
+            {{ render_esi(path('ch_cookie_consent.show')) }}
         </div>
     {% endif %}
 
