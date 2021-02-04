@@ -28,6 +28,11 @@ Encore
         //pattern: /\.(png|jpg|jpeg)$/
     })
 
+    // Copy webFonts
+    .copyFiles({
+        from: './assets/webfonts',
+    })
+
     /*
      * ENTRY CONFIG
      *
@@ -36,6 +41,7 @@ Encore
      */
     .addEntry('app', './assets/app.js')
     .addEntry('finder', './assets/finder.js')
+    .addEntry('simpleCookieConsentUsingBootstrap_4', './assets/simpleCookieConsentUsingBootstrap_4.js')
 
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)

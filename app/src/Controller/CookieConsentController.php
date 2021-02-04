@@ -1,0 +1,24 @@
+<?php
+
+
+namespace App\Controller;
+
+
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+
+class CookieConsentController extends AbstractController
+{
+
+    /**
+     *
+     * @Route("/cookie-preferences", name="cookie.display", methods={"GET", "POST"})
+     *
+     * @return Response
+     */
+    public function display() : Response
+    {
+        return $this->render('cookie/display.html.twig');
+    }
+}

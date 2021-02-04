@@ -11,6 +11,9 @@ import './styles/global.scss';
 // start the Stimulus application
 import './bootstrap';
 
+// import CSS for https://fontawesome.com/ use for cookie consent popup
+import './styles/all.css';
+
 // import custom CSS at the end to override bootstrap css
 import './styles/app.css';
 

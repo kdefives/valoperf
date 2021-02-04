@@ -1,0 +1,15 @@
+{# This template can be used to customize CHCookieConsent/cookie_consent.html.twig #}
+
+{% extends '@!CHCookieConsent/cookie_consent.html.twig' %}
+
+{% block title %}
+{# Overide this block with not value #}
+{% endblock %}
+
+{% block intro %}
+    <p class="ch-cookie-consent__intro">You can change your cookie preferences as you want.</p>
+{% endblock %}
+
+{% block read_more %}
+    <a class="ch-cookie-consent__read-more" href="{% block read_more_link %}{{ path('privacyPolicy.display') }}{% endblock %}">More details about cookie and privacy policy</a>
+{% endblock %}
