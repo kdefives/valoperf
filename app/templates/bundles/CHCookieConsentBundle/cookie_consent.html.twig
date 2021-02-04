@@ -2,6 +2,10 @@
 
 {% extends '@!CHCookieConsent/cookie_consent.html.twig' %}
 
+{% block script %}
+    {{ encore_entry_script_tags('custom_cookie_consent') }}
+{% endblock %}
+
 {% block title %}
 {# Overide this block with not value #}
 {% endblock %}
