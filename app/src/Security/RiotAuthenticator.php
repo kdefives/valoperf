@@ -16,6 +16,7 @@ use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationException;
 use Symfony\Component\Security\Core\User\UserProviderInterface;
+use Symfony\Component\Security\Http\Util\TargetPathTrait;
 
 /**
  * Class RiotAuthenticator used for Riot RSO authentication using knpuniversity/oauth2-client-bundle
@@ -23,11 +24,15 @@ use Symfony\Component\Security\Core\User\UserProviderInterface;
  */
 class RiotAuthenticator extends SocialAuthenticator
 {
+    use TargetPathTrait;
+
     private $clientRegistry;
     private $em;
     private $router;
 
-    public function __construct(ClientRegistry $clientRegistry, EntityManagerInterface $em, RouterInterface $router)
+    public function __construct(ClientRegistry $clientRegistry,
+                                EntityManagerInterface $em,
+                                RouterInterface $router)
     {
         $this->clientRegistry = $clientRegistry;
         $this->em = $em;
@@ -54,22 +59,73 @@ class RiotAuthenticator extends SocialAuthenticator
 
     public function getUser($credentials, UserProviderInterface $userProvider)
     {
-        /** @var RiotUser $riotUser */
+         /** @var RiotUser $riotUser */
         $riotUser = $this->getRiotClient()
             ->fetchUserFromToken($credentials);
 
         // We check we have a matching user
-        $existingUser = $this->em->getRepository(Player::class)->findOneBy(
-            ['gameName' => $riotUser->getUid()]
+        /** @var Player $existingPlayer */
+        $existingPlayer = $this->em->getRepository(Player::class)->findOneBy(
+            ['puuid' => $riotUser->getPuuid()]
         );
 
-        if ($existingUser) {
-            return $existingUser;
+        if ($existingPlayer) { //Player already exists in database
+
+            // Check if gameName and/or tagLine
+            if ($existingPlayer->getGameName() != $riotUser->getGameName()
+                || $existingPlayer->getTagLine() != $riotUser->getTagLine()) {
+                $existingPlayer = $this->updateExistingUserGameNameTagLine($existingPlayer,
+                    $riotUser);
+            }
+
+            return $existingPlayer;
         }
 
-        // If user not in the database, login should fail
-        // @TODO: Create the user in database instead of fail and return user
-        return null;
+        // Register the user for first connection
+        return $this->registerUser($riotUser);
+
+        // If return null, login should fail
+        //return null;
+    }
+
+    /**
+     * @param Player $existingPlayer Player will be updated in database.
+     * @param RiotUser $riotUser User data used to update the $existingPlayer in database
+     * @return Player Return the player refreshed.
+     *
+     * Update the gameName and TagLine of existing player in database and return the player
+     * updated.
+     */
+    private function updateExistingUserGameNameTagLine(Player $existingPlayer,
+                                                       RiotUser $riotUser) : Player
+    {
+        $existingPlayer->setGameName($riotUser->getGameName());
+        $existingPlayer->setTagLine($riotUser->getTagLine());
+
+        $this->em->persist($existingPlayer);
+        $this->em->flush();
+
+        return $existingPlayer;
+    }
+
+    /**
+     * @param RiotUser $riotUser User data used to create the Player in database
+     * @return Player Return the player registered.
+     *
+     * Create the player in database and return the player created.
+     */
+    private function registerUser(RiotUser $riotUser) : Player
+    {
+        $newPlayer = new Player();
+
+        $newPlayer->setPuuid($riotUser->getPuuid());
+        $newPlayer->setGameName($riotUser->getGameName());
+        $newPlayer->setTagLine($riotUser->getTagLine());
+
+        $this->em->persist($newPlayer);
+        $this->em->flush();
+
+        return $newPlayer;
     }
 
     /**
@@ -84,10 +140,15 @@ class RiotAuthenticator extends SocialAuthenticator
 
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, $providerKey)
     {
-        // change "app_homepage" to some route in your app
-        $targetUrl = $this->router->generate('my.route');
+        // Get initial target URI before redirection to RSO (login page or refresh token)
+        $targetPath = $this->getTargetPath($request->getSession(), $providerKey);
 
-        return new RedirectResponse($targetUrl);
+        // Redirect to homepage by default
+        if (!$targetPath) {
+            $targetPath = $this->router->generate('homepage.display');
+        }
+
+        return new RedirectResponse($targetPath);
 
         // or, on success, let the request continue to be handled by the controller
         //return null;
@@ -95,9 +156,13 @@ class RiotAuthenticator extends SocialAuthenticator
 
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception)
     {
-        $message = strtr($exception->getMessageKey(), $exception->getMessageData());
+        //$message = strtr($exception->getMessageKey(), $exception->getMessageData());
+        //return new Response($message, Response::HTTP_FORBIDDEN);
 
-        return new Response($message, Response::HTTP_FORBIDDEN);
+        // Redirect to homepage
+        return new RedirectResponse(
+            '/', // might be the site, where users choose their oauth provider
+        );
     }
 
     /**

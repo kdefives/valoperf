@@ -56,6 +56,11 @@
                         <li class="nav-item {% if app.request.get('_route') == 'about.display' %}active{% endif %}">
                             <a class="nav-link" href="{{ path('about.display') }}">About us</a>
                         </li>
+                        {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
+                            <li class="nav-item {% if app.request.get('_route') == 'app_logout' %}active{% endif %}">
+                                <a class="nav-link" href="{{ path('app_logout') }}">Logout</a>
+                            </li>
+                        {% endif %}
                     </ul>
                 </div>
             </nav>

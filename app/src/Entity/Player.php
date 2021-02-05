@@ -22,11 +22,15 @@ class Player implements UserInterface
 
     /**
      * @ORM\Column(type="string", length=255)
+     *
+     * A gameName could be changed by a player on his Riot account.
      */
     private $gameName;
 
     /**
      * @ORM\Column(type="string", length=255)
+     *
+     * A gameName could be changed by a player on his Riot account.
      */
     private $tagLine;
 
@@ -36,24 +40,26 @@ class Player implements UserInterface
     private $gameStatistics;
 
     /**
-     * @ORM\Column(type="string", length=255)
+     * @ORM\Column(type="string", length=255, unique=true)
+     *
+     * A PUUID should never change (even if region transfers become a thing for val too)
      */
     private $puuid;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isStatsInitialized;
+    private $isStatsInitialized = false;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isStatsInitInProgress;
+    private $isStatsInitInProgress = false;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isPlayerRequester;
+    private $isPlayerRequester = false;
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
@@ -217,8 +223,7 @@ class Player implements UserInterface
      */
     public function getUsername(): string
     {
-        // @TODO : Replace by unique identifier returned by RSO
-        return $this->gameName.'#'.$this->getTagLine();
+        return $this->id.'#'.$this->gameName.'#'.$this->tagLine;
     }
 
     /**

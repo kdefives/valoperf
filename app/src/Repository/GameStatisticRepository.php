@@ -25,7 +25,7 @@ class GameStatisticRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param Player $player
+     * @param Player $player Player used to get stats
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
      * @param int $searchPeriod Only stats of this period will be returned
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
@@ -37,9 +37,7 @@ class GameStatisticRepository extends ServiceEntityRepository
         int $searchPeriod,
         string $groupByField = null): array
     {
-        // @TODO: To be replaced later...
-        //$playerId = $player->getId();
-        $playerId = 1;
+        $playerId = $player->getId();
 
         // automatically knows to select GameStatistic
         // the "gs" is an alias you'll use in the rest of the query
@@ -118,7 +116,7 @@ class GameStatisticRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param Player $player
+     * @param Player $player Player used to get stats
      * @param string $groupByField Field to groupBy statistics using $groupByField field.
      * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
      * @param int $searchPeriod Only stats of given period will be returned

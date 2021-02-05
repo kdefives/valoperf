@@ -1776,12 +1776,12 @@
             "source": {
                 "type": "git",
                 "url": "git@github.com:kdefives/oauth2-riot.git",
-                "reference": "ef004b116e958c7066f365eb9dddf3445b0cde2a"
+                "reference": "ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kdefives/oauth2-riot/zipball/ef004b116e958c7066f365eb9dddf3445b0cde2a",
-                "reference": "ef004b116e958c7066f365eb9dddf3445b0cde2a",
+                "url": "https://api.github.com/repos/kdefives/oauth2-riot/zipball/ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e",
+                "reference": "ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e",
                 "shasum": ""
             },
             "require": {
@@ -1826,7 +1826,7 @@
                 "source": "https://github.com/kdefives/oauth2-riot/tree/v0.1.0",
                 "issues": "https://github.com/kdefives/oauth2-riot/issues"
             },
-            "time": "2021-01-29T17:16:14+00:00"
+            "time": "2021-02-05T14:26:56+00:00"
         },
         {
             "name": "kevinrob/guzzle-cache-middleware",

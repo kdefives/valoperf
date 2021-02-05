@@ -30,9 +30,6 @@ class StatsController extends AbstractController
      */
     public function display(Request $request) : Response
     {
-        /**
-         * @var ShowStatisticsForm $stats
-         */
         $stats = new ShowStatisticsForm();
 
         $form = $this->createForm(ShowStatisticsFormType::class, $stats);
@@ -45,11 +42,10 @@ class StatsController extends AbstractController
             $stats = $form->getData();
 
             // Calculate player statistics
+            /** @var Player $player */
             $player = $this->getUser();
-            $player = new Player();  //@TODO: Delete this line after RSO implemented
-            /**
-             * @var GameStatisticRepository $gameStatisticRepository
-             */
+
+            /** @var GameStatisticRepository $gameStatisticRepository */
             $gameStatisticRepository = $this->getDoctrine()
                 ->getRepository(GameStatistic::class);
 

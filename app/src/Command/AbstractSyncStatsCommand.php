@@ -20,7 +20,6 @@ use App\Service\RiotApiService;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\OptimisticLockException;
 use Doctrine\ORM\ORMException;
 use GuzzleHttp\Exception\GuzzleException;
 use Monolog\Logger;
@@ -267,7 +266,6 @@ class AbstractSyncStatsCommand extends Command
      * @param array $valSeasonsMap
      * @return int Return the number of matches processed
      * @throws ORMException
-     * @throws OptimisticLockException
      * @throws GuzzleException
      *
      * This function process and synchronize all matches of $player.
@@ -276,24 +274,8 @@ class AbstractSyncStatsCommand extends Command
     {
         $matchProcessed = 0;
 
-        // Get puuid of player
-        $puuid = $this->riotApiService->getPuuid($player->getGameName(), $player->getTagLine());
-
-        // Log if PUUID changed
-        if ($player->getPuuid() !== $puuid) {
-            $this->logger->warning('Puuid of player ' . $player->getGameName() . '#' .
-                $player->getTagLine() . ' has changed from ' . $player->getPuuid() .
-                ' to ' . $puuid
-            );
-
-            // Change player PUUID in database
-            $player->setPuuid($puuid);
-            $this->entityManager->persist($player);
-            $this->entityManager->flush();
-        }
-
         // Get matchlists of player
-        $matchlists = $this->riotApiService->getMatchLists($puuid);
+        $matchlists = $this->riotApiService->getMatchLists($player->getPuuid());
 
         // Get matchIds from matchlists
         $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {

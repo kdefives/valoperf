@@ -13,12 +13,17 @@
 
     <div id="panel-stats-display">
         <div class="container">
+            {% if app.user.isStatsInitialized == false %}
+                <div class="container">
+                    <p>
+                        We are processing your statistics for the first time. Please wait
+                        few minutes and refresh...
+                    </p>
+                </div>
+            {% endif %}
+
             {% if playerStatsGlobal is defined %}
-                {% if playerStatsGlobal is null %}
-                    <div class="container">
-                        <p>Data analysis in progress...</p>
-                    </div>
-                {% else %}
+                {% if playerStatsGlobal is not null %}
                     <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                         <h4>Global stats</h4>
                     </div>

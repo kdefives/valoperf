@@ -32,8 +32,7 @@ class RiotRsoController extends AbstractController
         return $clientRegistry
             ->getClient('riot_oauth') // key used in config/packages/knpu_oauth2_client.yaml
             ->redirect(
-                // @TODO : Scope to change waiting for Riot RSO documentation to know which scope
-                ['openid', 'profile', 'email'], // the scopes you want to access
+                ['openid'], // the scopes you want to access
                 []
             );
     }
