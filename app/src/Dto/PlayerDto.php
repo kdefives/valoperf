@@ -25,12 +25,16 @@ class PlayerDto
     private $partyId;
 
     /**
-     * @var string $characterId
+     * Can be null in case of spectators.
+     *
+     * @var string|null $characterId
      */
     private $characterId;
 
     /**
-     * @var PlayerStatsDto $stats
+     * Can be null in case of spectators.
+     *
+     * @var PlayerStatsDto|null $stats
      */
     private $stats;
 
@@ -98,33 +102,33 @@ class PlayerDto
     }
 
     /**
-     * @return string
+     * @return string|null
      */
-    public function getCharacterId(): string
+    public function getCharacterId(): ?string
     {
         return $this->characterId;
     }
 
     /**
-     * @param string $characterId
+     * @param string|null $characterId
      */
-    public function setCharacterId(string $characterId): void
+    public function setCharacterId(?string $characterId): void
     {
         $this->characterId = $characterId;
     }
 
     /**
-     * @return PlayerStatsDto
+     * @return PlayerStatsDto|null
      */
-    public function getStats(): PlayerStatsDto
+    public function getStats(): ?PlayerStatsDto
     {
         return $this->stats;
     }
 
     /**
-     * @param PlayerStatsDto $stats
+     * @param PlayerStatsDto|null $stats
      */
-    public function setStats(PlayerStatsDto $stats): void
+    public function setStats(?PlayerStatsDto $stats): void
     {
         $this->stats = $stats;
     }
