@@ -28,7 +28,7 @@ security:
                     - App\Security\RiotAuthenticator
 
             logout:
-                path: app_logout
+                path: app_riot_disconnect
                 # where to redirect after logout
                 target: homepage.display
 
