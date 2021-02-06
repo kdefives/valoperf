@@ -14,11 +14,13 @@
     <div id="panel-stats-display">
         <div class="container">
             {% if app.user.isStatsInitialized == false %}
-                <div class="container">
-                    <p>
-                        We are processing your statistics for the first time. Please wait
-                        few minutes and refresh...
-                    </p>
+                <br>
+                <div class="alert alert-primary" role="alert">
+                    We are processing your statistics for the first time. Please wait
+                    few minutes and resubmit the form
+                    <div class="spinner-border text-primary spinner-border-sm" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
                 </div>
             {% endif %}
 
