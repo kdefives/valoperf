@@ -19,5 +19,5 @@ knpu_oauth2_client:
             # now, all the normal options!
             client_id: '%env(RIOT_RSO_CLIENT_ID)%'
             client_secret: '%env(RIOT_RSO_CLIENT_SECRET)%'
-            redirect_route: connect_riot_check
+            redirect_route: '%env(RIOT_RSO_REDIRECT_ROUTE)%'
             redirect_params: {}
