@@ -272,6 +272,7 @@ class AbstractSyncStatsCommand extends Command
      * @throws GuzzleException
      *
      * This function process and synchronize all matches of $player.
+     * The Player current rank is updated at the end.
      */
     protected function syncPlayerMatches(Player $player, array $valAgentsMap, array $valSeasonsMap): int
     {
@@ -315,6 +316,35 @@ class AbstractSyncStatsCommand extends Command
             }
         }
 
+        // Update PlayerRank if new gameStats inserted
+        if(!empty($matchIdsToSynchronize)){
+            $this->updatePlayerRank($player);
+        }
+
         return $matchProcessed;
+    }
+
+    /**
+     * This function update the current Player rank by check gameStatistics.
+     *
+     * @param Player $player
+     * @throws ORMException
+     */
+    private function updatePlayerRank(Player $player)
+    {
+        $gameStatsRepository = $this->entityManager->getRepository(GameStatistic::class);
+
+        /** @var GameStatistic $mostRecentGameStat */
+        $mostRecentGameStat = $gameStatsRepository->findOneBy(
+            [
+                'player' => $player->getId(),
+                'queueId' => 'competitive'
+            ],
+            ['gameStartMillis' => 'DESC']
+        );
+
+        $player->setCurrentRank($mostRecentGameStat->getCompetitiveTier());
+        $this->entityManager->persist($player);
+        $this->entityManager->flush();
     }
 }

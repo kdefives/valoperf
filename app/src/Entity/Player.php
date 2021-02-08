@@ -66,6 +66,11 @@ class Player implements UserInterface
      */
     private $mail;
 
+    /**
+     * @ORM\Column(type="integer", nullable=true)
+     */
+    private $currentRank;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -233,5 +238,17 @@ class Player implements UserInterface
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
+    }
+
+    public function getCurrentRank(): ?int
+    {
+        return $this->currentRank;
+    }
+
+    public function setCurrentRank(int $currentRank): self
+    {
+        $this->currentRank = $currentRank;
+
+        return $this;
     }
 }
