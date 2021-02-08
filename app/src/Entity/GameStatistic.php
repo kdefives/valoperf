@@ -93,6 +93,11 @@ class GameStatistic
      */
     private $won;
 
+    /**
+     * @ORM\Column(type="integer")
+     */
+    private $competitiveTier;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -274,6 +279,18 @@ class GameStatistic
     public function setWon(bool $won): self
     {
         $this->won = $won;
+
+        return $this;
+    }
+
+    public function getCompetitiveTier(): ?int
+    {
+        return $this->competitiveTier;
+    }
+
+    public function setCompetitiveTier(?int $competitiveTier): self
+    {
+        $this->competitiveTier = $competitiveTier;
 
         return $this;
     }

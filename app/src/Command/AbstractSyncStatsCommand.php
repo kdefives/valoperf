@@ -175,6 +175,9 @@ class AbstractSyncStatsCommand extends Command
         // Fill agents played name
         $gameStatistic->setPlayedAgent($valAgentsMap[$playerDto->getCharacterId()]);
 
+        // Fill player ranked
+        $gameStatistic->setCompetitiveTier($playerDto->getCompetitiveTier());
+
         // Fill statistics matchInfo
         $gameStatistic->setGameStartMillis($matchDto->getMatchInfo()->getGameStartMillis());
         $gameStatistic->setMatchId($matchDto->getMatchInfo()->getMatchId());
