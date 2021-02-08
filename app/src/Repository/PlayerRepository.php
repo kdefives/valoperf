@@ -3,6 +3,7 @@
 namespace App\Repository;
 
 use App\Entity\Player;
+use App\Model\FinderEngine;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -17,6 +18,28 @@ class PlayerRepository extends ServiceEntityRepository
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Player::class);
+    }
+
+    /**
+     * Find Players for which the Player $player can play together. If the ranks are
+     * compatible to play together in competitive mode.
+     *
+     * @param Player $player
+     * @return array
+     */
+    public function findPlayerRequestersCompatibleRanks(Player $player): array
+    {
+        $qb = $this->createQueryBuilder('p')
+            ->where('p.id <> :id')
+            ->andWhere('p.currentRank BETWEEN :minRank AND :maxRank')
+            ->andWhere('p.isPlayerRequester = true')
+            ->setParameter('id', $player->getId())
+            ->setParameter('minRank', $player->getCurrentRank() - FinderEngine::MAX_RANKS_GAP_COMPETITIVE)
+            ->setParameter('maxRank', $player->getCurrentRank() + FinderEngine::MAX_RANKS_GAP_COMPETITIVE);
+
+        $query = $qb->getQuery();
+
+        return $query->execute();
     }
 
     // /**

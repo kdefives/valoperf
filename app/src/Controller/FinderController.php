@@ -4,9 +4,11 @@
 namespace App\Controller;
 
 
+use App\Entity\Player;
 use App\Form\BecomePlayerRequesterType;
 use App\Form\FinderType;
 use App\Model\PlayerRequester;
+use App\Service\FinderService;
 use Doctrine\Common\Collections\ArrayCollection;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -29,11 +31,15 @@ class FinderController extends AbstractController
      *
      * @param Request $request
      * @param PaginatorInterface $paginator
+     * @param FinderService $finderService
      * @return Response
      */
-    public function displayFinder(Request $request, PaginatorInterface $paginator) : Response
+    public function displayFinder(
+        Request $request,
+        PaginatorInterface $paginator,
+        FinderService $finderService) : Response
     {
-        $playerRequestersPaginated = '';
+        $compatiblePlayersPaginated = null;
 
         // Main form for looking for mates
         $form = $this->createForm(FinderType::class);
@@ -50,9 +56,12 @@ class FinderController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid() || !empty($request->query->get('page')))
         {
-            $playerRequesters = $this->initPlayerRequesterExampleList();
-            $playerRequestersPaginated = $paginator->paginate(
-                $playerRequesters, // All data to be paginated
+            /** @var Player $loggedPlayer */
+            $loggedPlayer = $this->getUser();
+            $compatiblePlayers = $finderService->getBestPlayerRequesterMatching($loggedPlayer);
+
+            $compatiblePlayersPaginated = $paginator->paginate(
+                $compatiblePlayers, // All data to be paginated
                 $request->query->getInt('page', 1), // Current page number, 1 by default if no page number set in URL
                 10 // Number of job per page
             );
@@ -61,7 +70,7 @@ class FinderController extends AbstractController
         return $this->render('finder/display.html.twig', [
             'form' => $form->createView(),
             'becomePlayerRequesterForm' => $becomePlayerRequesterForm->createView(),
-            'playerRequesters' => $playerRequestersPaginated
+            'compatiblePlayers' => $compatiblePlayersPaginated
         ]);
     }
 
