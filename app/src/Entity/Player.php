@@ -71,6 +71,11 @@ class Player implements UserInterface
      */
     private $currentRank;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private $hasMailValidated = false;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -248,6 +253,18 @@ class Player implements UserInterface
     public function setCurrentRank(int $currentRank): self
     {
         $this->currentRank = $currentRank;
+
+        return $this;
+    }
+
+    public function getHasMailValidated(): ?bool
+    {
+        return $this->hasMailValidated;
+    }
+
+    public function setHasMailValidated(bool $hasMailValidated): self
+    {
+        $this->hasMailValidated = $hasMailValidated;
 
         return $this;
     }

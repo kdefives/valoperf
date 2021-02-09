@@ -4,6 +4,7 @@ $(document).ready(function() {
 
     // Submit form to become player requester
     $('#form_become_player_requester').submit(function (event) {
+
         // Disable form submit
         event.preventDefault();
 
@@ -11,6 +12,12 @@ $(document).ready(function() {
         const formData = new FormData(this);
         const formUrl = this.action
         const formMethod = this.method
+        const becomePlayerRequesterSaveButton = $('#become_player_requester_save');
+        const becomePlayerRequesterLoadingSpinner = $('#become_player_requester_loading');
+
+        // Disable the submit button by loading spinner
+        becomePlayerRequesterSaveButton.addClass('d-none');
+        becomePlayerRequesterLoadingSpinner.removeClass('d-none');
 
         // process the form
         $.ajax({
@@ -25,10 +32,15 @@ $(document).ready(function() {
             // using the done promise callback
             .done(function(data) {
 
+                // Re-enable the submit button instead of loading spinner
+                becomePlayerRequesterSaveButton.removeClass('d-none');
+                becomePlayerRequesterLoadingSpinner.addClass('d-none');
+
+                const divMailConfirmationError = $('#mail_confirmation_error');
+
                 if(data.status === 'error') // Form return a status ERROR in json
                 {
                     // Add error message in the div block and display it
-                    const divMailConfirmationError = $('#mail_confirmation_error');
                     divMailConfirmationError.html(data.message);
                     divMailConfirmationError.removeClass('d-none');
 
@@ -38,8 +50,9 @@ $(document).ready(function() {
                     divBecomePlayerSuccess.html(data.message);
                     divBecomePlayerSuccess.removeClass('d-none');
 
-                    // Disable form button
-                    $('#button-become-player-requester').prop("disabled", true);
+                    // Clear error message inside modal and hide
+                    divMailConfirmationError.empty();
+                    divMailConfirmationError.addClass('d-none');
 
                     // Close the modal
                     $('#staticBackdrop').modal('toggle');

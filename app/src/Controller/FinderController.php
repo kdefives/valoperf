@@ -7,14 +7,20 @@ namespace App\Controller;
 use App\Entity\Player;
 use App\Form\BecomePlayerRequesterType;
 use App\Form\FinderType;
+use App\Form\RevokePlayerRequesterType;
 use App\Model\PlayerRequester;
 use App\Service\FinderService;
-use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
+use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
+use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
 /**
  * Class FinderController
@@ -24,6 +30,23 @@ use Symfony\Component\Routing\Annotation\Route;
  */
 class FinderController extends AbstractController
 {
+    /** @var EntityManagerInterface $em */
+    private $em;
+
+    /** @var VerifyEmailHelperInterface $verifyEmailHelper */
+    private $verifyEmailHelper;
+
+    /**
+     * FinderController constructor.
+     * @param EntityManagerInterface $em
+     * @param VerifyEmailHelperInterface $verifyEmailHelper
+     */
+    public function __construct(EntityManagerInterface $em,
+                                VerifyEmailHelperInterface $verifyEmailHelper)
+    {
+        $this->em = $em;
+        $this->verifyEmailHelper = $verifyEmailHelper;
+    }
 
     /**
      *
@@ -50,7 +73,16 @@ class FinderController extends AbstractController
             BecomePlayerRequesterType::class,
             null,
             [
-                'action' => $this->generateUrl('finder.becomePlayerRequest')
+                'action' => $this->generateUrl('finder.becomePlayerRequester')
+            ]
+        );
+
+        // Third form to revoke player requester authorizations
+        $revokePlayerRequesterForm = $this->createForm(
+            RevokePlayerRequesterType::class,
+            null,
+            [
+                'action' => $this->generateUrl('finder.revokePlayerRequester')
             ]
         );
 
@@ -62,49 +94,53 @@ class FinderController extends AbstractController
 
             $compatiblePlayersPaginated = $paginator->paginate(
                 $compatiblePlayers, // All data to be paginated
-                $request->query->getInt('page', 1), // Current page number, 1 by default if no page number set in URL
-                10 // Number of job per page
+                $request->query->getInt('page', 1), // Current page number, 1 by default if no page number set in URL // Number of job per page
             );
         }
 
         return $this->render('finder/display.html.twig', [
             'form' => $form->createView(),
             'becomePlayerRequesterForm' => $becomePlayerRequesterForm->createView(),
-            'compatiblePlayers' => $compatiblePlayersPaginated
+            'compatiblePlayers' => $compatiblePlayersPaginated,
+            'revokePlayerRequesterForm' => $revokePlayerRequesterForm->createView()
         ]);
     }
 
     /**
-     * @return ArrayCollection<PlayerRequester>
+     * @Route("/revoke-player-requester", name="finder.revokePlayerRequester", methods={"POST"})
+     *
+     * @return Response
+     *
+     * Revoke player requester authorization and redirect to Mate finder page
      */
-    private function initPlayerRequesterExampleList(): ArrayCollection
+    public function revokePlayerRequester(): Response
     {
-        $list = new ArrayCollection();
+        /** @var Player $userLogged */
+        $userLogged = $this->getUser();
 
-        for ($i = 1; $i <= 20; $i++)
-        {
-            $player = new PlayerRequester();
-            $player->setUsername('Player_'.$i);
-            $player->setRank('Radiant');
-            $player->setRelevance(100-$i);
-            $player->setMainAgent1('Omen');
-            $player->setMainAgent2('Brimstone');
-            $player->setMainAgent3('Raze');
+        $userLogged->setIsPlayerRequester(false);
+        $userLogged->setMail(null);
+        $userLogged->setHasMailValidated(false);
+        $this->em->persist($userLogged);
+        $this->em->flush();
 
-            $list->add($player);
-        }
+        $this->addFlash('success', 'You are no longer a Player Requester.');
 
-        return $list;
+        return $this->redirectToRoute('finder.display');
     }
 
     /**
      *
-     * @Route("/become-player-requester", name="finder.becomePlayerRequest", methods={"POST"})
+     * @Route("/become-player-requester", name="finder.becomePlayerRequester", methods={"POST"})
      *
      * @param Request $request
+     * @param MailerInterface $mailer
      * @return Response
+     * @throws TransportExceptionInterface
      */
-    public function becomePlayerRequesterFinder(Request $request) : Response
+    public function becomePlayerRequesterFinder(
+        Request $request,
+        MailerInterface $mailer) : Response
     {
         $becomePlayerRequesterForm = $this->createForm(BecomePlayerRequesterType::class);
 
@@ -113,10 +149,11 @@ class FinderController extends AbstractController
         // Check the form is valid and Assert conditions are fullfilled
         if ($becomePlayerRequesterForm->isSubmitted() && $becomePlayerRequesterForm->isValid())
         {
-            /**
-             * @var PlayerRequester $playerRequester
-             */
+            /** @var PlayerRequester $playerRequester */
             $playerRequester = $becomePlayerRequesterForm->getData();
+
+            /** @var Player $currentUserLogged */
+            $currentUserLogged = $this->getUser();
 
             // Check confirmation mail is same as mail filled
             if($playerRequester->getMail() !== $playerRequester->getMailConfirmation())
@@ -127,9 +164,35 @@ class FinderController extends AbstractController
                 ]);
             }
 
+            // Persist mail for user
+            $currentUserLogged->setMail($playerRequester->getMail());
+            $currentUserLogged->setHasMailValidated(false);
+            $currentUserLogged->setIsPlayerRequester(true);
+            $this->em->persist($currentUserLogged);
+            $this->em->flush();
+
+            /**
+             * Send mail for mail confirmation
+             */
+            $signatureComponents = $this->verifyEmailHelper->generateSignature(
+                'finder.mail_confirmation_route',
+                $currentUserLogged->getId(),
+                $currentUserLogged->getMail()
+            );
+
+            $email = new TemplatedEmail();
+            $email->from($this->getParameter('mail_validation_from'));
+            $email->to($currentUserLogged->getMail());
+            $email->subject('Valoperf.com - Mail verification');
+            $email->htmlTemplate('finder/confirmation_email.html.twig');
+            $email->context(['signedUrl' => $signatureComponents->getSignedUrl()]);
+            $mailer->send($email);
+
             return $this->json([
                 'status' => 'success',
-                'message' => 'GG! You are now a "Player Requester", other players looking for mates will now be able to contact you!'
+                'message' => 'An e-mail has been sent to '.$currentUserLogged->getMail().
+                    '. Please check your mailbox and click on the link inside e-mail
+                     in order to verify your mail.'
             ]);
         }
 
@@ -138,5 +201,38 @@ class FinderController extends AbstractController
             'status' => 'error',
             'message' => 'The mail is not a valid email address.'
         ]);
+    }
+
+    /**
+     * @Route("/verify-mail", name="finder.mail_confirmation_route")
+     * @param Request $request
+     * @return Response
+     */
+    public function verifyUserEmail(Request $request): Response
+    {
+        /** @var Player $playerLogged */
+        $playerLogged = $this->getUser();
+
+        // Do not get the User's Id or Email Address from the Request object
+        try {
+            $this->verifyEmailHelper->validateEmailConfirmation(
+                $request->getUri(),
+                $playerLogged->getId(),
+                $playerLogged->getMail()
+            );
+        } catch (VerifyEmailExceptionInterface $e) {
+            $this->addFlash('danger', $e->getReason());
+
+            return $this->redirectToRoute('finder.display');
+        }
+
+        // Mark your user as verified. e.g. switch a User::verified property to true
+        $playerLogged->setHasMailValidated(true);
+        $this->em->persist($playerLogged);
+        $this->em->flush();
+
+        $this->addFlash('success', 'Your e-mail address has been verified.');
+
+        return $this->redirectToRoute('finder.display');
     }
 }
