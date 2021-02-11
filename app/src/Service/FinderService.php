@@ -35,7 +35,7 @@ class FinderService
      *
      * @param Player $player Player that will be used as "input" to found other players.
      * @return array Return an array of compatible Players identified
-     * ad "playerRequester". Array could be empty if not compatiblePlayer found.
+     * as "playerRequester". Array could be empty if not compatiblePlayer found.
      */
     public function getBestPlayerRequesterMatching(Player $player): array
     {

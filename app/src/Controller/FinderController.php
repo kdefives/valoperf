@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\Player;
 use App\Form\BecomePlayerRequesterType;
+use App\Form\ContactPlayerType;
 use App\Form\FinderType;
 use App\Form\RevokePlayerRequesterType;
 use App\Model\PlayerRequester;
@@ -63,6 +64,7 @@ class FinderController extends AbstractController
         FinderService $finderService) : Response
     {
         $compatiblePlayersPaginated = null;
+        $contactPlayerForms = null;
 
         // Main form for looking for mates
         $form = $this->createForm(FinderType::class);
@@ -86,15 +88,25 @@ class FinderController extends AbstractController
             ]
         );
 
+        // Main form management (FinderType form) to find mates
         if ($form->isSubmitted() && $form->isValid() || !empty($request->query->get('page')))
         {
             /** @var Player $loggedPlayer */
             $loggedPlayer = $this->getUser();
+
+            // Get compatible players using Finder engine recommendation
             $compatiblePlayers = $finderService->getBestPlayerRequesterMatching($loggedPlayer);
 
+            // Use pagination to filter compatible players displayed based on page number
             $compatiblePlayersPaginated = $paginator->paginate(
                 $compatiblePlayers, // All data to be paginated
                 $request->query->getInt('page', 1) // Current page number, 1 by default if no page number set in URL // Number of job per page
+            );
+
+            // Generate a map of forms for each compatible player (for contact player feature)
+            // Player ID will be key of array values to be used easily in twig side
+            $contactPlayerForms = $this->buildContactFormsForEachPlayers(
+                $compatiblePlayersPaginated->getItems()
             );
         }
 
@@ -102,9 +114,71 @@ class FinderController extends AbstractController
             'form' => $form->createView(),
             'becomePlayerRequesterForm' => $becomePlayerRequesterForm->createView(),
             'compatiblePlayers' => $compatiblePlayersPaginated,
-            'revokePlayerRequesterForm' => $revokePlayerRequesterForm->createView()
+            'revokePlayerRequesterForm' => $revokePlayerRequesterForm->createView(),
+            'contactPlayerForms' => $contactPlayerForms
         ]);
     }
+
+    /**
+     * @param iterable<Player> $players
+     * @return array Return an array of form (ContactPlayerType) for each $player provided
+     * in input. The array will have form as value and the key of each values will be
+     * the corresponding Player ID.
+     */
+    private function buildContactFormsForEachPlayers(iterable $players): array
+    {
+        $contactPlayerForms = [];
+
+        /** @var Player $item */
+        foreach ($players as $item)
+        {
+            $customFormName = 'contact_player_'.$item->getId();
+
+            $contactForm = $this->get('form.factory')->createNamed(
+                $customFormName,
+                ContactPlayerType::class,
+                $item,
+                [
+                    'action' => $this->generateUrl('finder.contactPlayer')
+                ]
+            );
+            $contactPlayerForms[$item->getId()] = $contactForm->createView();
+        }
+
+        return $contactPlayerForms;
+    }
+
+    /**
+     * @Route("/contact-player", name="finder.contactPlayer", methods={"POST"})
+     *
+     * @param Request $request
+     * @return Response Return JSON response
+     *
+     * Contact player requester authorization and redirect to Mate finder page
+     */
+    public function contactPlayer(Request $request): Response
+    {
+        // Get form sent
+        $form = $this->createForm(ContactPlayerType::class);
+        $form->handleRequest($request);
+
+        //@TODO : Implement the logic to send MAIL...
+        if ($form->isSubmitted() && $form->isValid())
+        {
+            //@TODO: Check the ID is really a player recommended by the Finder engine (if user change the value ID manually...)
+
+            return $this->json([
+                'status' => 'success',
+                'message' => ''
+            ]);
+        }
+
+        return $this->json([
+            'status' => 'error',
+            'message' => ''
+        ]);
+    }
+
 
     /**
      * @Route("/revoke-player-requester", name="finder.revokePlayerRequester", methods={"POST"})
@@ -147,7 +221,7 @@ class FinderController extends AbstractController
      *
      * @param Request $request
      * @param MailerInterface $mailer
-     * @return Response
+     * @return Response Return JSON response
      * @throws TransportExceptionInterface
      */
     public function becomePlayerRequesterFinder(
