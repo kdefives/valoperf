@@ -10,6 +10,12 @@ use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 
+/**
+ * Class BecomePlayerRequesterType
+ * @package App\Form
+ *
+ * Form used to become a Player Requester
+ */
 class BecomePlayerRequesterType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)

@@ -6,6 +6,12 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 
+/**
+ * Class FinderType
+ * @package App\Form
+ *
+ * Form used to find your mates.
+ */
 class FinderType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options)

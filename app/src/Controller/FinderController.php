@@ -94,7 +94,7 @@ class FinderController extends AbstractController
 
             $compatiblePlayersPaginated = $paginator->paginate(
                 $compatiblePlayers, // All data to be paginated
-                $request->query->getInt('page', 1), // Current page number, 1 by default if no page number set in URL // Number of job per page
+                $request->query->getInt('page', 1) // Current page number, 1 by default if no page number set in URL // Number of job per page
             );
         }
 
@@ -109,22 +109,34 @@ class FinderController extends AbstractController
     /**
      * @Route("/revoke-player-requester", name="finder.revokePlayerRequester", methods={"POST"})
      *
+     * @param Request $request
      * @return Response
      *
      * Revoke player requester authorization and redirect to Mate finder page
      */
-    public function revokePlayerRequester(): Response
+    public function revokePlayerRequester(Request $request): Response
     {
-        /** @var Player $userLogged */
-        $userLogged = $this->getUser();
+        // Get form sent
+        $form = $this->createForm(RevokePlayerRequesterType::class);
+        $form->handleRequest($request);
 
-        $userLogged->setIsPlayerRequester(false);
-        $userLogged->setMail(null);
-        $userLogged->setHasMailValidated(false);
-        $this->em->persist($userLogged);
-        $this->em->flush();
+        if ($form->isSubmitted() && $form->isValid())
+        {
+            /** @var Player $userLogged */
+            $userLogged = $this->getUser();
 
-        $this->addFlash('success', 'You are no longer a Player Requester.');
+            $userLogged->setIsPlayerRequester(false);
+            $userLogged->setMail(null);
+            $userLogged->setHasMailValidated(false);
+            $this->em->persist($userLogged);
+            $this->em->flush();
+
+            $this->addFlash('success', 'You are no longer a Player Requester.');
+
+        }else{ // Invalid form, redirect with error flash message
+
+            $this->addFlash('danger', 'Error during authorizations revocation. Invalid form.');
+        }
 
         return $this->redirectToRoute('finder.display');
     }
