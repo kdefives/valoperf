@@ -13,6 +13,31 @@ use Symfony\Component\Security\Core\User\UserInterface;
  */
 class Player implements UserInterface
 {
+    const RANK_NAMES_PER_ID = array(
+        3 => 'Iron 1',
+        4 => 'Iron 2',
+        5 => 'Iron 3',
+        6 => 'Bronze 1',
+        7 => 'Bronze 2',
+        8 => 'Bronze 3',
+        9 => 'Silver 1',
+        10 => 'Silver 2',
+        11 => 'Silver 3',
+        12 => 'Gold 1',
+        13 => 'Gold 2',
+        14 => 'Gold 3',
+        15 => 'Plat 1',
+        16 => 'Plat 2',
+        17 => 'Plat 3',
+        18 => 'Diamond 1',
+        19 => 'Diamond 2',
+        20 => 'Diamond 3',
+        21 => 'Immortal 1',
+        22 => 'Immortal 2',
+        23 => 'Immortal 3',
+        24 => 'Radiant'
+    );
+
     /**
      * @ORM\Id
      * @ORM\GeneratedValue
@@ -70,6 +95,13 @@ class Player implements UserInterface
      * @ORM\Column(type="integer", nullable=true)
      */
     private $currentRank;
+
+    /**
+     * @var string $nameCurrentRank
+     *
+     * The readable represent of currentRank (not stored in database)
+     */
+    private $nameCurrentRank;
 
     /**
      * @ORM\Column(type="boolean")
@@ -260,6 +292,20 @@ class Player implements UserInterface
         $this->currentRank = $currentRank;
 
         return $this;
+    }
+
+    /**
+     * @return string Return the readable name of the current player rank
+     */
+    public function getNameCurrentRank(): string
+    {
+        // Check the name rank exists for the key
+        if(array_key_exists($this->currentRank, Player::RANK_NAMES_PER_ID))
+        {
+            return Player::RANK_NAMES_PER_ID[$this->currentRank];
+        }
+
+        return 'Undefined';
     }
 
     public function getHasMailValidated(): ?bool
