@@ -97,13 +97,6 @@ class Player implements UserInterface
     private $currentRank;
 
     /**
-     * @var string $nameCurrentRank
-     *
-     * The readable represent of currentRank (not stored in database)
-     */
-    private $nameCurrentRank;
-
-    /**
      * @ORM\Column(type="boolean")
      */
     private $hasMailValidated = false;
