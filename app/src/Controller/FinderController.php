@@ -192,6 +192,11 @@ class FinderController extends AbstractController
             // We ensure the user did not hack the system by changing input form before sending the form
             if($finderService->isRecommendedPlayerConfirmed($loggedUser, $playerToContact))
             {
+                /**
+                 * @TODO: Add logic to add the contactPlayer in database in order to not allow
+                 * user to contact the same player multiple time (spamming)
+                 */
+
                 // Send the mail to the recommended Player (player requester)
                 $email = new TemplatedEmail();
                 $email->from($this->getParameter('valoperf_mail_from'));
