@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "72efd4a69601c048a73723e2abfa18cb",
+    "content-hash": "86712429e14f8e989f7a5d1801b5f44e",
     "packages": [
         {
             "name": "composer/package-versions-deprecated",
@@ -1840,16 +1840,16 @@
         },
         {
             "name": "kdefives/oauth2-riot",
-            "version": "v0.1.0",
+            "version": "v1.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/kdefives/oauth2-riot.git",
-                "reference": "ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e"
+                "reference": "c6a9b568092bf4adcd8fc8c6ac904237cdabfac9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/kdefives/oauth2-riot/zipball/ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e",
-                "reference": "ab5b7285dc6991d0efd4d25ec51fa1bdcd7af76e",
+                "url": "https://api.github.com/repos/kdefives/oauth2-riot/zipball/c6a9b568092bf4adcd8fc8c6ac904237cdabfac9",
+                "reference": "c6a9b568092bf4adcd8fc8c6ac904237cdabfac9",
                 "shasum": ""
             },
             "require": {
@@ -1867,34 +1867,33 @@
                     "League\\OAuth2\\Client\\": "src/"
                 }
             },
-            "autoload-dev": {
-                "psr-4": {
-                    "League\\OAuth2\\Client\\Test\\": "test/src/"
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Kevin Defives",
+                    "email": "kevin.defives@gmail.com",
+                    "homepage": "https://github.com/kdefives",
+                    "role": "Developer"
                 }
-            },
-            "scripts": {
-                "test": [
-                    "phpunit"
-                ],
-                "check": [
-                    "phpcs src --standard=psr2 -sp"
-                ]
-            },
+            ],
             "description": "Riot (RSO) OAuth 2.0 support for the PHP League's OAuth 2.0 Client",
             "keywords": [
-                "authentication",
+                "Authentication",
+                "Riot",
                 "authorization",
                 "client",
                 "oauth",
                 "oauth2",
-                "riot",
                 "rso"
             ],
             "support": {
-                "source": "https://github.com/kdefives/oauth2-riot/tree/v0.1.0",
-                "issues": "https://github.com/kdefives/oauth2-riot/issues"
+                "issues": "https://github.com/kdefives/oauth2-riot/issues",
+                "source": "https://github.com/kdefives/oauth2-riot/tree/v1.0.0"
             },
-            "time": "2021-02-05T14:26:56+00:00"
+            "time": "2021-02-12T20:37:44+00:00"
         },
         {
             "name": "kevinrob/guzzle-cache-middleware",

@@ -13,7 +13,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "doctrine/orm": "^2.7",
         "guzzlehttp/guzzle": "^7.2",
-        "kdefives/oauth2-riot": "^0.1.0",
+        "kdefives/oauth2-riot": "^1.0",
         "kevinrob/guzzle-cache-middleware": "^3.3",
         "knplabs/knp-paginator-bundle": "^5.4",
         "knpuniversity/oauth2-client-bundle": "^2.7",
@@ -102,11 +102,5 @@
             "allow-contrib": false,
             "require": "5.2.*"
         }
-    },
-    "repositories":[
-        {
-            "type": "vcs",
-            "url": "git@github.com:kdefives/oauth2-riot"
-        }
-    ]
+    }
 }
