@@ -158,14 +158,23 @@ class FinderController extends AbstractController
      */
     public function contactPlayer(Request $request): Response
     {
-        // Get form sent
-        $form = $this->createForm(ContactPlayerType::class);
-        $form->handleRequest($request);
+        // Get custom name form - Only one form must be sent at once
+        $customFormName = array_keys($request->request->all())[0];
+
+        // Create the form with the custom name form
+        $form = $this->get('form.factory')->createNamed(
+            $customFormName,
+            ContactPlayerType::class
+        );
+
+        // Use submit instead of handleRequest due to custom name form
+        $form->submit($request->request->get($customFormName));
 
         //@TODO : Implement the logic to send MAIL...
         if ($form->isSubmitted() && $form->isValid())
         {
             //@TODO: Check the ID is really a player recommended by the Finder engine (if user change the value ID manually...)
+            dd($form->getData());
 
             return $this->json([
                 'status' => 'success',

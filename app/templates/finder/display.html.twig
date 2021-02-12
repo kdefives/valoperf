@@ -72,21 +72,19 @@
 
                 {{ knp_pagination_render(compatiblePlayers) }}
 
-                <div class="table-responsive">
+                <div id="table-recommended-players" class="table-responsive">
                     <table class="table table-striped table-sm">
                         <thead>
                         <tr>
                             <th scope="col">Username</th>
                             <th scope="col"></th>
-                            <th class="d-none" scope="col"></th>
                         </tr>
                         </thead>
                         <tbody>
                             {% for player in compatiblePlayers %}
                                 <tr>
                                     <td>{{ player.gameName|e }}</td>
-                                    <td><a class="btn btn-secondary btn-sm btn-info" href="#" role="button">Contact player »</a></td>
-                                    <td class="d-none">
+                                    <td>
                                         {# Display the contact form for the corresponding player #}
                                         {{ form(contactPlayerForms[player.id]) }}
                                     </td>

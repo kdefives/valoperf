@@ -98,3 +98,6 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     font-size: 24px;
 }
 
+#table-recommended-players .form-group{
+    margin-bottom: initial;
+}

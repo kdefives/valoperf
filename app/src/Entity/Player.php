@@ -86,6 +86,11 @@ class Player implements UserInterface
         return $this->id;
     }
 
+    public function setId($id): void
+    {
+        $this->id = $id;
+    }
+
     public function getGameName(): ?string
     {
         return $this->gameName;
