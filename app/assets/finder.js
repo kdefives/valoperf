@@ -94,7 +94,7 @@ $(document).ready(function() {
             processData: false,
             contentType: false
         })
-            // using the done promise callback
+            // using the done promise callback if everything is fine
             .done(function(data) {
 
                 if(data.status === 'error') // Form return a status ERROR in json
@@ -110,6 +110,14 @@ $(document).ready(function() {
                     contactPlayerRequesterLoadingSpinner.addClass('text-white');
                     contactPlayerRequesterLoadingSpinner.removeClass('btn-primary');
                 }
+            })
+            // using fail callback in case of request error
+            .fail(function () {
+
+                contactPlayerRequesterLoadingSpinner.html('Error');
+                contactPlayerRequesterLoadingSpinner.addClass('bg-danger');
+                contactPlayerRequesterLoadingSpinner.addClass('text-white');
+                contactPlayerRequesterLoadingSpinner.removeClass('btn-primary');
             });
     });
 });

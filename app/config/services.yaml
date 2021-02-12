@@ -7,7 +7,7 @@ parameters:
     locale: 'en'
     riot_rso_url_logout: '%env(resolve:RIOT_RSO_URL_LOGOUT)%'
     riot_rso_client_id: '%env(resolve:RIOT_RSO_CLIENT_ID)%'
-    mail_validation_from: '%env(resolve:MAIL_VALIDATION_FROM)%'
+    valoperf_mail_from: '%env(resolve:VALOPERF_MAIL_FROM)%'
 
 services:
     # default configuration for services in *this* file

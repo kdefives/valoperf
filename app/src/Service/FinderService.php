@@ -50,4 +50,30 @@ class FinderService
 
         return $playerRepository->findPlayerRequestersCompatibleRanks($player);
     }
+
+    /**
+     * @param Player $player Player for which we will check if $recommendedPlayerToCheck is really
+     * a recommended player for him.
+     * @param Player $recommendedPlayerToCheck
+     * @return bool Return true if the $recommendedPlayerToCheck is a really a recommended player
+     * return by the Finder engine.
+     */
+    public function isRecommendedPlayerConfirmed(
+        Player $player,
+        Player $recommendedPlayerToCheck): bool
+    {
+        $recommendedPlayers = $this->getBestPlayerRequesterMatching($player);
+
+        /** @var Player $recommendedPlayer */
+        foreach ($recommendedPlayers as $recommendedPlayer)
+        {
+            // Return true if the player is really recommended for the $player
+            if($recommendedPlayer->getId() == $recommendedPlayerToCheck->getId())
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }

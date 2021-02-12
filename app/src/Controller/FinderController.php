@@ -152,13 +152,19 @@ class FinderController extends AbstractController
      * @Route("/contact-player", name="finder.contactPlayer", methods={"POST"})
      *
      * @param Request $request
+     * @param FinderService $finderService
+     * @param MailerInterface $mailer
      * @return Response Return JSON response
      *
      * Contact player requester authorization and redirect to Mate finder page
+     *
+     * @throws TransportExceptionInterface
      */
-    public function contactPlayer(Request $request): Response
+    public function contactPlayer(Request $request,
+                                  FinderService $finderService,
+                                  MailerInterface $mailer): Response
     {
-        // Get custom name form - Only one form must be sent at once
+        // Get custom name form from request - Only one form must be sent at once
         $customFormName = array_keys($request->request->all())[0];
 
         // Create the form with the custom name form
@@ -170,14 +176,36 @@ class FinderController extends AbstractController
         // Use submit instead of handleRequest due to custom name form
         $form->submit($request->request->get($customFormName));
 
-        //@TODO : Implement the logic to send MAIL...
         if ($form->isSubmitted() && $form->isValid())
         {
-            //@TODO: Check the ID is really a player recommended by the Finder engine (if user change the value ID manually...)
-            return $this->json([
-                'status' => 'success',
-                'message' => 'Done'
-            ]);
+            /** @var Player $playerToContact */
+            $playerToContact = $form->getData();
+
+            // Get data from database
+            $playerToContact = $this->em->getRepository(Player::class)->findOneBy(
+                ['id' => $playerToContact->getId()]
+            );
+
+            /** @var Player $loggedUser */
+            $loggedUser = $this->getUser();
+
+            // We ensure the user did not hack the system by changing input form before sending the form
+            if($finderService->isRecommendedPlayerConfirmed($loggedUser, $playerToContact))
+            {
+                // Send the mail to the recommended Player (player requester)
+                $email = new TemplatedEmail();
+                $email->from($this->getParameter('valoperf_mail_from'));
+                $email->to($playerToContact->getMail());
+                $email->subject('Valoperf.com - New player request');
+                $email->htmlTemplate('finder/player_request_email.html.twig');
+                $email->context(['player' => $loggedUser]);
+                $mailer->send($email);
+
+                return $this->json([
+                    'status' => 'success',
+                    'message' => 'Done'
+                ]);
+            }
         }
 
         return $this->json([
@@ -274,7 +302,7 @@ class FinderController extends AbstractController
             );
 
             $email = new TemplatedEmail();
-            $email->from($this->getParameter('mail_validation_from'));
+            $email->from($this->getParameter('valoperf_mail_from'));
             $email->to($currentUserLogged->getMail());
             $email->subject('Valoperf.com - Mail verification');
             $email->htmlTemplate('finder/confirmation_email.html.twig');

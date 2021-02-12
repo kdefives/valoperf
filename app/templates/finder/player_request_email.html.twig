@@ -1,0 +1,19 @@
+{# templates/emails/signup.html.twig #}
+<h1>Hello!</h1>
+
+<p>
+    A player would like to play with you because your game statistics are matching.
+    Please find below his player information in order to play with him.
+</p>
+
+<p>
+    Player contact: {{ player.gameName }}#{{ player.tagLine }}
+</p>
+
+<p>
+    You received this e-mail because you are identified as a "Player Requester". If you do not
+    want to be suggested to other players, you can revoke this authorizations here:
+    {{ absolute_url(path('finder.display')) }}
+</p>
+
+<p><i>This is an automatic e-mail, please do not reply to this mail.</i></p>
