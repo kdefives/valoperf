@@ -76,7 +76,8 @@
                     <table class="table table-striped table-sm">
                         <thead>
                         <tr>
-                            <th scope="col">Username</th>
+                            <th scope="col">Game name</th>
+                            <th scope="col">Rank</th>
                             <th scope="col"></th>
                         </tr>
                         </thead>
@@ -84,9 +85,15 @@
                             {% for player in compatiblePlayers %}
                                 <tr>
                                     <td>{{ player.gameName|e }}</td>
-                                    <td>
+                                    <td>{{ player.nameCurrentRank|e }}</td>
+                                    <td class="text-center">
                                         {# Display the contact form for the corresponding player #}
-                                        {{ form(contactPlayerForms[player.id]) }}
+                                        {{ form_start(contactPlayerForms[player.id], {'attr': {'class': 'form_contact_player_requester'}}) }}
+                                        {{ form_end(contactPlayerForms[player.id]) }}
+                                        <button class="contact-player-spinner btn btn-primary btn-sm d-none" type="button" disabled>
+                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                            Loading...
+                                        </button>
                                     </td>
                                 </tr>
                             {% endfor %}

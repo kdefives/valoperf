@@ -174,17 +174,15 @@ class FinderController extends AbstractController
         if ($form->isSubmitted() && $form->isValid())
         {
             //@TODO: Check the ID is really a player recommended by the Finder engine (if user change the value ID manually...)
-            dd($form->getData());
-
             return $this->json([
                 'status' => 'success',
-                'message' => ''
+                'message' => 'Done'
             ]);
         }
 
         return $this->json([
             'status' => 'error',
-            'message' => ''
+            'message' => 'Error'
         ]);
     }
 

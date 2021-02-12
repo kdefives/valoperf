@@ -25,7 +25,9 @@ class ContactPlayerType extends AbstractType
             ->add('id', HiddenType::class)
             ->add('save', SubmitType::class, [
                 'label' => 'Contact player »',
-                'attr'  => ['class' => 'btn btn-secondary btn-sm btn-info']
+                'attr'  => [
+                    'class' => 'btn btn-secondary btn-sm btn-info button-contact-player-save'
+                ]
             ])
         ;
     }
