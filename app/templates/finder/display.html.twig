@@ -28,12 +28,25 @@
         <div class="row">
             <div class="col-md-6">
                 <h2>Looking for a mate</h2>
-                <p>ValoPerf will analyze you game statistics and will provide you a list of teammates who are playing at the same time and with the same skill level as you. For privacy reasons we cannot display player Riot tags publicly, that is why you can contact this players by private messages to share your Riot ID.</p>
+                <p>
+                    ValoPerf will analyze you game statistics and will suggest you a list of
+                    teammates who are playing at the same time and with the same skill level
+                    as you. <br>
+                    For privacy reasons we do not display player Riot ID publicly,
+                    but you can contact this players. A mail with your Riot ID will then be
+                    sent to the player so that he can add in game.
+                </p>
                 {{ form(form) }}
             </div>
             <div class="col-md-6">
                 <h2>Be visible for others players</h2>
-                <p>If you want, you can request to become a "Player Requester". By doing this, you give us authorization to collect your game statistics so that others players could contact you by mail. Obviously, you can revoke this authorizations when you want.</p>
+                <p>
+                    Become a "Player Requester".<br>
+                    By doing this, you give us authorization to suggest your profile
+                    to other players and to send you an email when a player would like
+                    to contact you.<br>
+                    Obviously, you can revoke this authorizations when you want.
+                </p>
 
                 {# If user is not yet PlayerRequester #}
                 {% if not app.user.isPlayerRequester %}
@@ -96,7 +109,7 @@
                                             {{ form_end(contactPlayerForms[player.id]) }}
                                             <button class="contact-player-spinner btn btn-primary btn-sm d-none" type="button" disabled>
                                                 <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                                Loading...
+                                                Sending request...
                                             </button>
                                         {% endif %}
                                     </td>
@@ -131,9 +144,11 @@
                         {# Here error message will be populated by JQuery #}
                     </div>
                     <p>
-                        ValoPerf will inform you by using this mail address if a player want to
+                        By analyzing game statistics, your profile will only be suggested
+                        with players who have the same skill as you.<br>
+                        Valoperf.com will inform you by using this mail address if a player want to
                         play with you.<br>
-                        <strong>Don't worry, we keep your mail address private.</strong>
+                        <small><strong>Don't worry, we keep your mail address private.</strong></small>
                     </p>
                     {{ form_start(becomePlayerRequesterForm, {'attr': {'id': 'form_become_player_requester'}}) }}
                     {{ form_end(becomePlayerRequesterForm) }}
