@@ -186,25 +186,29 @@ class FinderController extends AbstractController
                 ['id' => $playerToContact->getId()]
             );
 
-            /** @var Player $loggedUser */
-            $loggedUser = $this->getUser();
+            /** @var Player $currentPlayerLogged */
+            $currentPlayerLogged = $this->getUser();
 
-            // We ensure the user did not hack the system by changing input form before sending the form
-            if($finderService->isRecommendedPlayerConfirmed($loggedUser, $playerToContact))
+            if(
+                // Ensure the user did not hack the system by changing input form before sending the form
+                $finderService->isRecommendedPlayerConfirmed($currentPlayerLogged, $playerToContact) &&
+                // AND player logged did not already contacted this player requester
+                !$currentPlayerLogged->getContactedPlayerRequesters()->contains($playerToContact)
+            )
             {
-                /**
-                 * @TODO: Add logic to add the contactPlayer in database in order to not allow
-                 * user to contact the same player multiple time (spamming)
-                 */
-
                 // Send the mail to the recommended Player (player requester)
                 $email = new TemplatedEmail();
                 $email->from($this->getParameter('valoperf_mail_from'));
                 $email->to($playerToContact->getMail());
                 $email->subject('Valoperf.com - New player request');
                 $email->htmlTemplate('finder/player_request_email.html.twig');
-                $email->context(['player' => $loggedUser]);
+                $email->context(['player' => $currentPlayerLogged]);
                 $mailer->send($email);
+
+                // Save that player logged contacted the player requester
+                $currentPlayerLogged->addContactedPlayerRequesters($playerToContact);
+                $this->em->persist($currentPlayerLogged);
+                $this->em->flush();
 
                 return $this->json([
                     'status' => 'success',
