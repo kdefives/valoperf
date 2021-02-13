@@ -6,6 +6,9 @@ use App\Repository\PlayerRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\ORM\Mapping\JoinTable;
+use Doctrine\ORM\Mapping\ManyToMany;
+use Doctrine\ORM\Mapping\JoinColumn;
 use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
@@ -101,9 +104,30 @@ class Player implements UserInterface
      */
     private $hasMailValidated = false;
 
+    /**
+     * @ManyToMany(targetEntity="Player", mappedBy="contactedPlayerRequesters")
+     *
+     * Collection of players who contacted this player (as he was a Player Requester).
+     */
+    private $playerRequestersContactedMe;
+
+    /**
+     * @ManyToMany(targetEntity="Player", inversedBy="playerRequestersContactedMe")
+     * @JoinTable(
+     *     name="player_requesters_contacted",
+     *     joinColumns={@JoinColumn(name="player_id", referencedColumnName="id")},
+     *     inverseJoinColumns={@JoinColumn(name="player_requester_user_id", referencedColumnName="id")}
+     *     )
+     *
+     * Collection of players (player requesters) contacted.
+     */
+    private $contactedPlayerRequesters;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
+        $this->playerRequestersContactedMe = new ArrayCollection();
+        $this->contactedPlayerRequesters = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -309,6 +333,66 @@ class Player implements UserInterface
     public function setHasMailValidated(bool $hasMailValidated): self
     {
         $this->hasMailValidated = $hasMailValidated;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Player[]
+     */
+    public function getPlayerRequestersContactedMe(): Collection
+    {
+        return $this->playerRequestersContactedMe;
+    }
+
+    public function addPlayerRequestersContactedMe(Player $player): self
+    {
+        if (!$this->playerRequestersContactedMe->contains($player)) {
+            $this->playerRequestersContactedMe[] = $player;
+            $player->addContactedPlayerRequesters($this);
+        }
+
+        return $this;
+    }
+
+    public function removePlayerRequestersContactedMe(Player $player): self
+    {
+        if ($this->playerRequestersContactedMe->removeElement($player)) {
+            // set the owning side to null (unless already changed)
+            if ($player->getContactedPlayerRequesters()->contains($this)) {
+                $player->removeContactedPlayerRequesters($this);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection|Player[]
+     */
+    public function getContactedPlayerRequesters(): Collection
+    {
+        return $this->contactedPlayerRequesters;
+    }
+
+    public function addContactedPlayerRequesters(Player $player): self
+    {
+        if (!$this->contactedPlayerRequesters->contains($player)) {
+            $this->contactedPlayerRequesters[] = $player;
+            $player->addPlayerRequestersContactedMe($this);
+        }
+
+        return $this;
+    }
+
+    public function removeContactedPlayerRequesters(Player $player): self
+    {
+        if ($this->contactedPlayerRequesters->removeElement($player)) {
+            // set the owning side to null (unless already changed)
+            if ($player->getPlayerRequestersContactedMe()->contains($this)) {
+                $player->removePlayerRequestersContactedMe($this);
+            }
+        }
 
         return $this;
     }
