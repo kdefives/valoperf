@@ -87,13 +87,18 @@
                                     <td>{{ player.gameName|e }}</td>
                                     <td>{{ player.nameCurrentRank|e }}</td>
                                     <td class="text-center">
-                                        {# Display the contact form for the corresponding player #}
-                                        {{ form_start(contactPlayerForms[player.id], {'attr': {'class': 'form_contact_player_requester'}}) }}
-                                        {{ form_end(contactPlayerForms[player.id]) }}
-                                        <button class="contact-player-spinner btn btn-primary btn-sm d-none" type="button" disabled>
-                                            <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-                                            Loading...
-                                        </button>
+                                        {# Check if this player resquested has already been contacted #}
+                                        {% if player in app.user.contactedPlayerRequesters %}
+                                            <button class="contact-player-spinner btn btn-sm bg-success text-white" type="button" disabled="">Already contacted</button>
+                                        {% else %}
+                                            {# Display the contact form for the corresponding player #}
+                                            {{ form_start(contactPlayerForms[player.id], {'attr': {'class': 'form_contact_player_requester'}}) }}
+                                            {{ form_end(contactPlayerForms[player.id]) }}
+                                            <button class="contact-player-spinner btn btn-primary btn-sm d-none" type="button" disabled>
+                                                <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                                Loading...
+                                            </button>
+                                        {% endif %}
                                     </td>
                                 </tr>
                             {% endfor %}
