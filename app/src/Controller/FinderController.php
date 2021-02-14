@@ -290,7 +290,7 @@ class FinderController extends AbstractController
             {
                 return $this->json([
                     'status' => 'error',
-                    'message' => 'Emails below are different, please check confirmaton mail.'
+                    'message' => 'Emails below are different, please check confirmation mail.'
                 ]);
             }
 
