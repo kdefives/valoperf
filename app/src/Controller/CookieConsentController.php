@@ -13,7 +13,7 @@ class CookieConsentController extends AbstractController
 
     /**
      *
-     * @Route("/cookie-preferences", name="cookie.display", methods={"GET", "POST"})
+     * @Route("/{_locale}/cookie-preferences", name="cookie.display", methods={"GET", "POST"})
      *
      * @return Response
      */

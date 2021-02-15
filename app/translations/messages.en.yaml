@@ -1,0 +1,166 @@
+base:
+  title: Analyze your performances in Valorant
+  menu:
+    home: Home
+    stats: Stats
+    mate_finder: Mate finder
+    about: About us
+    logout: Logout
+  footer:
+    privacy_legal: Privacy and legal mentions
+  cookie_consent:
+    allow_all_cookie: Allow Cookies
+    description: We use cookies to analyze our traffic in order to improve user
+      experience. We also share information about your use of our site with
+      our analytics partners.
+    read_cookie_policy:
+      link: Read our cookie policy »
+    cookie_settings:
+      link: Cookie settings »
+    accept_cookie:
+      button: Accept Cookies
+
+cookie:
+  preferences: Cookies preferences
+
+about:
+  title: About us
+  what_is_valoperf:
+    title: What is ValoPerf?
+    description: >
+      <p>
+        ValoPerf is a free fan projects developed with love for Valorant gamers.
+      </p>
+      <p>
+        ValoPerf allows any players to follow game statistics (ie. Kill/Death/Assist...) using
+        Riot Valorant API. Currently, only this statistics are available but more features could be
+        added in the future in order to follow your game statistics deeper. Do not hesitate to
+        <a href="mailto:contact@valoperf.com">contact us by mail</a> if you think that a statistic
+        is missing and could be interesting to be added.
+      </p>
+      <p>
+        Moreover, because playing with teammates can be more fun, ValoPerf allows you to find
+        the most relevant mates. Using the "Mate finder" feature, we will analyze your game statistics
+        and those of others players to ensure this players are playing at same time as you, with the
+        same skill level in order to be the most relevant as possible.
+      </p>
+      <p>
+        The idea behind ValoPerf is to give you more visibility about your progression in term
+        of skill, and also to help players to find the best teammates.
+      </p>
+  legal_info:
+    title: Legal information
+    description: >
+      <p>
+        ValoPerf isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
+        or anyone officially involved in producing or managing Riot Games properties. Riot Games,
+        and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+      </p>
+      <p>
+        ValoPerf was created under Riot Games "Legal Jibber Jabber" policy using assets owned by
+        Riot Games. Riot Games does not endorse or sponsor this project.
+      </p>
+  donate:
+    title: Donate
+    description: >
+      <p>
+        Valorant is totally free, but if you want to contribute and help me to continue to enhance
+        this project, you can donate using this
+        <a href="https://www.paypal.com/donate/?hosted_button_id=JJR8A7TSEZUSS">Paypal donation link</a>.
+      </p>
+  sponsoring:
+    title: Sponsoring
+    description: >
+      <p>
+        If you like Valoperf.com and you would like to help us to continue and to go higher,
+        you can become our sponsor by clicking to this GitHub sponsor button:
+      </p>
+  contact:
+    title: Contact information
+
+bundles:
+  ch_cookie_consent:
+    intro: You can change your cookie preferences as you want.
+    read_more: More details about cookie and privacy policy
+
+finder:
+  player_request_email:
+    title: Hey!
+    intro: >
+      A player would like to play with you because your game statistics are matching.
+      Please find below his player information in order to play with him.
+    player_contact: >
+      Player contact: %player.gameName%#%player.tagLine%
+    revoke_authorization: >
+      You received this e-mail because you are identified as a "Player Requester". If you do not
+      want to be suggested to other players, you can revoke this authorizations here: %revokeAuthorizationUrl%
+    no_reply: This is an automatic e-mail, please do not reply to this mail.
+
+  confirmation_email:
+    title: Welcome %gameName%!
+    description: >
+      You signed up to become a Player Requester.
+      You have to validate your mail in order to receive by mail requests from
+      players would like to play with you.
+    signed_url:
+      link: Click here to validate your email
+    footer: This is an automatic email, please do not reply to this mail.
+
+  display:
+    modal:
+      revoke_player_requester:
+        title: Revoke Player Requester
+        description: >
+          You will not be identified as a Player Requester and other players will not be able
+          to contact you. You still have the possibility to become again a Player Requester later.
+      become_player_requester:
+        title: Become a player requester
+        description: >
+          By analyzing game statistics, your profile will only be suggested
+          with players who have the same skill as you.<br>
+          Valoperf.com will inform you by using this mail address if a player want to
+          play with you.<br>
+          <small><strong>Don't worry, we keep your mail address private.</strong></small>
+        loading: Loading...
+        cancel:
+          button: Cancel
+    title:  Find your mates
+    not_ranked: >
+      You are not ranked currently. Play more to be ranked and then we could be able
+      to recommend you some players.
+    compatible_player:
+      header:
+        column:
+          name: Name
+          rank: Rank
+      already_contacted: Already contacted
+      sending_request: Sending request...
+      no_compatible_player_found: Sorry but there is no compatible players for you currently.
+    unverified_mail:
+      alert: >
+        You did not verified your e-mail to become a Player Requester.
+        Please check the mail we sent to %userMail% with the link to verified
+        your e-mail.
+    looking_for_mate:
+      title: Looking for a mate
+      description: >
+        ValoPerf will analyze you game statistics and will suggest you a list of
+        teammates who are playing at the same time and with the same skill level
+        as you. <br>
+        For privacy reasons we do not display player Riot ID publicly,
+        but you can contact this players. A mail with your Riot ID will then be
+        sent to the player so that he can add in game.
+    player_requester:
+      title: Be visible for others players
+      description: >
+        Become a "Player Requester".<br>
+        By doing this, you give us authorization to suggest your profile
+        to other players and to send you an email when a player would like
+        to contact you.<br>
+        Obviously, you can revoke this authorizations when you want.
+      become:
+        button: Become a Player Requester »
+      send_mail:
+        button: Send verification mail »
+      revoke:
+        button: Revoke authorizations »

@@ -4,7 +4,9 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
-    locale: 'en'
+    #locale: 'en'
+    app.supported_locales: ['en', 'fr']
+
     riot_rso_url_logout: '%env(resolve:RIOT_RSO_URL_LOGOUT)%'
     riot_rso_client_id: '%env(resolve:RIOT_RSO_CLIENT_ID)%'
     valoperf_mail_from: '%env(resolve:VALOPERF_MAIL_FROM)%'

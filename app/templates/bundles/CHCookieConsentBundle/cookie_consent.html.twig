@@ -11,9 +11,9 @@
 {% endblock %}
 
 {% block intro %}
-    <p class="ch-cookie-consent__intro">You can change your cookie preferences as you want.</p>
+    <p class="ch-cookie-consent__intro">{{ 'bundles.ch_cookie_consent.intro'|trans }}</p>
 {% endblock %}
 
 {% block read_more %}
-    <a class="ch-cookie-consent__read-more" href="{% block read_more_link %}{{ path('privacyPolicy.display') }}{% endblock %}">More details about cookie and privacy policy</a>
+    <a class="ch-cookie-consent__read-more" href="{% block read_more_link %}{{ path('privacyPolicy.display') }}{% endblock %}">{{ 'bundles.ch_cookie_consent.read_more'|trans }}</a>
 {% endblock %}
