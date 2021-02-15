@@ -20,6 +20,139 @@ base:
     accept_cookie:
       button: Accept Cookies
 
+privacy_policy:
+  cookie_policy_partners: Cookie policy and partners
+  sub_title:
+    privacy_policy: Privacy policy
+  who_dpo:
+    title: Who is the Data Protection Officer?
+    description: >
+      The owner of this website (Kevin D.) and you can contact me by mail:
+      <a target="_blank" href="mailto:contact@valoperf.com">contact@valoperf.com</a>
+      in case of questions.
+  data_rights:
+    title: What are you rights related to this personal data?
+    description: >
+      Your data is yours, any time you can contact us to delete your data from valoperf.com.
+      Please contact Riot if you need more information about your game data.
+  which_type_cookie:
+    title: Which type of cookies ValoPerf is using?
+    description: >
+      Valoperf.com uses only analytical and functional cookies to continuously
+      improve your user experience and analyze our traffic.
+      You can manage your cookie preferences here:
+      <a href="%urlCookiePreferences%">%absolutePathUrl%</a>
+  how_long:
+    title: How long this personal data are saved?
+    description: >
+      Valoperf.com could save some data until you ask us to delete it.
+      Please contact Riot if you need more information about game data.
+  who_access:
+    title: Who can access to this personal data? Are they shared with tiers?
+    description: >
+      Valoperf.com will never shared your game data and mail address with tiers.
+  legal_basis:
+    title: What is the collect legal basis?
+    description: >
+      Valoperf.com using Riot Sign On to ensure that user give authorization
+      to get game data in order to be processed.
+  who_is_data_responsible:
+    title: Who is responsible of this personal data processing?
+    description: >
+      Valoperf.com is responsible of this part. Feel free to contact us if you
+      have any questions.
+  why_data_collected:
+    title: Why this data are collected?
+    description: >
+      Valoperf.com use this data so you can enjoy all the features provided
+      (statistics analysis, mate finder...).
+  which_data_and_how:
+    title: Which personal data are collected and how?
+    description: >
+      When use are authenticated using Riot Sign On (RSO), valoperf.com get your
+      game data from Riot API. We collect and process your game data only if you
+      give use authorization by using Riot Sign On. By using some features of
+      valoperf.com, we could need your mail address. In all cases,
+      this personal data (game data, mail address) will never be displayed or shared to
+      any tiers. Only valoperf.com will use this personal data so you can use
+      all features provided.
+  cookie_info:
+    title: Cookies information
+    description_1: >
+      Our website uses cookies. Cookies are small text files that are stored on
+      your computer and saved by your browser.
+      They serve to make our website more user-friendly, effective and secure.
+      Furthermore, cookies enable our systems to recognize your browser and display
+      our website in the best possible way.<br>
+      We store this information for a period of 12 months.
+    preference_link: >
+      You can manage your cookie preferences at this link:
+      <a href="%urlCookiePreferences%">%absolutePathUrl%</a>
+    description_2: >
+      Even if you disable none-essential cookies (analytical, tracking,
+      ads, social media...), we are using functional cookies which are
+      necessary for this site to work. Nevertheless, this functional
+      cookies do not store personal data.
+  title: Legal mentions
+  content:
+    intellectual_property: Valoperf.com is the intellectual property of Kevin D.
+    hosted_by: >
+      Valoperf.com is hosted by <a target="_blank" href="https://netheberg.fr">NetHeberg association</a>
+    netheberg:
+      address: >
+        <u>NetHeberg association headquarters:</u>
+        <br>
+        4 rue de chantilly
+        <br>
+        75009 Paris (France)
+        <br>
+        Mail contact: <a href="mailto:contact@netheberg.fr">contact@netheberg.fr</a>
+    riot:
+      legal_mentions: >
+        Valoperf.com isn't endorsed by Riot Games and doesn't reflect the views or
+        opinions of Riot Games or anyone officially involved in producing or managing
+        Riot Games properties. Riot Games, and all associated properties are trademarks or
+        registered trademarks of Riot Games, Inc. - Valoperf.com was created under Riot Games
+        "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not
+        endorse or sponsor this project.
+
+
+home:
+  display:
+    partners:
+      title: Partners
+      description: >
+        Thanks to NetHeberg for hosting this website. NetHeberg is a French association
+        offering professional quality services free of charge to help projects with limited
+        resources by taking charge of their hosting on the web, while trying to remain
+        eco-responsible.
+      view_more:
+        button: View more »
+    find_mate:
+      title: Find your mates
+      description: >
+        By analyzing your game statistics, ValoPerf allows you to find the most relevant
+        players who are playing at the same time and with same skill level as you.
+      show_mate_riot:
+        button: Let's go with Riot ID »
+      show_mate:
+        button: Let's go »
+    jumbotron:
+      title: Analyze your skill
+      description: >
+        <p>
+          ValoPerf allows any Valorant players to follow their game statistics using Riot
+          Valorant API. We created this website to give you more visibility about your skill
+          progression.
+        </p>
+        <p>
+          ValoPerf is a free fan projects developed with love for Valorant gamers.
+        </p>
+      show_stat_riot:
+        button: Show my stats with Riot ID »
+      show_stat:
+        button: Show my stats »
+
 cookie:
   preferences: Cookies preferences
 

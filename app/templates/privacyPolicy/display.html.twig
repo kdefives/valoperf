@@ -2,109 +2,86 @@
 {% block body %}
     <div class="container">
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-            <h1 class="h2">Legal mentions</h1>
+            <h1 class="h2">{{ 'privacy_policy.title'|trans }}</h1>
         </div>
 
-        <p>Valoperf.com is the intellectual property of Kevin D.</p>
+        <p>{{ 'privacy_policy.content.intellectual_property'|trans }}</p>
         <p>
-            Valoperf.com is hosted by <a target="_blank" href="https://netheberg.fr">NetHeberg association</a>
+            {{ 'privacy_policy.content.hosted_by'|trans|raw }}
         </p>
         <div>
             <address>
-                <u>NetHeberg association headquarters:</u>
-                <br>
-                4 rue de chantilly
-                <br>
-                75009 Paris (France)
-                <br>
-                Mail contact: <a href="mailto:contact@netheberg.fr">contact@netheberg.fr</a>
+                {{ 'privacy_policy.content.netheberg.address'|trans|raw }}
             </address>
         </div>
 
-        <p>Valoperf.com isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc. - Valoperf.com was created under Riot Games "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.</p>
+        <p>{{ 'privacy_policy.content.riot.legal_mentions'|trans }}</p>
 
 
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-            <h1 class="h2">Privacy policy</h1>
+            <h1 class="h2">{{ 'privacy_policy.sub_title.privacy_policy'|trans }}</h1>
         </div>
 
-        <b>Cookies information</b>
+        <b>{{ 'privacy_policy.cookie_info.title'|trans }}</b>
         <p>
-            Our website uses cookies. Cookies are small text files that are stored on
-            your computer and saved by your browser.
-            They serve to make our website more user-friendly, effective and secure.
-            Furthermore, cookies enable our systems to recognize your browser and display
-            our website in the best possible way.<br>
-            We store this information for a period of 12 months.
+            {{ 'privacy_policy.cookie_info.description_1'|trans|raw }}
         </p>
         <p>
-            You can manage your cookie preferences at this link:
-            <a href="{{ path('cookie.display') }}">{{ absolute_url(path('cookie.display')) }}</a>
+            {{ 'privacy_policy.cookie_info.preference_link'|trans({
+                '%urlCookiePreferences%': path('cookie.display'),
+                '%absolutePathUrl%': absolute_url(path('cookie.display'))
+            })|raw }}
         </p>
         <p>
-            Even if you disable none-essential cookies (analytical, tracking,
-            ads, social media...), we are using functional cookies which are
-            necessary for this site to work. Nevertheless, this functional
-            cookies do not store personal data.
+            {{ 'privacy_policy.cookie_info.description_2'|trans }}
         </p>
 
-        <b>Which personal data are collected and how?</b>
+        <b>{{ 'privacy_policy.which_data_and_how.title'|trans }}</b>
         <p>
-            When use are authenticated using Riot Sign On (RSO), valoperf.com get your
-            game data from Riot API. We collect and process your game data only if you
-            give use authorization by using Riot Sign On. By using some features of
-            valoperf.com, we could need your mail address. In all cases,
-            this personal data (game data, mail address) will never be displayed or shared to
-            any tiers. Only valoperf.com will use this personal data so you can use
-            all features provided.
+            {{ 'privacy_policy.which_data_and_how.description'|trans }}
         </p>
 
-        <b>Why this data are collected?</b>
+        <b>{{ 'privacy_policy.why_data_collected.title'|trans }}</b>
         <p>
-            Valoperf.com use this data so you can enjoy all the features provided
-            (statistics analysis, mate finder...).
+            {{ 'privacy_policy.why_data_collected.description'|trans }}
         </p>
 
-        <b>Who is responsible of this personal data processing?</b>
+        <b>{{ 'privacy_policy.who_is_data_responsible.title'|trans }}</b>
         <p>
-            Valoperf.com is responsible of this part. Feel free to contact us if you
-            have any questions.
+            {{ 'privacy_policy.who_is_data_responsible.description'|trans }}
         </p>
 
-        <b>What is the collect legal basis?</b>
+        <b>{{ 'privacy_policy.legal_basis.title'|trans }}</b>
         <p>
-            Valoperf.com using Riot Sign On to ensure that user give authorization
-            to get game data in order to be processed.
+            {{ 'privacy_policy.legal_basis.description'|trans }}
         </p>
 
-        <b>Who can access to this personal data? Are they shared with tiers?</b>
-        <p>Valoperf.com will never shared your game data and mail address with tiers.</p>
+        <b>{{ 'privacy_policy.who_access.title'|trans }}</b>
+        <p>{{ 'privacy_policy.who_access.description'|trans }}</p>
 
-        <b>How long this personal data are saved?</b>
+        <b>{{ 'privacy_policy.how_long.title'|trans }}</b>
         <p>
-            Valoperf.com could save some data until you ask us to delete it.
-            Please contact Riot if you need more information about game data.
+            {{ 'privacy_policy.how_long.description'|trans }}
         </p>
 
-        <b>Which type of cookies ValoPerf is using?</b>
+        <b>{{ 'privacy_policy.which_type_cookie.title'|trans }}</b>
         <p>
-            Valoperf.com uses only analytical and functional cookies to continuously
-            improve your user experience and analyze our traffic.
-            You can manage your cookie preferences here:
-            <a href="{{ path('cookie.display') }}">{{ absolute_url(path('cookie.display')) }}</a>
+            {{ 'privacy_policy.which_type_cookie.description'|trans({
+                '%urlCookiePreferences%': path('cookie.display'),
+                '%absolutePathUrl%': absolute_url(path('cookie.display'))
+            })|raw }}
         </p>
 
-        <b>What are you rights related to this personal data?</b>
+        <b>{{ 'privacy_policy.data_rights.title'|trans }}</b>
         <p>
-            Your data is yours, any time you can contact us to delete your data from valoperf.com.
-            Please contact Riot if you need more information about your game data.<br>
+            {{ 'privacy_policy.data_rights.description'|trans }}
         </p>
 
-        <b>Who is the Data Protection Officer?</b>
-        <p>The owner of this website (Kevin D.) and you can contact me by mail: <a target="_blank" href="mailto:contact@valoperf.com">contact@valoperf.com</a> in case of questions.</p>
+        <b>{{ 'privacy_policy.who_dpo.title'|trans }}</b>
+        <p>{{ 'privacy_policy.who_dpo.description'|trans|raw }}</p>
 
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-            <h1 id="cookie-policy" class="h2">Cookie policy and partners</h1>
+            <h1 id="cookie-policy" class="h2">{{ 'privacy_policy.cookie_policy_partners'|trans }}</h1>
         </div>
 
         <b>Use of external tools on our website</b>

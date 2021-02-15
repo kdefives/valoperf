@@ -3,14 +3,17 @@
 {% block body %}
     <div class="jumbotron">
         <div class="container jumbotron-subcontainer position-relative">
-            <h1 class="display-3">Analyze your skill</h1>
-            <p>ValoPerf allows any Valorant players to follow their game statistics using Riot Valorant API. We created this website to give you more visibility about your skill progression. </p>
-            <p>ValoPerf is a free fan projects developed with love for Valorant gamers.</p>
+            <h1 class="display-3">{{ 'home.display.jumbotron.title'|trans }}</h1>
+            {{ 'home.display.jumbotron.description'|trans|raw }}
             <p>
                 {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
-                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">Show my stats »</a>
+                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">
+                        {{ 'home.display.jumbotron.show_stat.button'|trans }}
+                    </a>
                 {% else %}
-                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">Show my stats with Riot ID »  <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-black-rbg.png') }}" alt="Riot logo"/></a>
+                    <a class="btn btn-light btn-lg font-weight-bold" href="{{ path('statistics.display') }}" role="button">
+                        {{ 'home.display.jumbotron.show_stat_riot.button'|trans }} <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-black-rbg.png') }}" alt="Riot logo"/>
+                    </a>
                 {% endif %}
             </p>
             <div class="cypher-img position-absolute">
@@ -23,20 +26,28 @@
     <div class="container">
         <div class="row">
             <div class="col-md-6">
-                <h2>Find your mates</h2>
-                <p>By analyzing your game statistics, ValoPerf allows you to find the most relevant players who are playing at the same time and with same skill level as you.</p>
+                <h2>{{ 'home.display.find_mate.title'|trans }}</h2>
+                <p>{{ 'home.display.find_mate.description'|trans }}</p>
                 <p>
                     {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
-                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">Let's go »</a>
+                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">
+                            {{ 'home.display.find_mate.show_mate.button'|trans }}
+                        </a>
                     {% else %}
-                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">Let's go with Riot ID » <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-red-rgb.png') }}" alt="Riot logo"/></a>
+                        <a class="btn btn-secondary btn-dark" href="{{ path('finder.display') }}" role="button">
+                            {{ 'home.display.find_mate.show_mate_riot.button'|trans }} <img class="btn-riot-icon" src="{{ asset('build/riot-fist-container-red-rgb.png') }}" alt="Riot logo"/>
+                        </a>
                     {% endif %}
                 </p>
             </div>
             <div class="col-md-6">
-                <h2>Partners</h2>
-                <p>Thanks to NetHeberg for hosting this website. NetHeberg is a French association offering professional quality services free of charge to help projects with limited resources by taking charge of their hosting on the web, while trying to remain eco-responsible.</p>
-                <p><a class="btn btn-secondary btn-dark" target="_blank" href="https://www.netheberg.fr" role="button">View more »</a></p>
+                <h2>{{ 'home.display.partners.title'|trans }}</h2>
+                <p>{{ 'home.display.partners.description'|trans }}</p>
+                <p>
+                    <a class="btn btn-secondary btn-dark" target="_blank" href="https://www.netheberg.fr" role="button">
+                        {{ 'home.display.partners.view_more.button'|trans }}
+                    </a>
+                </p>
             </div>
         </div>
     </div>
