@@ -20,6 +20,27 @@ base:
     accept_cookie:
       button: Accept Cookies
 
+stats:
+  title: Statistics
+  processing_first_time: >
+    We are processing your statistics for the first time. Please wait
+    few minutes and resubmit the form
+  column:
+    win_rate: Win rate
+    average_kda: Average K/D/A
+    average_score: Average score
+    headshot_rate: Headshot rate
+    bodyshot_rate: Bodyshot rate
+    legshot_rate: Legshot rate
+    agent: Agent
+    match_counter: Match counter
+  global_stats:
+    title: Global stats
+  detailed_stats:
+    title: Detailed stats
+
+loading: Loading...
+
 privacy_policy:
   cookie_policy_partners: Cookie policy and partners
   google_analytics:
@@ -331,7 +352,6 @@ finder:
           Valoperf.com will inform you by using this mail address if a player want to
           play with you.<br>
           <small><strong>Don't worry, we keep your mail address private.</strong></small>
-        loading: Loading...
         cancel:
           button: Cancel
     title:  Find your mates
