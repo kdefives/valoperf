@@ -5,7 +5,7 @@
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
     #locale: 'en'
-    app.supported_locales: ['en', 'fr']
+    app.supported_locales: en|fr
 
     riot_rso_url_logout: '%env(resolve:RIOT_RSO_URL_LOGOUT)%'
     riot_rso_client_id: '%env(resolve:RIOT_RSO_CLIENT_ID)%'

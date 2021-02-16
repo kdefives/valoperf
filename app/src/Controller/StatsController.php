@@ -17,7 +17,11 @@ use Symfony\Component\Routing\Annotation\Route;
  * Class StatsController
  * @package App\Controller
  *
- * @Route("/statistics")
+ * @Route(
+ *     "/{_locale}/statistics",
+ *      requirements={
+ *         "_locale": "%app.supported_locales%",
+ *     })
  */
 class StatsController extends AbstractController
 {

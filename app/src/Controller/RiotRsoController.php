@@ -23,6 +23,7 @@ class RiotRsoController extends AbstractController
      *
      * HACK: This route has been added to fix the error "route not found" if the user
      * submit a form after user session + remember_me token expired.
+     *
      * @Route("/connect/", name="connect_riot_start_hack", methods={"GET", "POST"})
      *
      * @param ClientRegistry $clientRegistry

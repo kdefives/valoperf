@@ -8,7 +8,14 @@ use Symfony\Component\Routing\Annotation\Route;
 
 
 /**
+ * Class DefaultController
+ * @package App\Controller
  *
+ * @Route(
+ *     "/{_locale}",
+ *     requirements={
+ *         "_locale": "%app.supported_locales%",
+ *     })
  */
 class DefaultController extends AbstractController
 {

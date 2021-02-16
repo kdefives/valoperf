@@ -28,7 +28,11 @@ use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
  * Class FinderController
  * @package App\Controller
  *
- * @Route("/mate-finder")
+ * @Route(
+ *     "/{_locale}/mate-finder",
+ *     requirements={
+ *         "_locale": "%app.supported_locales%",
+ *     })
  */
 class FinderController extends AbstractController
 {

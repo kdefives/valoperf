@@ -49,6 +49,6 @@ security:
         #- { path: ^/*, roles: ROLE_USER }
         # - { path: ^/profile, roles: ROLE_USER }
     access_control:
-        - { path: ^/statistics, role: IS_AUTHENTICATED_REMEMBERED }
-        - { path: ^/mate-finder, role: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/(%app.supported_locales%)/statistics, role: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/(%app.supported_locales%)/mate-finder, role: IS_AUTHENTICATED_REMEMBERED }
         - { path: ^/*, role: IS_AUTHENTICATED_ANONYMOUSLY }
