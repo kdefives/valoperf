@@ -13,16 +13,16 @@ class ShowStatisticsForm
      * Representation (in number of day) of search time to search statistics
      */
     const SEARCH_PERIOD = array(
-        'Since the beginning of the game' => 999999999, //day
-        'Since 1 week' => 7, //day
-        'Since 1 month' => 30, //day
-        'Since 3 months' => 90, //day
-        'Since 6 months' => 180 //day
+        'stats.form.period.all' => 999999999, //day
+        'stats.form.period.1_week' => 7, //day
+        'stats.form.period.1_month' => 30, //day
+        'stats.form.period.3_months' => 90, //day
+        'stats.form.period.6_months' => 180 //day
     );
 
     const QUEUE_ID = array(
-        'Competitive' => 'competitive', // ranked
-        'Unranked' => 'unrated' // Unranked
+        'stats.form.mode.competitive' => 'competitive', // ranked
+        'stats.form.mode.unranked' => 'unrated' // Unranked
     );
 
     /**

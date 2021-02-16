@@ -48,6 +48,15 @@ stats:
   form:
     search_period: Search period
     queue_id: Mode
+    period:
+      all: Since the beginning of the game
+      1_week: Since 1 week
+      1_month: Since 1 month
+      3_months: Since 3 months
+      6_months: Since 6 months
+    mode:
+      competitive: Competitive
+      unranked: Unranked
     show_stats:
       button: Show stats »
   title: Statistics
@@ -344,6 +353,12 @@ bundles:
     read_more: More details about cookie and privacy policy
 
 finder:
+  form:
+    become_player_requester:
+      mail:
+        label: Type your e-mail
+      mail_confirmation:
+        label: Retype your e-mail for confirmation
   contact_player:
     button: Contact player »
   find_mates:
@@ -382,7 +397,7 @@ finder:
         description: >
           By analyzing game statistics, your profile will only be suggested
           with players who have the same skill as you.<br>
-          Valoperf.com will inform you by using this mail address if a player want to
+          Valoperf.com will inform you by using your email address if a player want to
           play with you.<br>
           <small><strong>Don't worry, we keep your mail address private.</strong></small>
         cancel:

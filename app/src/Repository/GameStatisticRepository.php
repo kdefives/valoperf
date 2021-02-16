@@ -57,7 +57,7 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->setParameter('queue_id', $queueId);
 
         // Search Period
-        if($searchPeriod != ShowStatisticsForm::SEARCH_PERIOD['Since the beginning of the game'])
+        if($searchPeriod != ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all'])
         {
             // Calculate search Period in milliseconds
             $currentTimestampMillis = intval(microtime(true) * 1000);
