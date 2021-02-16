@@ -5,7 +5,6 @@ namespace App\Form;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
-use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Class FinderType
@@ -15,25 +14,12 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  */
 class FinderType extends AbstractType
 {
-    /**
-     * @var TranslatorInterface
-     */
-    private $translator;
-
-    /**
-     * FinderType constructor.
-     * @param TranslatorInterface $translator
-     */
-    public function __construct(TranslatorInterface $translator)
-    {
-        $this->translator = $translator;
-    }
 
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder->add('save', SubmitType::class,
             [
-                'label' => $this->translator->trans('finder.find_mates.button'),
+                'label' => 'finder.find_mates.button',
                 'attr'  => ['class' => 'btn btn-secondary btn-dark']
             ])
         ;
