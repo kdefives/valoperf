@@ -23,6 +23,7 @@ services:
             $valContentRiotApiBaseUri: '%env(resolve:VAL_CONTENT_RIOT_API_BASE_URI)%'
             $rateLimiterStorePerMinute: '@App\Store\RateLimiterStorePerMinute'
             $rateLimiterStorePerSecond: '@App\Store\RateLimiterStorePerSecond'
+            $supportedLocales: '%app.supported_locales%'
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name
