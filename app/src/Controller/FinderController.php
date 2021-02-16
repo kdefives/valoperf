@@ -20,6 +20,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\MailerInterface;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
 use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
 
@@ -154,6 +155,7 @@ class FinderController extends AbstractController
      * @param Request $request
      * @param FinderService $finderService
      * @param MailerInterface $mailer
+     * @param TranslatorInterface $translator
      * @return Response Return JSON response
      *
      * Contact player requester authorization and redirect to Mate finder page
@@ -162,7 +164,8 @@ class FinderController extends AbstractController
      */
     public function contactPlayer(Request $request,
                                   FinderService $finderService,
-                                  MailerInterface $mailer): Response
+                                  MailerInterface $mailer,
+                                  TranslatorInterface $translator): Response
     {
         // Get custom name form from request - Only one form must be sent at once
         $customFormName = array_keys($request->request->all())[0];
@@ -200,7 +203,7 @@ class FinderController extends AbstractController
                 $email = new TemplatedEmail();
                 $email->from($this->getParameter('valoperf_mail_from'));
                 $email->to($playerToContact->getMail());
-                $email->subject('Valoperf.com - New player request');
+                $email->subject($translator->trans('mail.contact_player_requester.subject'));
                 $email->htmlTemplate('finder/player_request_email.html.twig');
                 $email->context(['player' => $currentPlayerLogged]);
                 $mailer->send($email);
@@ -212,14 +215,14 @@ class FinderController extends AbstractController
 
                 return $this->json([
                     'status' => 'success',
-                    'message' => 'Done'
+                    'message' => $translator->trans('json_response.message.done')
                 ]);
             }
         }
 
         return $this->json([
             'status' => 'error',
-            'message' => 'Error'
+            'message' => $translator->trans('json_response.message.error')
         ]);
     }
 
@@ -228,11 +231,13 @@ class FinderController extends AbstractController
      * @Route("/revoke-player-requester", name="finder.revokePlayerRequester", methods={"POST"})
      *
      * @param Request $request
+     * @param TranslatorInterface $translator
      * @return Response
      *
      * Revoke player requester authorization and redirect to Mate finder page
      */
-    public function revokePlayerRequester(Request $request): Response
+    public function revokePlayerRequester(Request $request,
+                                          TranslatorInterface $translator): Response
     {
         // Get form sent
         $form = $this->createForm(RevokePlayerRequesterType::class);
@@ -249,11 +254,13 @@ class FinderController extends AbstractController
             $this->em->persist($userLogged);
             $this->em->flush();
 
-            $this->addFlash('success', 'You are no longer a Player Requester.');
+            $this->addFlash('success',
+                $translator->trans('flash.message.revoke_player_requester.success'));
 
         }else{ // Invalid form, redirect with error flash message
 
-            $this->addFlash('danger', 'Error during authorizations revocation. Invalid form.');
+            $this->addFlash('danger',
+                $translator->trans('flash.message.revoke_player_requester.error'));
         }
 
         return $this->redirectToRoute('finder.display');
@@ -265,12 +272,14 @@ class FinderController extends AbstractController
      *
      * @param Request $request
      * @param MailerInterface $mailer
+     * @param TranslatorInterface $translator
      * @return Response Return JSON response
      * @throws TransportExceptionInterface
      */
     public function becomePlayerRequesterFinder(
         Request $request,
-        MailerInterface $mailer) : Response
+        MailerInterface $mailer,
+        TranslatorInterface $translator) : Response
     {
         $becomePlayerRequesterForm = $this->createForm(BecomePlayerRequesterType::class);
 
@@ -290,7 +299,9 @@ class FinderController extends AbstractController
             {
                 return $this->json([
                     'status' => 'error',
-                    'message' => 'Emails below are different, please check confirmation mail.'
+                    'message' => $translator->trans(
+                        'json_response.message.mail_confirmation_error'
+                    )
                 ]);
             }
 
@@ -313,32 +324,34 @@ class FinderController extends AbstractController
             $email = new TemplatedEmail();
             $email->from($this->getParameter('valoperf_mail_from'));
             $email->to($currentUserLogged->getMail());
-            $email->subject('Valoperf.com - Mail verification');
+            $email->subject($translator->trans('mail.email_verification.subject'));
             $email->htmlTemplate('finder/confirmation_email.html.twig');
             $email->context(['signedUrl' => $signatureComponents->getSignedUrl()]);
             $mailer->send($email);
 
             return $this->json([
                 'status' => 'success',
-                'message' => 'An e-mail has been sent to '.$currentUserLogged->getMail().
-                    '. Please check your mailbox and click on the link inside e-mail
-                     in order to verify your mail.'
+                'message' => $translator->trans('json_response.message.mail_send_to_be_verified',[
+                    '%userMail%' => $currentUserLogged->getMail()
+                ])
             ]);
         }
 
         //Form not valid
         return $this->json([
             'status' => 'error',
-            'message' => 'The mail is not a valid email address.'
+            'message' => $translator->trans('json_response.message.mail_not_valid')
         ]);
     }
 
     /**
      * @Route("/verify-mail", name="finder.mail_confirmation_route")
      * @param Request $request
+     * @param TranslatorInterface $translator
      * @return Response
      */
-    public function verifyUserEmail(Request $request): Response
+    public function verifyUserEmail(Request $request,
+                                    TranslatorInterface $translator): Response
     {
         /** @var Player $playerLogged */
         $playerLogged = $this->getUser();
@@ -361,7 +374,8 @@ class FinderController extends AbstractController
         $this->em->persist($playerLogged);
         $this->em->flush();
 
-        $this->addFlash('success', 'Your e-mail address has been verified.');
+        $this->addFlash('success',
+            $translator->trans('flash.message.mail_verified.success'));
 
         return $this->redirectToRoute('finder.display');
     }

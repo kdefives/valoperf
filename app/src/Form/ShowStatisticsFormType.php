@@ -8,6 +8,7 @@ use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
  * Class ShowStatisticsFormType
@@ -17,17 +18,34 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  */
 class ShowStatisticsFormType extends AbstractType
 {
+
+    /**
+     * @var TranslatorInterface
+     */
+    private $translator;
+
+    /**
+     * ShowStatisticsFormType constructor.
+     * @param TranslatorInterface $translator
+     */
+    public function __construct(TranslatorInterface $translator)
+    {
+        $this->translator = $translator;
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options)
     {
         $builder
             ->add('searchPeriod', ChoiceType::class, [
-                'choices' => ShowStatisticsForm::SEARCH_PERIOD
+                'choices' => ShowStatisticsForm::SEARCH_PERIOD,
+                'label' => $this->translator->trans('stats.form.search_period')
             ])
             ->add('queueId', ChoiceType::class, [
-                'choices' => ShowStatisticsForm::QUEUE_ID
+                'choices' => ShowStatisticsForm::QUEUE_ID,
+                'label' => $this->translator->trans('stats.form.queue_id')
             ])
             ->add('save', SubmitType::class, [
-                'label' => 'Show stats »',
+                'label' => $this->translator->trans('stats.form.show_stats.button'),
                 'attr' => ['class' => 'btn btn-light']
             ])
         ;

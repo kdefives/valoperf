@@ -16,8 +16,8 @@ class ShowStatisticsForm
         'Since the beginning of the game' => 999999999, //day
         'Since 1 week' => 7, //day
         'Since 1 month' => 30, //day
-        'Since 3 month' => 90, //day
-        'Since 6 month' => 180 //day
+        'Since 3 months' => 90, //day
+        'Since 6 months' => 180 //day
     );
 
     const QUEUE_ID = array(

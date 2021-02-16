@@ -1,3 +1,27 @@
+json_response:
+  message:
+    done: Done
+    error: Error
+    mail_confirmation_error: Emails below are different, please check confirmation mail.
+    mail_send_to_be_verified: >
+      An e-mail has been sent to %userMail%. Please check your mailbox and click on
+      the link inside mail in order to verify your email.
+    mail_not_valid: The mail is not a valid email address.
+
+flash:
+  message:
+    revoke_player_requester:
+      success: You are no longer a Player Requester.
+      error: Error during authorizations revokation. Invalid form.
+    mail_verified:
+      success: Your e-mail address has been verified.
+
+mail:
+  contact_player_requester:
+    subject: Valoperf.com - New player request
+  email_verification:
+    subject: Valoperf.com - Mail verification
+
 base:
   title: Analyze your performances in Valorant
   menu:
@@ -21,6 +45,11 @@ base:
       button: Accept Cookies
 
 stats:
+  form:
+    search_period: Search period
+    queue_id: Mode
+    show_stats:
+      button: Show stats »
   title: Statistics
   processing_first_time: >
     We are processing your statistics for the first time. Please wait
@@ -315,6 +344,10 @@ bundles:
     read_more: More details about cookie and privacy policy
 
 finder:
+  contact_player:
+    button: Contact player »
+  find_mates:
+    button: Find my mates »
   player_request_email:
     title: Hey!
     intro: >
