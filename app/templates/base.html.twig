@@ -58,6 +58,7 @@
                         </li>
 
                     </ul>
+
                     <ul class="navbar-nav dropdown-menu-right">
                         {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
                             <li class="nav-item">
@@ -67,6 +68,18 @@
                                 <a class="nav-link" href="{{ path('app_logout') }}">{{ 'base.menu.logout'|trans }}</a>
                             </li>
                         {% endif %}
+
+                        {# Add available locales flags #}
+                        {% set applocales = application_supported_locales|split('|') %}
+                        {% set current_route=app.request.attributes.get('_route') %}
+
+                        {% for locale in applocales %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
+                                    <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                </a>
+                            </li>
+                        {% endfor %}
                     </ul>
                 </div>
             </nav>
