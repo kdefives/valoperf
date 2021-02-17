@@ -244,230 +244,248 @@ privacy_policy:
   cookie_info:
     title: Informations concernant les cookies
     description_1: >
-      Our website uses cookies. Cookies are small text files that are stored on
-      your computer and saved by your browser.
-      They serve to make our website more user-friendly, effective and secure.
-      Furthermore, cookies enable our systems to recognize your browser and display
-      our website in the best possible way.<br>
-      We store this information for a period of 12 months.
+      Notre site utilise des cookies. Les cookies sont des petits fichiers texte
+      qui sont stockés sur votre ordinateur et enregistrés par votre navigateur.
+      Ils servent à rendre notre site plus conviviale, efficace et sécurisé.
+      De plus, les cookies permettent à nos systèmes de reconnaître votre
+      navigateur et d'afficher notre site de la meilleure façon possible.<br>
+      Nous conservons ces informations pendant une période de 12 mois.
     preference_link: >
-      You can manage your cookie preferences at this link:
+      Vous pouvez gérer vos préférences concernant l'utilisation des cookies
+      via ce lien :
       <a href="%urlCookiePreferences%">%absolutePathUrl%</a>
     description_2: >
-      Even if you disable none-essential cookies (analytical, tracking,
-      ads, social media...), we are using functional cookies which are
-      necessary for this site to work. Nevertheless, this functional
-      cookies do not store personal data.
-  title: Legal mentions
+      Même si vous désactivez les cookies non essentiels (analytique, de
+      suivi, publicité, réseaux sociaux...), nous utilisons des cookies
+      fonctionnels qui sont nécessaires au bon fonctionnement du site.
+      Cependant, ces cookies dits fonctionnels ne stockent aucune
+      donnée personnelle.
+  title: Mentions légales
   content:
-    intellectual_property: Valoperf.com is the intellectual property of Kevin D.
+    intellectual_property: Valoperf.com est la propriété intellectuelle de Kevin D.
     hosted_by: >
-      Valoperf.com is hosted by <a target="_blank" href="https://netheberg.fr">NetHeberg association</a>
+      Valoperf.com est hébergé par
+      <a target="_blank" href="https://netheberg.fr">l'association NetHeberg</a>
     netheberg:
       address: >
-        <u>NetHeberg association headquarters:</u>
+        <u>Siège de l'association NetHeberg :</u>
         <br>
         4 rue de chantilly
         <br>
         75009 Paris (France)
         <br>
-        Mail contact: <a href="mailto:contact@netheberg.fr">contact@netheberg.fr</a>
+        Contact mail : <a href="mailto:contact@netheberg.fr">contact@netheberg.fr</a>
     riot:
       legal_mentions: >
-        Valoperf.com isn't endorsed by Riot Games and doesn't reflect the views or
-        opinions of Riot Games or anyone officially involved in producing or managing
-        Riot Games properties. Riot Games, and all associated properties are trademarks or
-        registered trademarks of Riot Games, Inc. - Valoperf.com was created under Riot Games
-        "Legal Jibber Jabber" policy using assets owned by Riot Games. Riot Games does not
-        endorse or sponsor this project.
-
+        Valoperf.com n'est en aucun cas cautionné par Riot Games et ne reflète pas les
+        points de vue ou opinions de Riot Games ou toute personne officiellement impliquée
+        dans la production ou la gestion des propriétés de Riot Games. Riot Games, et
+        toutes les propriétés associées sont des marques déposées de Riot Games, Inc. -
+        Valoperf.com a été créé en utilisant la politique "Legal Jibber Jabber" de Riot
+        Games utilisant des actifs appartenant à Riot Games. Riot Games ni ne cautionne
+        ni ne sponsorise ce projet.
 
 home:
   display:
     partners:
-      title: Partners
+      title: Partenaires
       description: >
-        Thanks to NetHeberg for hosting this website. NetHeberg is a French association
-        offering professional quality services free of charge to help projects with limited
-        resources by taking charge of their hosting on the web, while trying to remain
-        eco-responsible.
+        Merci à NetHeberg pour l'hébergement du site. NetHeberg est une association française
+        proposant des services de qualité professionnelle gratuitement afin d’aider les projets
+        ayant peu de moyens en prenant en charge leur hébergement sur le web, tout en
+        tentant de rester éco-responsable.
       view_more:
-        button: View more »
+        button: Voir plus »
     find_mate:
-      title: Find your mates
+      title: Trouvez vos coéquipier
       description: >
-        By analyzing your game statistics, ValoPerf allows you to find the most relevant
-        players who are playing at the same time and with same skill level as you.
+        En analysant vos statistiques de jeu, ValoPerf vous permet de trouver des joueurs
+        qui jouent en même temps que vous et qui possèdent un niveau de jeu similaire au votre.
       show_mate_riot:
-        button: Let's go with Riot ID »
+        button: Rechercher avec Riot ID »
       show_mate:
-        button: Let's go »
+        button: Rechercher »
     jumbotron:
-      title: Analyze your skill
+      title: Analyse ton skill
       description: >
         <p>
-          ValoPerf allows any Valorant players to follow their game statistics using Riot
-          Valorant API. We created this website to give you more visibility about your skill
-          progression.
+          ValoPerf permet à tout les joueurs Valorant de suivre leurs statistiques de jeu
+          en utilisant les API Riot. Nous avons créé ce site pour vous donner plus de
+          visibilité sur votre progression.
         </p>
         <p>
-          ValoPerf is a free fan projects developed with love for Valorant gamers.
+          ValoPerf est un site gratuit, développé avec passion pour les joueurs Valorant.
         </p>
       show_stat_riot:
-        button: Show my stats with Riot ID »
+        button: Voir mes stats avec Riot ID »
       show_stat:
-        button: Show my stats »
+        button: Voir mes stats »
 
 cookie:
-  preferences: Cookies preferences
+  preferences: Préférences cookies
 
 about:
-  title: About us
+  title: A propos de nous
   what_is_valoperf:
-    title: What is ValoPerf?
+    title: Qu'est-ce que ValoPerf ?
     description: >
       <p>
-        ValoPerf is a free fan projects developed with love for Valorant gamers.
+        ValoPerf est un site gratuit, développé avec passion pour les joueurs Valorant.
       </p>
       <p>
-        ValoPerf allows any players to follow game statistics (ie. Kill/Death/Assist...) using
-        Riot Valorant API. Currently, only this statistics are available but more features could be
-        added in the future in order to follow your game statistics deeper. Do not hesitate to
-        <a href="mailto:contact@valoperf.com">contact us by mail</a> if you think that a statistic
-        is missing and could be interesting to be added.
+        ValoPerf permet à tout les joueurs Valorant de suivre ses statistiques de jeu (ex:
+        Kill/Mort/Assistance...) en utilisant les API Riot. Actuellement, seules ces statistiques
+        sont disponibles, mais d'autres fonctionnalités pourraient être ajouté à l'avenir afin
+        que vous puissiez suivre votre progression avec plus de détails. N'hésitez pas à
+        <a href="mailto:contact@valoperf.com">nous contacter par mail</a> si vous pensez qu'une
+        statistique est manquante et pourrait être intéressante à ajouter.
       </p>
       <p>
-        Moreover, because playing with teammates can be more fun, ValoPerf allows you to find
-        the most relevant mates. Using the "Mate finder" feature, we will analyze your game statistics
-        and those of others players to ensure this players are playing at same time as you, with the
-        same skill level in order to be the most relevant as possible.
+        De plus, parce que jouer avec des coéquipiers peut être plus amusant, ValoPerf vous
+        permet de trouver d'autres joueurs. En utilisant la fonctionnalité "Mate Finder",
+        nous analyserons vos statistiques de jeu et ceux des autres joueurs afin de vous
+        proposer des joueurs qui jouent en même temps que vous et qui possèdent un niveau de jeu
+        équivalent au votre.
       </p>
       <p>
-        The idea behind ValoPerf is to give you more visibility about your progression in term
-        of skill, and also to help players to find the best teammates.
+        L'idée derrière ValoPerf est de vous donner le maximum de visibilité sur votre progression
+        en terme de compétence, de skill mais aussi pour vous aider à trouver les meilleurs
+        coéquipiers.
       </p>
   legal_info:
-    title: Legal information
+    title: Informations légales
     description: >
       <p>
         ValoPerf isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games
         or anyone officially involved in producing or managing Riot Games properties. Riot Games,
         and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
+        Valoperf.com n'est en aucun cas cautionné par Riot Games et ne reflète pas les
+        points de vue ou opinions de Riot Games ou toute personne officiellement impliquée
+        dans la production ou la gestion des propriétés de Riot Games. Riot Games, et
+        toutes les propriétés associées sont des marques déposées de Riot Games, Inc.
       </p>
       <p>
-        ValoPerf was created under Riot Games "Legal Jibber Jabber" policy using assets owned by
-        Riot Games. Riot Games does not endorse or sponsor this project.
+        Valoperf.com a été créé en utilisant la politique "Legal Jibber Jabber" de Riot
+        Games utilisant des actifs appartenant à Riot Games. Riot Games ni ne cautionne
+        ni ne sponsorise ce projet.
       </p>
   donate:
-    title: Donate
+    title: Donation
     description: >
       <p>
-        Valorant is totally free, but if you want to contribute and help me to continue to enhance
-        this project, you can donate using this
-        <a href="https://www.paypal.com/donate/?hosted_button_id=JJR8A7TSEZUSS">Paypal donation link</a>.
+        Valoperf.com est totalement gratuit, mais si vous souhaitez soutenir, contribuer
+        et nous aider à améliorer ce projet, vous pouvez nous faire un don en utilisant ce lien :
+        <a href="https://www.paypal.com/donate/?hosted_button_id=JJR8A7TSEZUSS">
+          Lien de donation Paypal
+        </a>.
       </p>
   sponsoring:
     title: Sponsoring
     description: >
       <p>
-        If you like Valoperf.com and you would like to help us to continue and to go higher,
-        you can become our sponsor by clicking to this GitHub sponsor button:
+        Si vous aimez Valoperf.com et que vous souhaitez nous aidez à continuer ce projet et
+        aller plus loin, vous pouvez devenir notre sponsor en cliquant sur le bouton de
+        sponsoring GitHub ci-dessous :
       </p>
   contact:
-    title: Contact information
+    title: Informations de contact
 
 bundles:
   ch_cookie_consent:
-    intro: You can change your cookie preferences as you want.
-    read_more: More details about cookie and privacy policy
+    intro: Vous pouvez changer vos préférences de cookie quand vous le souhaitez.
+    read_more: Plus de détails concernant les cookies et notre politique de confidentialité
 
 finder:
   form:
     become_player_requester:
       mail:
-        label: Type your e-mail
+        label: Saisissez votre e-mail
       mail_confirmation:
-        label: Retype your e-mail for confirmation
+        label: Confirmez votre e-mail
   contact_player:
-    button: Contact player »
+    button: Contacter »
   find_mates:
-    button: Find my mates »
+    button: Trouver des coéquipiers »
   player_request_email:
     title: Hey!
     intro: >
-      A player would like to play with you because your game statistics are matching.
-      Please find below his player information in order to play with him.
+      Un joueur souhaiterait jouer avec vous car vos statistiques semblent correspondre.
+      Veuillez trouver ci-dessous les informations du joueur afin que vous puissiez l'ajouter
+      en jeu.
     player_contact: >
-      Player contact: %player.gameName%#%player.tagLine%
+      Informations du joueur : %player.gameName%#%player.tagLine%
     revoke_authorization: >
-      You received this e-mail because you are identified as a "Player Requester". If you do not
-      want to be suggested to other players, you can revoke this authorizations here: %revokeAuthorizationUrl%
-    no_reply: This is an automatic e-mail, please do not reply to this mail.
+      Vous recevez cette e-mail car vous êtes identifié comme "Player Requester". Si vous
+      ne souhaitez plus que votre profil soit proposé aux autres joueurs, vous pouvez annuler ces
+      autorisations ici : %revokeAuthorizationUrl%
+    no_reply: Ceci est un e-mail automatique, merci de ne pas y répondre.
 
   confirmation_email:
-    title: Welcome %gameName%!
+    title: Bienvenue %gameName%!
     description: >
-      You signed up to become a Player Requester.
-      You have to validate your mail in order to receive by mail requests from
-      players would like to play with you.
+      Vous vous êtes inscrit pour devenir un Player Requester.
+      Vous devez valider votre adresse mail afin de recevoir par e-mail les demandes
+      d'autres joueurs qui souhaiteraient jouer avec vous.
     signed_url:
-      link: Click here to validate your email
-    footer: This is an automatic email, please do not reply to this mail.
+      link: Cliquez ici pour valider votre adresse mail
+    footer: Ceci est un e-mail automatique, merci de ne pas y répondre.
 
   display:
     modal:
       revoke_player_requester:
-        title: Revoke Player Requester
+        title: Annuler Player Requester
         description: >
-          You will not be identified as a Player Requester and other players will not be able
-          to contact you. You still have the possibility to become again a Player Requester later.
+          Vous ne serez plus identifié comme un Player Requester et les autres joueurs ne
+          pourront plus vous contacter. Vous avez toujours la possiblité de redevenir un
+          Player Requester plus tard.
       become_player_requester:
-        title: Become a player requester
+        title: Devenir un Player Requester
         description: >
-          By analyzing game statistics, your profile will only be suggested
-          with players who have the same skill as you.<br>
-          Valoperf.com will inform you by using your email address if a player want to
-          play with you.<br>
-          <small><strong>Don't worry, we keep your mail address private.</strong></small>
+          En analysant vos statistiques de jeu, votre profil sera uniquement proposé aux
+          joueurs qui possèdent un niveau de compétence similaire au votre.<br>
+          Valoperf.com vous informera en utilisant votre adresse mail si un joueur souhaite
+          jouer avec vous.<br>
+          <small><strong>Ne vous inquiétez pas, nous gardons secrètement votre adresse mail.</strong></small>
         cancel:
-          button: Cancel
-    title:  Find your mates
+          button: Annuler
+    title:  Trouvez vos coéquipiers
     not_ranked: >
-      You are not ranked currently. Play more to be ranked and then we could be able
-      to recommend you some players.
+      Vous n'êtes actuellement pas classé. Jouez en mode compétition afin que nous puissions vous
+      recommander des joueurs.
     compatible_player:
       header:
         column:
-          name: Name
-          rank: Rank
-      already_contacted: Already contacted
-      sending_request: Sending request...
-      no_compatible_player_found: Sorry but there is no compatible players for you currently.
+          name: Nom
+          rank: Rang
+      already_contacted: Déjà contacté
+      sending_request: Envoi en cours...
+      no_compatible_player_found: >
+        Désolé mais nous n'avons trouvé aucun joueur compatible pour vous pour le moment.
     unverified_mail:
       alert: >
-        You did not verified your e-mail to become a Player Requester.
-        Please check the mail we sent to %userMail% with the link to verified
-        your e-mail.
+        Votre adresse mail n'est pas encore confirmée pour devenir un Player Requester.
+        Veuillez vérifier le mail que nous avons envoyé à %userMail% contenant le lien
+        pour confirmer votre adresse mail.
     looking_for_mate:
-      title: Looking for a mate
+      title: Rechercher un coéquipier
       description: >
-        ValoPerf will analyze you game statistics and will suggest you a list of
-        teammates who are playing at the same time and with the same skill level
-        as you. <br>
-        For privacy reasons we do not display player Riot ID publicly,
-        but you can contact this players. A mail with your Riot ID will then be
-        sent to the player so that he can add in game.
+        Valoperf analysera vos statistiques de jeu et vous proposera une liste de
+        joueurs qui jouent habituellement en même temps que vous et qui possèdent un
+        niveau de jeu équivalent au votre.<br>
+        Pour des raisons de confidentialité, nous n'affichons pas publiquement les
+        identifiants des joueurs, mais vous aurez la possibilité de les contacter.
+        Un e-mail avec votre identifiant Riot sera alors envoyé au joueur afin qu'il
+        puisse vous ajouter dans le jeu.
     player_requester:
-      title: Be visible for others players
+      title: Soyez visible pour les autres joueurs
       description: >
-        Become a "Player Requester".<br>
-        By doing this, you give us authorization to suggest your profile
-        to other players and to send you an email when a player would like
-        to contact you.<br>
-        Obviously, you can revoke this authorizations when you want.
+        Devenez un "Player Requester". <br>
+        En faisant cela, vous nous autorisez à proposer votre profil aux autres joueurs
+        afin qu'ils puissent vous contacter par email pour jouer avec vous.<br>
+        Evidemment, vous pouvez annuler ces autorisations quand vous le souhaitez.
       become:
-        button: Become a Player Requester »
+        button: Devenir un Player Requester »
       send_mail:
-        button: Send verification mail »
+        button: Envoyer le mail de confirmation »
       revoke:
-        button: Revoke authorizations »
+        button: Annuler les autorisations »
