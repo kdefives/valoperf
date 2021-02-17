@@ -6,7 +6,7 @@ json_response:
     mail_send_to_be_verified: >
       An e-mail has been sent to %userMail%. Please check your mailbox and click on
       the link inside mail in order to verify your email.
-    mail_not_valid: The mail is not a valid email address.
+    mail_not_valid: The email is not a valid email address.
 
 flash:
   message:
@@ -34,9 +34,10 @@ base:
     privacy_legal: Privacy and legal mentions
   cookie_consent:
     allow_all_cookie: Allow Cookies
-    description: We use cookies to analyze our traffic in order to improve user
+    description: >
+      We use cookies to analyze our traffic in order to improve user
       experience. We also share information about your use of our site with
-      our analytics partners.
+      our analytics partners in order to improve it.
     read_cookie_policy:
       link: Read our cookie policy »
     cookie_settings:
@@ -170,7 +171,7 @@ privacy_policy:
     title: What are you rights related to this personal data?
     description: >
       Your data is yours, any time you can contact us to delete your data from valoperf.com.
-      Please contact Riot if you need more information about your game data.
+      Please contact Riot Games if you need more information about your game data.
   which_type_cookie:
     title: Which type of cookies ValoPerf is using?
     description: >
@@ -182,7 +183,7 @@ privacy_policy:
     title: How long this personal data are saved?
     description: >
       Valoperf.com could save some data until you ask us to delete it.
-      Please contact Riot if you need more information about game data.
+      Please contact Riot Games if you need more information about game data.
   who_access:
     title: Who can access to this personal data? Are they shared with tiers?
     description: >
