@@ -2,7 +2,7 @@ json_response:
   message:
     done: Ok
     error: Erreur
-    mail_confirmation_error: Les email saisis sont differents, veuillez les vérifier.
+    mail_confirmation_error: Les emails sont differents, veuillez les vérifier.
     mail_send_to_be_verified: >
       Un e-mail vous a été envoyé à %userMail%. Veuillez cliquer sur le lien que nous
       vous avons envoyé afin de confirmer votre adresse mail.
