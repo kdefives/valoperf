@@ -334,7 +334,7 @@ about:
     title: Donate
     description: >
       <p>
-        Valorant is totally free, but if you want to contribute and help me to continue to enhance
+        Valoperf.com is totally free, but if you want to contribute and help me to continue to enhance
         this project, you can donate using this
         <a href="https://www.paypal.com/donate/?hosted_button_id=JJR8A7TSEZUSS">Paypal donation link</a>.
       </p>
@@ -351,7 +351,7 @@ about:
 bundles:
   ch_cookie_consent:
     intro: You can change your cookie preferences as you want.
-    read_more: More details about cookie and privacy policy
+    read_more: More details about cookies and our privacy policy
 
 finder:
   form:
