@@ -370,10 +370,11 @@ finder:
       A player would like to play with you because your game statistics are matching.
       Please find below his player information in order to play with him.
     player_contact: >
-      Player contact: %player.gameName%#%player.tagLine%
+      Player contact: %gameName%#%tagLine%
     revoke_authorization: >
       You received this e-mail because you are identified as a "Player Requester". If you do not
-      want to be suggested to other players, you can revoke this authorizations here: %revokeAuthorizationUrl%
+      want to be suggested to other players, you can revoke this authorizations here:
+      %revokeAuthorizationUrl% , then click on the "Revoke authorizations" button.
     no_reply: This is an automatic e-mail, please do not reply to this mail.
 
   confirmation_email:
