@@ -63,14 +63,14 @@ stats:
   title: Statistics
   processing_first_time: >
     We are processing your statistics for the first time. Please wait
-    few minutes and resubmit the form
+    few minutes and try again.
   column:
     win_rate: Win rate
     average_kda: Average K/D/A
     average_score: Average score
-    headshot_rate: Headshot rate
-    bodyshot_rate: Bodyshot rate
-    legshot_rate: Legshot rate
+    headshot_rate: Headshot
+    bodyshot_rate: Bodyshot
+    legshot_rate: Legshot
     agent: Agent
     match_counter: Match counter
   global_stats:
@@ -427,17 +427,15 @@ finder:
         ValoPerf will analyze you game statistics and will suggest you a list of
         teammates who are playing at the same time and with the same skill level
         as you. <br>
-        For privacy reasons we do not display player Riot ID publicly,
-        but you can contact this players. A mail with your Riot ID will then be
+        You will have the possiblity to contact them. A mail with your Riot ID will then be
         sent to the player so that he can add in game.
     player_requester:
       title: Be visible for others players
       description: >
         Become a "Player Requester".<br>
-        By doing this, you give us authorization to suggest your profile
-        to other players and to send you an email when a player would like
-        to contact you.<br>
-        Obviously, you can revoke this authorizations when you want.
+        Your profile may be suggested
+        to other players so that they can contact you to play with you.<br>
+        You can revoke this authorizations when you want.
       become:
         button: Become a Player Requester »
       send_mail:
