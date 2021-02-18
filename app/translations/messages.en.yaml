@@ -46,6 +46,9 @@ base:
       button: Accept Cookies
 
 stats:
+  no_stat_found: >
+    No statistic found. This can happen if you did not played since long time
+    ago. Your statistics will be refreshed after your next games.
   form:
     search_period: Search period
     queue_id: Mode
