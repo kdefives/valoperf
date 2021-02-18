@@ -20,3 +20,12 @@ docker-compose build   (To build the docker images)
 docker-compose up -d database-valoperf adminer php-fpm-valoperf nginx-valoperf    (To start the application)
 docker-compose exec php-fpm-valoperf bash   (If you want to enter in the container, for instance to execute Symfony command for clean the cache, etc...http://local.valoperf.com)
 ```
+
+## FAQ - Known issues
+- If strange things happens on the site during development (ie. login not working properly, page not render correctly, etc... ). 
+Let's try to connect on php-fpm-valoperf container and execute the command below. 
+  This problem can occurs when the app server do not have permissions to write on cache files generated. 
+  This error could appears in app/var/log...
+  ```cli
+  chmod -R 777 /var/www/*
+  ```
