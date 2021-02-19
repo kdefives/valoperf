@@ -8,9 +8,13 @@ use App\Dto\Account\AccountDto;
 use App\Dto\ContentDto;
 use App\Dto\MatchDto;
 use App\Dto\ValMatch\MatchlistDto;
+use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
+use Monolog\Logger;
+use Psr\Log\LoggerInterface;
+use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\SerializerInterface;
 
 /**
@@ -46,8 +50,14 @@ class RiotApiService
     private $valContentRiotApiBaseUri;
 
     /**
+     * @var Logger
+     */
+    protected $logger;
+
+    /**
      * RiotApiService constructor.
      * @param SerializerInterface $serializer
+     * @param LoggerInterface $logger
      * @param Client $httpClientRiotApi
      * @param string $accountRiotApiBaseUri
      * @param string $valMatchRiotApiBaseUri
@@ -55,6 +65,7 @@ class RiotApiService
      */
     public function __construct(
         SerializerInterface $serializer,
+        LoggerInterface $logger,
         Client $httpClientRiotApi,
         string $accountRiotApiBaseUri,
         string $valMatchRiotApiBaseUri,
@@ -62,6 +73,7 @@ class RiotApiService
     )
     {
         $this->serializer = $serializer;
+        $this->logger = $logger;
         $this->httpClientRiotApi = $httpClientRiotApi;
         $this->accountRiotApiBaseUri = $accountRiotApiBaseUri;
         $this->valMatchRiotApiBaseUri = $valMatchRiotApiBaseUri;
@@ -119,19 +131,38 @@ class RiotApiService
      */
     public function getMatchLists(string $puuid): Collection
     {
-        $apiRequest = $this->httpClientRiotApi->request(
-            'GET',
-            $this->valMatchRiotApiBaseUri.'/val/match/v1/matchlists/by-puuid/'.$puuid
-        );
+        try {
+            $apiRequest = $this->httpClientRiotApi->request(
+                'GET',
+                $this->valMatchRiotApiBaseUri . '/val/match/v1/matchlists/by-puuid/' . $puuid
+            );
 
-        $jsonContent = $apiRequest->getBody()->__toString();
+            $jsonContent = $apiRequest->getBody()->__toString();
 
-        /**
-         * @var MatchlistDto $matchlistDto
-         */
-        $matchlistDto = $this->serializer->deserialize($jsonContent, MatchlistDto::class, 'json');
+            /**
+             * @var MatchlistDto $matchlistDto
+             */
+            $matchlistDto = $this->serializer->deserialize($jsonContent, MatchlistDto::class, 'json');
 
-        return $matchlistDto->getHistorys();
+            return $matchlistDto->getHistorys();
+
+        }catch (GuzzleException $exception){
+
+            // 404 Data not found - Could happen for players who never played any game in Valorant
+            if($exception->getCode() === Response::HTTP_NOT_FOUND)
+            {
+                // Log this exception
+                $this->logger->notice('HTTP 404 NOT FOUND catched, empty ArrayCollection of '
+                    .'match history will be returned for this player - Detailled error : '
+                    .$exception->getMessage());
+
+                // Return an empty collection to simulate "no match found"
+                return new ArrayCollection();
+            }
+
+            // Throw exception for all other exception cases
+            throw $exception;
+        }
     }
 
     /**
