@@ -393,6 +393,11 @@ bundles:
   ch_cookie_consent:
     intro: Vous pouvez changer vos préférences de cookie quand vous le souhaitez.
     read_more: Plus de détails concernant les cookies et notre politique de confidentialité
+  twig_bundle:
+    exception:
+      title_1: Erreur 404
+      description_1: Page non trouvée
+      hyperlink: Revenir à l'Accueil
 
 finder:
   form:
