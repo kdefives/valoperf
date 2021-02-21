@@ -96,7 +96,9 @@ class NewcomerSyncStatsCommand extends AbstractSyncStatsCommand
             if(count($players) > 0) // Init variable only if player to processed
             {
                 // Get Valorant content information
-                $valorantContent = $this->riotApiService->getValorantContent();
+                $valorantContent = $this->riotApiService->getValorantContent(
+                    RiotApiService::LOCALE_EN_US
+                );
 
                 // Get MAP of agents and seasons for later needs
                 $valAgentsMap = $this->getValorantAgents($valorantContent);

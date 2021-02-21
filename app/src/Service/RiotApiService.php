@@ -23,6 +23,10 @@ use Symfony\Component\Serializer\SerializerInterface;
  */
 class RiotApiService
 {
+    /**
+     * Locale for localizedNames
+     */
+    const LOCALE_EN_US = 'en-US';
 
     /**
      * @var Client $httpClientRiotApi
@@ -81,14 +85,26 @@ class RiotApiService
     }
 
     /**
+     * @param string|null $locale Optional, specify locale wanted. If null, all locales will be
+     * retreived.
      * @return ContentDto Valorant content informations DTO (agents ID, seasons ID, maps ID...)
      * @throws GuzzleException
      */
-    public function getValorantContent() : ContentDto
+    public function getValorantContent(string $locale = null) : ContentDto
     {
+        $options = [];
+        // Prepare parameters if needed
+        if(!is_null($locale))
+        {
+            $options = [
+                'query' => ['locale' => $locale]
+            ];
+        }
+
         $apiRequest = $this->httpClientRiotApi->request(
             'GET',
-            $this->valContentRiotApiBaseUri.'/val/content/v1/contents'
+            $this->valContentRiotApiBaseUri.'/val/content/v1/contents',
+            $options
         );
         $jsonResult = $apiRequest->getBody()->__toString();
 

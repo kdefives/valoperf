@@ -94,7 +94,7 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
             return Command::SUCCESS;
         }
 
-        // Try all the logic to ensure to execute the "finally" block even if an exception occurs.
+        // Try all the logic to ensure to execute the "finally block even if an exception occurs.
         try{
             // Change database wait_timeout because due to HTTP rate limiter (for Riot),
             // we could reach the limit of wait_timeout if the value is too low (eg. 10 sec)
@@ -102,7 +102,8 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
             $this->logger->notice('Database variable wait_time set to '. self::MYSQL_WAIT_TIMEOUT .' for this session');
 
             // Get Valorant content information
-            $valorantContent = $this->riotApiService->getValorantContent();
+            $valorantContent = $this->riotApiService->getValorantContent(
+                RiotApiService::LOCALE_EN_US);
 
             // Get MAP of agents and seasons for later needs
             $valAgentsMap = $this->getValorantAgents($valorantContent);
