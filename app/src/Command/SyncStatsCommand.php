@@ -90,46 +90,51 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
         if (!$lock->acquire()) {
             $this->logger->warning('Lock name '.self::LOCK_NAME.' cannot be acquire. '.
                 'Seems this command already running. This run will be bypassed.');
+
             return Command::SUCCESS;
         }
 
-        // Change database wait_timeout because due to HTTP rate limiter (for Riot),
-        // we could reach the limit of wait_timeout if the value is too low (eg. 10 sec)
-        $this->entityManager->getConnection()->executeQuery('SET SESSION wait_timeout = '. self::MYSQL_WAIT_TIMEOUT);
-        $this->logger->notice('Database variable wait_time set to '. self::MYSQL_WAIT_TIMEOUT .' for this session');
+        // Try all the logic to ensure to execute the "finally" block even if an exception occurs.
+        try{
+            // Change database wait_timeout because due to HTTP rate limiter (for Riot),
+            // we could reach the limit of wait_timeout if the value is too low (eg. 10 sec)
+            $this->entityManager->getConnection()->executeQuery('SET SESSION wait_timeout = '. self::MYSQL_WAIT_TIMEOUT);
+            $this->logger->notice('Database variable wait_time set to '. self::MYSQL_WAIT_TIMEOUT .' for this session');
 
-        // Get Valorant content information
-        $valorantContent = $this->riotApiService->getValorantContent();
+            // Get Valorant content information
+            $valorantContent = $this->riotApiService->getValorantContent();
 
-        // Get MAP of agents and seasons for later needs
-        $valAgentsMap = $this->getValorantAgents($valorantContent);
-        $valSeasonsMap = $this->getSeasons($valorantContent);
+            // Get MAP of agents and seasons for later needs
+            $valAgentsMap = $this->getValorantAgents($valorantContent);
+            $valSeasonsMap = $this->getSeasons($valorantContent);
 
-        // Get none-newcomer players (means stats already initialized)
-        $players = $this->entityManager->getRepository(Player::class)->findBy(
-            ['isStatsInitialized' => true]);
+            // Get none-newcomer players (means stats already initialized)
+            $players = $this->entityManager->getRepository(Player::class)->findBy(
+                ['isStatsInitialized' => true]);
 
-        $totalMatchProcessed = 0;
-        /**
-         * @var Player $player
-         */
-        // Loop all players to check if statistics have to be synchronized
-        foreach ($players as $player) {
-            $totalMatchProcessed += $this->syncPlayerMatches($player, $valAgentsMap, $valSeasonsMap);
+            $totalMatchProcessed = 0;
+            /**
+             * @var Player $player
+             */
+            // Loop all players to check if statistics have to be synchronized
+            foreach ($players as $player) {
+                $totalMatchProcessed += $this->syncPlayerMatches($player, $valAgentsMap, $valSeasonsMap);
+            }
+
+            // Calculate script execution time
+            $endTimeCommand = microtime(true);
+            $execution_time = ($endTimeCommand - $this->startTimeCommand);
+
+            $this->logger->notice(
+                count($players) . ' player(s) processed - ' .
+                $totalMatchProcessed . ' match(es) processed ' .
+                'Execution time of script : ' . $execution_time . ' sec'
+            );
+
+        } finally {
+            // Release the lock everytime
+            $lock->release();
         }
-
-        // Calculate script execution time
-        $endTimeCommand = microtime(true);
-        $execution_time = ($endTimeCommand - $this->startTimeCommand);
-
-        $this->logger->notice(
-            count($players) . ' player(s) processed - ' .
-            $totalMatchProcessed . ' match(es) processed ' .
-            'Execution time of script : ' . $execution_time . ' sec'
-        );
-
-        // Release the lock for next run
-        $lock->release();
 
         return Command::SUCCESS;
     }
