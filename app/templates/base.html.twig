@@ -72,9 +72,16 @@
 
                         {% for locale in applocales %}
                             <li class="nav-item">
-                                <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
-                                    <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
-                                </a>
+                                {# current_route can be null if no route matched (ie. 404 error custom page...) #}
+                                {% if current_route is not null %}
+                                    <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
+                                        <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                    </a>
+                                {% else %}
+                                    <a class="nav-link" href="{{ path('homepage.display', { _locale: locale }) }}">
+                                        <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                    </a>
+                                {% endif %}
                             </li>
                         {% endfor %}
                     </ul>
