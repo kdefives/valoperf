@@ -343,8 +343,16 @@ class AbstractSyncStatsCommand extends Command
             ['gameStartMillis' => 'DESC']
         );
 
-        $player->setCurrentRank($mostRecentGameStat->getCompetitiveTier());
-        $this->entityManager->persist($player);
-        $this->entityManager->flush();
+        // Update rank only if competitive game found
+        if($mostRecentGameStat !== null) {
+            $player->setCurrentRank($mostRecentGameStat->getCompetitiveTier());
+            $this->entityManager->persist($player);
+            $this->entityManager->flush();
+        }else{
+            $this->logger->debug('No competitive game found for player '.
+                $player->getPuuid().
+                ' Player rank not updated.');
+        }
+
     }
 }
