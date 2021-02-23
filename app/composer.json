@@ -105,6 +105,11 @@
         "symfony": {
             "allow-contrib": false,
             "require": "5.2.*"
+        },
+        "phpstan": {
+            "includes": [
+                "extension.neon"
+            ]
         }
     }
 }
