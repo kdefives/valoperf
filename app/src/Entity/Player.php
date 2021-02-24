@@ -304,7 +304,7 @@ class Player implements UserInterface
         return $this->currentRank;
     }
 
-    public function setCurrentRank(int $currentRank): self
+    public function setCurrentRank(?int $currentRank): self
     {
         $this->currentRank = $currentRank;
 
