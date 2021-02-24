@@ -188,7 +188,7 @@ class AggregatedGameStatistic
     /**
      * @return float
      */
-    public function getLegshotAverage(): int
+    public function getLegshotAverage(): float
     {
         return $this->legshotAverage;
     }

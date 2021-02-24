@@ -5,7 +5,6 @@ namespace App\Service;
 
 use App\Entity\Player;
 use App\Repository\PlayerRepository;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
 
 /**
@@ -15,7 +14,7 @@ use Doctrine\ORM\EntityManagerInterface;
 class FinderService
 {
     /**
-     * @var EntityManager $em
+     * @var EntityManagerInterface
      */
     private $em;
 

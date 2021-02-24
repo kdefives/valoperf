@@ -12,7 +12,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
 use GuzzleHttp\Exception\GuzzleException;
-use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Serializer\SerializerInterface;
@@ -54,7 +53,7 @@ class RiotApiService
     private $valContentRiotApiBaseUri;
 
     /**
-     * @var Logger
+     * @var LoggerInterface
      */
     protected $logger;
 
@@ -109,9 +108,6 @@ class RiotApiService
         $jsonResult = $apiRequest->getBody()->__toString();
 
         // Deserialize
-        /**
-         * @var ContentDto $contentDto
-         */
         return $this->serializer->deserialize($jsonResult, ContentDto::class, 'json');
     }
 

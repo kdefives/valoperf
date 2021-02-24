@@ -5,7 +5,6 @@ namespace App\Command;
 
 
 use App\Store\RateLimiterStore;
-use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -33,7 +32,7 @@ class ClearCacheRateLimiterStore extends Command
     private $startTimeCommand;
 
     /**
-     * @var Logger
+     * @var LoggerInterface
      */
     private $logger;
 

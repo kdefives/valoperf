@@ -64,12 +64,12 @@ class RiotAuthenticator extends SocialAuthenticator
             ->fetchUserFromToken($credentials);
 
         // We check we have a matching user
-        /** @var Player $existingPlayer */
+        /** @var Player|null $existingPlayer */
         $existingPlayer = $this->em->getRepository(Player::class)->findOneBy(
             ['puuid' => $riotUser->getPuuid()]
         );
 
-        if ($existingPlayer) { //Player already exists in database
+        if ($existingPlayer !== null) { //Player already exists in database
 
             // Check if gameName and/or tagLine
             if ($existingPlayer->getGameName() != $riotUser->getGameName()

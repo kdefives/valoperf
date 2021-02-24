@@ -18,11 +18,8 @@ use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\ORM\EntityManager;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\ORMException;
 use GuzzleHttp\Exception\GuzzleException;
-use Monolog\Logger;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
 
@@ -42,12 +39,12 @@ class AbstractSyncStatsCommand extends Command
     protected $riotApiService;
 
     /**
-     * @var EntityManager $entityManager
+     * @var EntityManagerInterface
      */
     protected $entityManager;
 
     /**
-     * @var Logger
+     * @var LoggerInterface
      */
     protected $logger;
 
@@ -88,7 +85,7 @@ class AbstractSyncStatsCommand extends Command
 
     /**
      * @param ContentDto $contentDto Information that will be processed to get agents
-     * informations.
+     * information.
      * @return array Array containing valorant agent names using agentID as key.
      */
     protected function getValorantAgents(ContentDto $contentDto): array
@@ -139,7 +136,6 @@ class AbstractSyncStatsCommand extends Command
      * @param Player $player
      * @param array $valAgentsMap
      * @param array $valSeasonsMap
-     * @throws ORMException
      *
      * This function create and persist in database a GameStatistic from $matchDto info and
      * add it to the $player.
@@ -206,13 +202,15 @@ class AbstractSyncStatsCommand extends Command
                 'More than 1 team won the matchId '. $matchDto->getMatchInfo()->getMatchId()
             );
         }
-        /**
-         * @var TeamDto $winningTeamDto
-         */
+
         $gameStatistic->setWon(false); // Init to false
         if($winningTeamDtoCollection->count() > 0)
         {
+            /**
+             * @var TeamDto $winningTeamDto
+             */
             $winningTeamDto = $winningTeamDtoCollection->first();
+
             if ($playerDto->getTeamId() == $winningTeamDto->getTeamId())
             {
                 $gameStatistic->setWon(true);
@@ -268,7 +266,6 @@ class AbstractSyncStatsCommand extends Command
      * @param array $valAgentsMap
      * @param array $valSeasonsMap
      * @return int Return the number of matches processed
-     * @throws ORMException
      * @throws GuzzleException
      *
      * This function process and synchronize all matches of $player.
@@ -328,23 +325,27 @@ class AbstractSyncStatsCommand extends Command
      * This function update the current Player rank by check gameStatistics.
      *
      * @param Player $player
-     * @throws ORMException
      */
     private function updatePlayerRank(Player $player)
     {
         $gameStatsRepository = $this->entityManager->getRepository(GameStatistic::class);
 
-        /** @var GameStatistic $mostRecentGameStat */
-        $mostRecentGameStat = $gameStatsRepository->findOneBy(
+        // Find the most recent competitive game
+        $result = $gameStatsRepository->findBy(
             [
                 'player' => $player->getId(),
                 'queueId' => 'competitive'
             ],
-            ['gameStartMillis' => 'DESC']
+            ['gameStartMillis' => 'DESC'],
+            1
         );
 
         // Update rank only if competitive game found
-        if($mostRecentGameStat !== null) {
+        if(!empty($result))
+        {
+            /** @var GameStatistic $mostRecentGameStat */
+            $mostRecentGameStat = $result[0];
+
             $player->setCurrentRank($mostRecentGameStat->getCompetitiveTier());
             $this->entityManager->persist($player);
             $this->entityManager->flush();
