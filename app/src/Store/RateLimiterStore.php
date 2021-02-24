@@ -9,6 +9,7 @@ use Spatie\GuzzleRateLimiterMiddleware\Store;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\CacheItem;
 use Symfony\Contracts\Cache\ItemInterface;
+use Throwable;
 
 class RateLimiterStore implements Store
 {
@@ -36,7 +37,8 @@ class RateLimiterStore implements Store
 
     /**
      * @return array
-     * @throws InvalidArgumentException
+     * @throws InvalidArgumentException&Throwable
+     * @throws Throwable
      */
     public function get(): array
     {
@@ -48,7 +50,7 @@ class RateLimiterStore implements Store
     /**
      * @param int $timestamp
      * @param int $limit
-     * @throws InvalidArgumentException
+     * @throws InvalidArgumentException&Throwable
      */
     public function push(int $timestamp, int $limit)
     {
