@@ -34,29 +34,30 @@ class RateLimiterStore implements Store
         $this->itemKey = $itemKey;
     }
 
+    /**
+     * @return array
+     * @throws InvalidArgumentException
+     */
     public function get(): array
     {
-        try {
-            return $this->cache->get($this->itemKey, function (ItemInterface $item) {
-                return [];
-            });
-
-        } catch (InvalidArgumentException $e) {
-        }
+        return $this->cache->get($this->itemKey, function (ItemInterface $item) {
+            return [];
+        });
     }
 
+    /**
+     * @param int $timestamp
+     * @param int $limit
+     * @throws InvalidArgumentException
+     */
     public function push(int $timestamp, int $limit)
     {
-        try {
-            /**
-             * @var CacheItem $cacheItem
-             */
-            $cacheItem = $this->cache->getItem($this->itemKey);
-            $cacheItem->set(array_merge($this->get(), [$timestamp]));
-            $this->cache->save($cacheItem);
-
-        } catch (InvalidArgumentException $e) {
-        }
+        /**
+         * @var CacheItem $cacheItem
+         */
+        $cacheItem = $this->cache->getItem($this->itemKey);
+        $cacheItem->set(array_merge($this->get(), [$timestamp]));
+        $this->cache->save($cacheItem);
     }
 
     /**
