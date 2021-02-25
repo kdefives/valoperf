@@ -321,7 +321,7 @@ class FinderController extends AbstractController
              */
             $signatureComponents = $this->verifyEmailHelper->generateSignature(
                 'finder.mail_confirmation_route',
-                $currentUserLogged->getId(),
+                strval($currentUserLogged->getId()),
                 $currentUserLogged->getMail()
             );
 
@@ -364,7 +364,7 @@ class FinderController extends AbstractController
         try {
             $this->verifyEmailHelper->validateEmailConfirmation(
                 $request->getUri(),
-                $playerLogged->getId(),
+                strval($playerLogged->getId()),
                 $playerLogged->getMail()
             );
         } catch (VerifyEmailExceptionInterface $e) {

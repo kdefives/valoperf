@@ -175,7 +175,7 @@ class AbstractSyncStatsCommand extends Command
         $gameStatistic->setCompetitiveTier($playerDto->getCompetitiveTier());
 
         // Fill statistics matchInfo
-        $gameStatistic->setGameStartMillis($matchDto->getMatchInfo()->getGameStartMillis());
+        $gameStatistic->setGameStartMillis(strval($matchDto->getMatchInfo()->getGameStartMillis()));
         $gameStatistic->setMatchId($matchDto->getMatchInfo()->getMatchId());
         $gameStatistic->setQueueId($matchDto->getMatchInfo()->getQueueId());
         $gameStatistic->setSeason($valSeasonsMap[$matchDto->getMatchInfo()->getSeasonId()]);
@@ -185,7 +185,7 @@ class AbstractSyncStatsCommand extends Command
         $gameStatistic->setKillCounter($playerDto->getStats()->getKills());
         $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
         $gameStatistic->setScore($playerDto->getStats()->getScore());
-        $gameStatistic->setPlaytimeMillis($playerDto->getStats()->getPlaytimeMillis());
+        $gameStatistic->setPlaytimeMillis(strval($playerDto->getStats()->getPlaytimeMillis()));
 
         // Check if player won or loose
         /**
