@@ -44,7 +44,7 @@ class NewcomerSyncStatsCommand extends AbstractSyncStatsCommand
         parent::__construct($riotApiService, $entityManager, $logger);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             // the short description shown while running "php bin/console list"

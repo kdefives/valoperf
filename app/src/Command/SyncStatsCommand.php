@@ -61,7 +61,7 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
         $this->lockFactory = $lockFactory;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             // the short description shown while running "php bin/console list"

@@ -72,7 +72,7 @@ class AbstractSyncStatsCommand extends Command
         $this->startTimeCommand = microtime(true);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             // the short description shown while running "php bin/console list"
@@ -86,7 +86,8 @@ class AbstractSyncStatsCommand extends Command
     /**
      * @param ContentDto $contentDto Information that will be processed to get agents
      * information.
-     * @return array Array containing valorant agent names using agentID as key.
+     * @return array<string, string> Array containing valorant agent names using agentID
+     * as key.
      */
     protected function getValorantAgents(ContentDto $contentDto): array
     {
