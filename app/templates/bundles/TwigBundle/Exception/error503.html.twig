@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div id="notfound">
+        <div class="notfound">
+            <img alt="ValoPerf logo" src="{{ asset('build/logo.jpeg') }}" width="150" height="150" />
+            <div class="notfound-error">
+
+                <h2>{{ 'bundles.twig_bundle.exception.error_code_4'|trans }}<br>{{ 'bundles.twig_bundle.exception.error_description_4'|trans }}</h2>
+            </div>
+            <a href="{{ path('homepage.display') }}">{{ 'bundles.twig_bundle.exception.link'|trans }}
+            </a>
+        </div>
+    </div>
+{% endblock %}
