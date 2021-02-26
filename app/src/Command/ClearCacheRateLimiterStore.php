@@ -10,6 +10,10 @@ use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 
+/**
+ * Class ClearCacheRateLimiterStore
+ * @package App\Command
+ */
 class ClearCacheRateLimiterStore extends Command
 {
 
@@ -55,7 +59,7 @@ class ClearCacheRateLimiterStore extends Command
         $this->startTimeCommand = microtime(true);
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this
             // the short description shown while running "php bin/console list"

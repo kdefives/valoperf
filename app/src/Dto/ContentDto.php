@@ -20,12 +20,12 @@ class ContentDto
     private $version;
 
     /**
-     * @var Collection<ContentItemDto>
+     * @var Collection<int, ContentItemDto>
      */
     private $characters;
 
     /**
-     * @var Collection<ActDto>
+     * @var Collection<int, ActDto>
      */
     private $acts;
 
@@ -55,7 +55,7 @@ class ContentDto
     }
 
     /**
-     * @return Collection<ContentItemDto>
+     * @return Collection<int, ContentItemDto>
      */
     public function getCharacters(): Collection
     {
@@ -79,7 +79,7 @@ class ContentDto
     }
 
     /**
-     * @return Collection<ActDto>
+     * @return Collection<int, ActDto>
      */
     public function getActs(): Collection
     {

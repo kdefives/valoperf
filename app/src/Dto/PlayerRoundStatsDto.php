@@ -19,12 +19,12 @@ class PlayerRoundStatsDto
     private $puuid;
 
     /**
-     * @var Collection<KillDto> $kills
+     * @var Collection<int, KillDto> $kills
      */
     private $kills;
 
     /**
-     * @var Collection<DamageDto> $damage;
+     * @var Collection<int, DamageDto> $damage;
      */
     private $damage;
 
@@ -85,7 +85,7 @@ class PlayerRoundStatsDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, KillDto>
      */
     public function getKills(): Collection
     {
@@ -109,7 +109,7 @@ class PlayerRoundStatsDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, DamageDto>
      */
     public function getDamage(): Collection
     {

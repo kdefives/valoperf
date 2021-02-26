@@ -15,6 +15,7 @@ use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
@@ -126,9 +127,9 @@ class FinderController extends AbstractController
 
     /**
      * @param iterable<Player> $players
-     * @return array Return an array of form (ContactPlayerType) for each $player provided
-     * in input. The array will have form as value and the key of each values will be
-     * the corresponding Player ID.
+     * @return array<int, FormView> Return an array of form (ContactPlayerType) for each
+     * $player provided in input. The array will have form as value and the key of each
+     * values will be the corresponding Player ID.
      */
     private function buildContactFormsForEachPlayers(iterable $players): array
     {

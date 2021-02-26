@@ -53,7 +53,8 @@ class RiotRsoController extends AbstractController
      * @param Request $request
      * @param ClientRegistry $clientRegistry
      */
-    public function connectCheckAction(Request $request, ClientRegistry $clientRegistry)
+    public function connectCheckAction(Request $request,
+                                       ClientRegistry $clientRegistry): void
     {
         // ** if you want to *authenticate* the user, then
         // leave this method blank and create a Guard authenticator

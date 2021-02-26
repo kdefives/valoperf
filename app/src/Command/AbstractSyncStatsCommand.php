@@ -17,7 +17,6 @@ use App\Dto\ValMatch\MatchlistEntryDto;
 use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Service\RiotApiService;
-use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\EntityManagerInterface;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Log\LoggerInterface;
@@ -111,7 +110,8 @@ class AbstractSyncStatsCommand extends Command
     /**
      * @param ContentDto $contentDto Information that will be processed to get seasons
      * information.
-     * @return array Array containing Valorant seasons name (ie. act) using seasonID as key.
+     * @return array<string, string> Array containing Valorant seasons name (ie. act)
+     * using seasonID as key.
      */
     protected function getSeasons(ContentDto $contentDto): array
     {
@@ -135,8 +135,8 @@ class AbstractSyncStatsCommand extends Command
     /**
      * @param MatchDto $matchDto
      * @param Player $player
-     * @param array $valAgentsMap
-     * @param array $valSeasonsMap
+     * @param array<string, string> $valAgentsMap
+     * @param array<string, string> $valSeasonsMap
      *
      * This function create and persist in database a GameStatistic from $matchDto info and
      * add it to the $player.
@@ -145,7 +145,7 @@ class AbstractSyncStatsCommand extends Command
         MatchDto $matchDto,
         Player $player,
         array $valAgentsMap,
-        array $valSeasonsMap)
+        array $valSeasonsMap): void
     {
         $gameStatistic = new GameStatistic();
         $gameStatistic->setPlayer($player);
@@ -189,9 +189,6 @@ class AbstractSyncStatsCommand extends Command
         $gameStatistic->setPlaytimeMillis(strval($playerDto->getStats()->getPlaytimeMillis()));
 
         // Check if player won or loose
-        /**
-         * @var Collection<TeamDto> $winningTeamDtoCollection
-         */
         $winningTeamDtoCollection = $matchDto->getTeams()->filter(
             function(TeamDto $teamDto){
                 return $teamDto->isWon();
@@ -264,15 +261,19 @@ class AbstractSyncStatsCommand extends Command
 
     /**
      * @param Player $player
-     * @param array $valAgentsMap
-     * @param array $valSeasonsMap
+     * @param array<string, string> $valAgentsMap Array map containing valorant agent names
+     * using agentID as key and agent name as value.
+     * @param array<string, string> $valSeasonsMap Array map containing valorant season
+     * names using season ID as key and seasons name as value.
      * @return int Return the number of matches processed
      * @throws GuzzleException
      *
      * This function process and synchronize all matches of $player.
      * The Player current rank is updated at the end.
      */
-    protected function syncPlayerMatches(Player $player, array $valAgentsMap, array $valSeasonsMap): int
+    protected function syncPlayerMatches(Player $player,
+                                         array $valAgentsMap,
+                                         array $valSeasonsMap): int
     {
         $matchProcessed = 0;
 
@@ -323,11 +324,11 @@ class AbstractSyncStatsCommand extends Command
     }
 
     /**
-     * This function update the current Player rank by check gameStatistics.
+     * This function update the current Player rank by checking gameStatistics.
      *
-     * @param Player $player
+     * @param Player $player Player used to update the rank.
      */
-    private function updatePlayerRank(Player $player)
+    private function updatePlayerRank(Player $player): void
     {
         $gameStatsRepository = $this->entityManager->getRepository(GameStatistic::class);
 

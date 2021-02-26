@@ -20,17 +20,17 @@ class MatchDto
     private $matchInfo;
 
     /**
-     * @var Collection<PlayerDto> $players
+     * @var Collection<int, PlayerDto> $players
      */
     private $players;
 
     /**
-     * @var Collection<TeamDto> $teams
+     * @var Collection<int, TeamDto> $teams
      */
     private $teams;
 
     /**
-     * @var Collection<RoundResultDto> $roundResults
+     * @var Collection<int, RoundResultDto> $roundResults
      */
     private $roundResults;
 
@@ -61,7 +61,7 @@ class MatchDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, PlayerDto>
      */
     public function getPlayers(): Collection
     {
@@ -85,7 +85,7 @@ class MatchDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, TeamDto>
      */
     public function getTeams(): Collection
     {
@@ -109,7 +109,7 @@ class MatchDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, RoundResultDto>
      */
     public function getRoundResults(): Collection
     {
