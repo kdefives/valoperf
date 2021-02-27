@@ -24,9 +24,9 @@ class KillDto
     private LocationDto $victimLocation;
 
     /**
-     * @var Collection<int, string>
+     * @var string[]
      */
-    private Collection $assistants;
+    private array $assistants;
 
     /**
      * @var Collection<int, PlayerLocationsDto>
@@ -41,7 +41,6 @@ class KillDto
     public function __construct()
     {
         $this->playerLocations = new ArrayCollection();
-        $this->assistants = new ArrayCollection();
     }
 
 
@@ -126,27 +125,19 @@ class KillDto
     }
 
     /**
-     * @return Collection<int, string>
+     * @return string[]
      */
-    public function getAssistants(): Collection
+    public function getAssistants(): array
     {
         return $this->assistants;
     }
 
     /**
-     * @param string $assistant
+     * @param string[] $assistants
      */
-    public function addAssistant(string $assistant): void
+    public function setAssistants(array $assistants): void
     {
-        $this->assistants[] = $assistant;
-    }
-
-    /**
-     * @param string $assistant
-     */
-    public function removeAssistant(string $assistant): void
-    {
-        $this->assistants->removeElement($assistant);
+        $this->assistants = $assistants;
     }
 
     /**
