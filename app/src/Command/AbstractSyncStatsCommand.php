@@ -182,11 +182,13 @@ class AbstractSyncStatsCommand extends Command
         $gameStatistic->setSeason($valSeasonsMap[$matchDto->getMatchInfo()->getSeasonId()]);
 
         // Fill statistics match player info
-        $gameStatistic->setAssistCounter($playerDto->getStats()->getAssists());
-        $gameStatistic->setKillCounter($playerDto->getStats()->getKills());
-        $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
-        $gameStatistic->setScore($playerDto->getStats()->getScore());
-        $gameStatistic->setPlaytimeMillis(strval($playerDto->getStats()->getPlaytimeMillis()));
+        if($playerDto->getStats() !== null){
+            $gameStatistic->setAssistCounter($playerDto->getStats()->getAssists());
+            $gameStatistic->setKillCounter($playerDto->getStats()->getKills());
+            $gameStatistic->setDeathCounter($playerDto->getStats()->getDeaths());
+            $gameStatistic->setScore($playerDto->getStats()->getScore());
+            $gameStatistic->setPlaytimeMillis(strval($playerDto->getStats()->getPlaytimeMillis()));
+        }
 
         // Check if player won or loose
         $winningTeamDtoCollection = $matchDto->getTeams()->filter(

@@ -8,6 +8,7 @@ use App\Dto\Account\AccountDto;
 use App\Dto\ContentDto;
 use App\Dto\MatchDto;
 use App\Dto\ValMatch\MatchlistDto;
+use App\Dto\ValMatch\MatchlistEntryDto;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
@@ -138,7 +139,7 @@ class RiotApiService
 
     /**
      * @param string $puuid
-     * @return Collection Return a collection of matches of $puuid.
+     * @return Collection<int, MatchlistEntryDto> Return a collection of matches of $puuid.
      * @throws GuzzleException
      */
     public function getMatchLists(string $puuid): Collection

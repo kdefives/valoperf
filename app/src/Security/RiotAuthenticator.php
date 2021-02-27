@@ -26,9 +26,9 @@ class RiotAuthenticator extends SocialAuthenticator
 {
     use TargetPathTrait;
 
-    private $clientRegistry;
-    private $em;
-    private $router;
+    private ClientRegistry $clientRegistry;
+    private EntityManagerInterface $em;
+    private RouterInterface $router;
 
     public function __construct(ClientRegistry $clientRegistry,
                                 EntityManagerInterface $em,
@@ -138,7 +138,9 @@ class RiotAuthenticator extends SocialAuthenticator
             ->getClient('riot_oauth');
     }
 
-    public function onAuthenticationSuccess(Request $request, TokenInterface $token, $providerKey)
+    public function onAuthenticationSuccess(Request $request,
+                                            TokenInterface $token,
+                                            string $providerKey): RedirectResponse
     {
         // Get initial target URI before redirection to RSO (login page or refresh token)
         $targetPath = $this->getTargetPath($request->getSession(), $providerKey);

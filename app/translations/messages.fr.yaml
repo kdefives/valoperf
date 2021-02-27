@@ -7,6 +7,7 @@ json_response:
       Un e-mail vous a été envoyé à %userMail%. Veuillez cliquer sur le lien que nous
       vous avons envoyé afin de confirmer votre adresse mail.
     mail_not_valid: L'adresse e-mail saisie est invalide.
+    generic_error: Erreur, envoie du mail impossible.
 
 flash:
   message:
@@ -73,7 +74,7 @@ stats:
     average_score: Moyenne score
     headshot_rate: Headshot
     bodyshot_rate: Bodyshot
-    legshot_rate: LegShot
+    legshot_rate: Legshot
     agent: Agent
     match_counter: Nb. match
   global_stats:

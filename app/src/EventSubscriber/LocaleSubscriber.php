@@ -18,15 +18,12 @@ use Symfony\Component\HttpKernel\KernelEvents;
 class LocaleSubscriber implements EventSubscriberInterface
 {
 
-    /**
-     * @var string
-     */
-    private $defaultLocale;
+    private string $defaultLocale;
 
     /**
-     * @var array
+     * @var array<string>
      */
-    private $supportedLocales;
+    private array $supportedLocales;
 
     /**
      * LocaleSubscriber constructor.
@@ -42,7 +39,7 @@ class LocaleSubscriber implements EventSubscriberInterface
     /**
      * @param RequestEvent $event
      */
-    public function onKernelRequest(RequestEvent $event)
+    public function onKernelRequest(RequestEvent $event): void
     {
         $request = $event->getRequest();
 
@@ -64,20 +61,19 @@ class LocaleSubscriber implements EventSubscriberInterface
                     $request->setLocale($request->getSession()->get('_locale', $this->defaultLocale));
                 }
             }
+        }else{
 
-            return;
-        }
+            // Here, a session has been found
+            // try to see if the locale has been set as a _locale routing parameter
+            if ($locale = $request->attributes->get('_locale'))
+            {
+                $request->getSession()->set('_locale', $locale);
+            } else {
 
-        // Here, a session has been found
-        // try to see if the locale has been set as a _locale routing parameter
-        if ($locale = $request->attributes->get('_locale'))
-        {
-            $request->getSession()->set('_locale', $locale);
-        } else {
-
-            // if no explicit locale has been set on this request,
-            // use one from the session
-            $request->setLocale($request->getSession()->get('_locale', $this->defaultLocale));
+                // if no explicit locale has been set on this request,
+                // use one from the session
+                $request->setLocale($request->getSession()->get('_locale', $this->defaultLocale));
+            }
         }
     }
 

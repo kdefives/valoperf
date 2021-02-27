@@ -12,48 +12,28 @@ use Symfony\Component\Validator\Constraints as Assert;
 class PlayerRequester
 {
     /**
-     * @var string $mail
      * @Assert\NotBlank
      * @Assert\Email
      */
-    private $mail;
+    private string $mail;
 
     /**
-     * @var string $mailConfirmation
      * @Assert\NotBlank
      * @Assert\Email
      */
-    private $mailConfirmation;
+    private string $mailConfirmation;
 
-    /**
-     * @var string|null $username
-     */
-    private $username;
+    private ?string $username;
 
-    /**
-     * @var string|null $rank
-     */
-    private $rank;
+    private ?string $rank;
 
-    /**
-     * @var int|null $relevance
-     */
-    private $relevance;
+    private ?int $relevance;
 
-    /**
-     * @var string|null $mainAgent1
-     */
-    private $mainAgent1;
+    private ?string $mainAgent1;
 
-    /**
-     * @var string|null $mainAgent2
-     */
-    private $mainAgent2;
+    private ?string $mainAgent2;
 
-    /**
-     * @var string|null $mainAgent2
-     */
-    private $mainAgent3;
+    private ?string $mainAgent3;
 
     /**
      * @return string

@@ -20,7 +20,7 @@ class MatchlistDto
     private $puuid;
 
     /**
-     * @var Collection<MatchlistEntryDto> $historys
+     * @var Collection<int, MatchlistEntryDto> $historys
      * @SerializedName("history")
      */
     private $historys;
@@ -50,7 +50,7 @@ class MatchlistDto
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, MatchlistEntryDto>
      */
     public function getHistorys(): Collection
     {

@@ -7,6 +7,7 @@ json_response:
       An e-mail has been sent to %userMail%. Please check your mailbox and click on
       the link inside mail in order to verify your email.
     mail_not_valid: The email is not a valid email address.
+    generic_error: Error, mail cannot be sent.
 
 flash:
   message:

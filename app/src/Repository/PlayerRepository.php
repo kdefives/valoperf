@@ -25,7 +25,7 @@ class PlayerRepository extends ServiceEntityRepository
      * compatible to play together in competitive mode.
      *
      * @param Player $player
-     * @return array
+     * @return array<Player>
      */
     public function findPlayerRequestersCompatibleRanks(Player $player): array
     {

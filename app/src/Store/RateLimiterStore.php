@@ -8,7 +8,6 @@ use Psr\Cache\InvalidArgumentException;
 use Spatie\GuzzleRateLimiterMiddleware\Store;
 use Symfony\Component\Cache\Adapter\FilesystemAdapter;
 use Symfony\Component\Cache\CacheItem;
-use Symfony\Contracts\Cache\ItemInterface;
 use Throwable;
 
 class RateLimiterStore implements Store
@@ -36,13 +35,13 @@ class RateLimiterStore implements Store
     }
 
     /**
-     * @return array
+     * @return array<int>
      * @throws InvalidArgumentException&Throwable
      * @throws Throwable
      */
     public function get(): array
     {
-        return $this->cache->get($this->itemKey, function (ItemInterface $item) {
+        return $this->cache->get($this->itemKey, function () {
             return [];
         });
     }
@@ -52,7 +51,7 @@ class RateLimiterStore implements Store
      * @param int $limit
      * @throws InvalidArgumentException&Throwable
      */
-    public function push(int $timestamp, int $limit)
+    public function push(int $timestamp, int $limit): void
     {
         /**
          * @var CacheItem $cacheItem
@@ -65,7 +64,7 @@ class RateLimiterStore implements Store
     /**
      * Clear all cache used by RateLimiterStore
      */
-    public function clear()
+    public function clear(): void
     {
         $this->cache->clear();
     }

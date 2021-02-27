@@ -29,7 +29,7 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
      * @param int $searchPeriod Only stats of this period will be returned
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
-     * @return array Return aggregated statistics of $player
+     * @return array<array> Return aggregated statistics of $player
      */
     private function findAggregatedStats(
         Player $player,
@@ -120,7 +120,8 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param string $groupByField Field to groupBy statistics using $groupByField field.
      * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
      * @param int $searchPeriod Only stats of given period will be returned
-     * @return Collection<AggregatedGameStatistic> Each key of collection returned are $groupByField.
+     * @return Collection<string, AggregatedGameStatistic> Each key of collection
+     * returned are $groupByField.
      */
     public function findAggregatedStatsGroupBy(
         Player $player,

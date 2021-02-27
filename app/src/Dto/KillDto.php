@@ -13,45 +13,27 @@ use Doctrine\Common\Collections\Collection;
 class KillDto
 {
 
-    /**
-     * @var int $timeSinceGameStartMillis
-     */
-    private $timeSinceGameStartMillis;
+    private int $timeSinceGameStartMillis;
+
+    private int $timeSinceRoundStartMillis;
+
+    private string $killer;
+
+    private string $victim;
+
+    private LocationDto $victimLocation;
 
     /**
-     * @var int $timeSinceRoundStartMillis
+     * @var Collection<int, string>
      */
-    private $timeSinceRoundStartMillis;
+    private Collection $assistants;
 
     /**
-     * @var string $killer
+     * @var Collection<int, PlayerLocationsDto>
      */
-    private $killer;
+    private Collection $playerLocations;
 
-    /**
-     * @var string $victim
-     */
-    private $victim;
-
-    /**
-     * @var LocationDto $victimLocation
-     */
-    private $victimLocation;
-
-    /**
-     * @var array $assistants
-     */
-    private $assistants;
-
-    /**
-     * @var Collection<PlayerLocationsDto> $playerLocations
-     */
-    private $playerLocations;
-
-    /**
-     * @var FinishingDamageDto $finishingDamage
-     */
-    private $finishingDamage;
+    private FinishingDamageDto $finishingDamage;
 
     /**
      * KillDto constructor.
@@ -59,6 +41,7 @@ class KillDto
     public function __construct()
     {
         $this->playerLocations = new ArrayCollection();
+        $this->assistants = new ArrayCollection();
     }
 
 
@@ -143,23 +126,31 @@ class KillDto
     }
 
     /**
-     * @return array
+     * @return Collection<int, string>
      */
-    public function getAssistants(): array
+    public function getAssistants(): Collection
     {
         return $this->assistants;
     }
 
     /**
-     * @param array $assistants
+     * @param string $assistant
      */
-    public function setAssistants(array $assistants): void
+    public function addAssistant(string $assistant): void
     {
-        $this->assistants = $assistants;
+        $this->assistants[] = $assistant;
     }
 
     /**
-     * @return Collection
+     * @param string $assistant
+     */
+    public function removeAssistant(string $assistant): void
+    {
+        $this->assistants->removeElement($assistant);
+    }
+
+    /**
+     * @return Collection<int, PlayerLocationsDto>
      */
     public function getPlayerLocations(): Collection
     {

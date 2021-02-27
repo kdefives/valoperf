@@ -15,95 +15,95 @@ class GameStatistic
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
      */
-    private $id;
+    private int $id;
 
     /**
      * @ORM\Column(type="string", length=50)
      */
-    private $playedAgent;
+    private string $playedAgent;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $killCounter;
+    private int $killCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $assistCounter;
+    private int $assistCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $deathCounter;
+    private int $deathCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $score;
+    private int $score;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $headshotCounter;
+    private int $headshotCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $bodyshotCounter;
+    private int $bodyshotCounter;
 
     /**
      * @ORM\Column(type="smallint")
      */
-    private $legshotCounter;
+    private int $legshotCounter;
 
     /**
      * @ORM\ManyToOne(targetEntity=Player::class, inversedBy="gameStatistics")
      * @ORM\JoinColumn(nullable=false)
      */
-    private $player;
+    private ?Player $player;
 
     /**
      * @ORM\Column(type="string", length=255)
      */
-    private $matchId;
+    private string $matchId;
 
     /**
      * @ORM\Column(type="bigint")
      */
-    private $playtimeMillis;
+    private string $playtimeMillis;
 
     /**
      * @ORM\Column(type="string", length=50)
      */
-    private $queueId;
+    private string $queueId;
 
     /**
      * @ORM\Column(type="bigint")
      */
-    private $gameStartMillis;
+    private string $gameStartMillis;
 
     /**
      * @ORM\Column(type="string", length=50)
      */
-    private $season;
+    private string $season;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $won;
+    private bool $won;
 
     /**
      * @ORM\Column(type="integer")
      */
-    private $competitiveTier;
+    private int $competitiveTier;
 
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->id;
     }
 
-    public function getPlayedAgent(): ?string
+    public function getPlayedAgent(): string
     {
         return $this->playedAgent;
     }
@@ -115,7 +115,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getKillCounter(): ?int
+    public function getKillCounter(): int
     {
         return $this->killCounter;
     }
@@ -127,7 +127,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getAssistCounter(): ?int
+    public function getAssistCounter(): int
     {
         return $this->assistCounter;
     }
@@ -139,7 +139,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getDeathCounter(): ?int
+    public function getDeathCounter(): int
     {
         return $this->deathCounter;
     }
@@ -151,7 +151,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getScore(): ?int
+    public function getScore(): int
     {
         return $this->score;
     }
@@ -163,7 +163,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getHeadshotCounter(): ?int
+    public function getHeadshotCounter(): int
     {
         return $this->headshotCounter;
     }
@@ -175,7 +175,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getBodyshotCounter(): ?int
+    public function getBodyshotCounter(): int
     {
         return $this->bodyshotCounter;
     }
@@ -187,7 +187,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getLegshotCounter(): ?int
+    public function getLegshotCounter(): int
     {
         return $this->legshotCounter;
     }
@@ -211,7 +211,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getMatchId(): ?string
+    public function getMatchId(): string
     {
         return $this->matchId;
     }
@@ -223,7 +223,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getPlaytimeMillis(): ?string
+    public function getPlaytimeMillis(): string
     {
         return $this->playtimeMillis;
     }
@@ -235,7 +235,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getQueueId(): ?string
+    public function getQueueId(): string
     {
         return $this->queueId;
     }
@@ -247,7 +247,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getGameStartMillis(): ?string
+    public function getGameStartMillis(): string
     {
         return $this->gameStartMillis;
     }
@@ -259,7 +259,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getSeason(): ?string
+    public function getSeason(): string
     {
         return $this->season;
     }
@@ -271,7 +271,7 @@ class GameStatistic
         return $this;
     }
 
-    public function getWon(): ?bool
+    public function getWon(): bool
     {
         return $this->won;
     }
@@ -283,12 +283,12 @@ class GameStatistic
         return $this;
     }
 
-    public function getCompetitiveTier(): ?int
+    public function getCompetitiveTier(): int
     {
         return $this->competitiveTier;
     }
 
-    public function setCompetitiveTier(?int $competitiveTier): self
+    public function setCompetitiveTier(int $competitiveTier): self
     {
         $this->competitiveTier = $competitiveTier;
 

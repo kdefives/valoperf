@@ -8,7 +8,6 @@ use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\ORMException;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -60,8 +59,8 @@ class NewcomerSyncStatsCommand extends AbstractSyncStatsCommand
      * @param OutputInterface $output
      * @return int
      * @throws GuzzleException
-     * @throws ORMException
      * @throws Exception
+     * @throws \Exception
      */
     protected function execute(InputInterface $input, OutputInterface $output)
     {
@@ -90,10 +89,10 @@ class NewcomerSyncStatsCommand extends AbstractSyncStatsCommand
         $this->entityManager->flush();
 
         try {
-            $valAgentsMap = null;
-            $valSeasonsMap = null;
+            // Total matches processed counter
+            $totalMatchProcessed = 0;
 
-            if(count($players) > 0) // Init variable only if player to processed
+            if(count($players) > 0) // At least 1 player to process
             {
                 // Get Valorant content information
                 $valorantContent = $this->riotApiService->getValorantContent(
@@ -103,25 +102,22 @@ class NewcomerSyncStatsCommand extends AbstractSyncStatsCommand
                 // Get MAP of agents and seasons for later needs
                 $valAgentsMap = $this->getValorantAgents($valorantContent);
                 $valSeasonsMap = $this->getSeasons($valorantContent);
+
+                /**
+                 * @var Player $player
+                 */
+                // Loop all players to check if statistics have to be synchronized
+                foreach ($players as $player) {
+                    $totalMatchProcessed += $this->syncPlayerMatches($player,
+                        $valAgentsMap, $valSeasonsMap);
+
+                    // Update player infos
+                    $player->setIsStatsInitialized(true);
+                    $player->setIsStatsInitInProgress(false);
+                    $this->entityManager->persist($player);
+                    $this->entityManager->flush();
+                }
             }
-
-            // Total matches processed counter
-            $totalMatchProcessed = 0;
-
-            /**
-             * @var Player $player
-             */
-            // Loop all players to check if statistics have to be synchronized
-            foreach ($players as $player) {
-                $totalMatchProcessed += $this->syncPlayerMatches($player, $valAgentsMap, $valSeasonsMap);
-
-                // Update player infos
-                $player->setIsStatsInitialized(true);
-                $player->setIsStatsInitInProgress(false);
-                $this->entityManager->persist($player);
-                $this->entityManager->flush();
-            }
-
         }catch (\Exception $exception){ // Error during syncronization
 
             $this->logger->error('An exception occurs, players flag isStatsInitInProgress reset to false');

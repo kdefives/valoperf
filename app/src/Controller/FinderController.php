@@ -13,8 +13,10 @@ use App\Model\PlayerRequester;
 use App\Service\FinderService;
 use Doctrine\ORM\EntityManagerInterface;
 use Knp\Component\Pager\PaginatorInterface;
+use Psr\Log\LoggerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\Form\FormFactory;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -37,22 +39,26 @@ use SymfonyCasts\Bundle\VerifyEmail\VerifyEmailHelperInterface;
  */
 class FinderController extends AbstractController
 {
-    /** @var EntityManagerInterface $em */
-    private $em;
 
-    /** @var VerifyEmailHelperInterface $verifyEmailHelper */
-    private $verifyEmailHelper;
+    private EntityManagerInterface $em;
+
+    private VerifyEmailHelperInterface $verifyEmailHelper;
+
+    private LoggerInterface $logger;
 
     /**
      * FinderController constructor.
      * @param EntityManagerInterface $em
      * @param VerifyEmailHelperInterface $verifyEmailHelper
+     * @param LoggerInterface $logger
      */
     public function __construct(EntityManagerInterface $em,
-                                VerifyEmailHelperInterface $verifyEmailHelper)
+                                VerifyEmailHelperInterface $verifyEmailHelper,
+                                LoggerInterface $logger)
     {
         $this->em = $em;
         $this->verifyEmailHelper = $verifyEmailHelper;
+        $this->logger = $logger;
     }
 
     /**
@@ -140,7 +146,10 @@ class FinderController extends AbstractController
         {
             $customFormName = 'contact_player_'.$item->getId();
 
-            $contactForm = $this->get('form.factory')->createNamed(
+            /** @var FormFactory $formFactory */
+            $formFactory = $contactForm = $this->get('form.factory');
+
+            $contactForm = $formFactory->createNamed(
                 $customFormName,
                 ContactPlayerType::class,
                 $item,
@@ -175,8 +184,11 @@ class FinderController extends AbstractController
         // Get custom name form from request - Only one form must be sent at once
         $customFormName = array_keys($request->request->all())[0];
 
+        /** @var FormFactory $formFactory */
+        $formFactory = $contactForm = $this->get('form.factory');
+
         // Create the form with the custom name form
-        $form = $this->get('form.factory')->createNamed(
+        $form = $formFactory->createNamed(
             $customFormName,
             ContactPlayerType::class
         );
@@ -197,31 +209,52 @@ class FinderController extends AbstractController
             /** @var Player $currentPlayerLogged */
             $currentPlayerLogged = $this->getUser();
 
-            if(
-                // Ensure the user did not hack the system by changing input form before sending the form
-                $finderService->isRecommendedPlayerConfirmed($currentPlayerLogged, $playerToContact) &&
-                // AND player logged did not already contacted this player requester
-                !$currentPlayerLogged->getContactedPlayerRequesters()->contains($playerToContact)
-            )
+            // Ensure not null value
+            if($currentPlayerLogged !== null && $playerToContact !== null)
             {
-                // Send the mail to the recommended Player (player requester)
-                $email = new TemplatedEmail();
-                $email->from($this->getParameter('valoperf_mail_from'));
-                $email->to($playerToContact->getMail());
-                $email->subject($translator->trans('mail.contact_player_requester.subject'));
-                $email->htmlTemplate('finder/player_request_email.html.twig');
-                $email->context(['player' => $currentPlayerLogged]);
-                $mailer->send($email);
+                if(
+                    // Ensure the user did not hack the system by changing input form before sending the form
+                    $finderService->isRecommendedPlayerConfirmed($currentPlayerLogged, $playerToContact) &&
+                    // AND player logged did not already contacted this player requester
+                    !$currentPlayerLogged->getContactedPlayerRequesters()->contains($playerToContact))
+                {
+                    $mailFrom = $this->getParameter('valoperf_mail_from');
 
-                // Save that player logged contacted the player requester
-                $currentPlayerLogged->addContactedPlayerRequesters($playerToContact);
-                $this->em->persist($currentPlayerLogged);
-                $this->em->flush();
+                    // Ensure values are none-empty string
+                    if(is_string($mailFrom) && !empty($mailFrom)
+                        && is_string($playerToContact->getMail())
+                        && !empty($playerToContact->getMail()))
+                    {
+                        // Send the mail to the recommended Player (player requester)
+                        $email = new TemplatedEmail();
+                        $email->from($mailFrom);
+                        $email->to($playerToContact->getMail());
+                        $email->subject($translator->trans('mail.contact_player_requester.subject'));
+                        $email->htmlTemplate('finder/player_request_email.html.twig');
+                        $email->context(['player' => $currentPlayerLogged]);
+                        $mailer->send($email);
 
-                return $this->json([
-                    'status' => 'success',
-                    'message' => $translator->trans('json_response.message.done')
-                ]);
+                        // Save that player logged contacted the player requester
+                        $currentPlayerLogged->addContactedPlayerRequesters($playerToContact);
+                        $this->em->persist($currentPlayerLogged);
+                        $this->em->flush();
+
+                        return $this->json([
+                            'status' => 'success',
+                            'message' => $translator->trans('json_response.message.done')
+                        ]);
+                    }else{
+                        $this->logger->error('Mail cannot be sent because at least '.
+                            'one of these variable is null and/or empty - '.
+                            'mailFrom: '.strval($mailFrom).' - '.
+                            'playerToContact->mail: '.$playerToContact->getMail());
+                    }
+                }
+            }else{
+                $this->logger->error('Mail cannot be sent because at least '.
+                    'one of these variable is null - '.
+                    'currentPlayerLogged ID: '.strval($currentPlayerLogged).' - '.
+                    'playerToContact: '.strval($playerToContact));
             }
         }
 
@@ -320,25 +353,51 @@ class FinderController extends AbstractController
             /**
              * Send mail for mail confirmation
              */
-            $signatureComponents = $this->verifyEmailHelper->generateSignature(
-                'finder.mail_confirmation_route',
-                strval($currentUserLogged->getId()),
-                $currentUserLogged->getMail()
-            );
+            if($currentUserLogged->getMail() !== null)
+            {
+                $signatureComponents = $this->verifyEmailHelper->generateSignature(
+                    'finder.mail_confirmation_route',
+                    strval($currentUserLogged->getId()),
+                    $currentUserLogged->getMail()
+                );
 
-            $email = new TemplatedEmail();
-            $email->from($this->getParameter('valoperf_mail_from'));
-            $email->to($currentUserLogged->getMail());
-            $email->subject($translator->trans('mail.email_verification.subject'));
-            $email->htmlTemplate('finder/confirmation_email.html.twig');
-            $email->context(['signedUrl' => $signatureComponents->getSignedUrl()]);
-            $mailer->send($email);
+                $mailFrom = $this->getParameter('valoperf_mail_from');
+
+                // Ensure values are none-empty string
+                if(is_string($mailFrom) && !empty($mailFrom) &&
+                    is_string($currentUserLogged->getMail()) &&
+                    !empty($currentUserLogged->getMail()))
+                {
+                    $email = new TemplatedEmail();
+                    $email->from(strval($mailFrom));
+                    $email->to($currentUserLogged->getMail());
+                    $email->subject($translator->trans('mail.email_verification.subject'));
+                    $email->htmlTemplate('finder/confirmation_email.html.twig');
+                    $email->context(['signedUrl' => $signatureComponents->getSignedUrl()]);
+                    $mailer->send($email);
+
+                    return $this->json([
+                        'status' => 'success',
+                        'message' => $translator->trans('json_response.message.mail_send_to_be_verified',[
+                            '%userMail%' => $currentUserLogged->getMail()
+                        ])
+                    ]);
+
+                }else{ // Mail cannot be sent
+                    $this->logger->error('Mail cannot be sent because at least '.
+                        'one of these variable is null and/or empty - '.
+                        'mailFrom: '.strval($mailFrom).' - '.
+                        'playerToContact->mail: '.$currentUserLogged->getMail());
+                }
+
+            }else{ // Mail cannot be sent
+                $this->logger->error('Mail cannot be sent to null, getMail() value: '.
+                    $currentUserLogged->getMail());
+            }
 
             return $this->json([
-                'status' => 'success',
-                'message' => $translator->trans('json_response.message.mail_send_to_be_verified',[
-                    '%userMail%' => $currentUserLogged->getMail()
-                ])
+                'status' => 'error',
+                'message' => $translator->trans('json_response.message.generic_error')
             ]);
         }
 
@@ -366,7 +425,7 @@ class FinderController extends AbstractController
             $this->verifyEmailHelper->validateEmailConfirmation(
                 $request->getUri(),
                 strval($playerLogged->getId()),
-                $playerLogged->getMail()
+                strval($playerLogged->getMail())
             );
         } catch (VerifyEmailExceptionInterface $e) {
             $this->addFlash('danger', $e->getReason());

@@ -48,7 +48,7 @@ class RoundResultDto
     private $plantRoundTime;
 
     /**
-     * @var Collection<PlayerLocationsDto>|null $plantPlayerLocations
+     * @var Collection<int, PlayerLocationsDto>|null $plantPlayerLocations
      */
     private $plantPlayerLocations;
 
@@ -68,7 +68,7 @@ class RoundResultDto
     private $defuseRoundTime;
 
     /**
-     * @var Collection<PlayerLocationsDto>|null $defusePlayerLocations
+     * @var Collection<int, PlayerLocationsDto>|null $defusePlayerLocations
      */
     private $defusePlayerLocations;
 
@@ -78,7 +78,7 @@ class RoundResultDto
     private $defuseLocation;
 
     /**
-     * @var Collection<PlayerRoundStatsDto> $playerStats
+     * @var Collection<int, PlayerRoundStatsDto> $playerStats
      */
     private $playerStats;
 
@@ -290,7 +290,7 @@ class RoundResultDto
     }
 
     /**
-     * @return Collection|null
+     * @return Collection<int, PlayerLocationsDto>|null
      */
     public function getPlantPlayerLocations(): ?Collection
     {
@@ -310,11 +310,14 @@ class RoundResultDto
      */
     public function removePlantPlayerLocation(PlayerLocationsDto $plantPlayerLocation): void
     {
-        $this->plantPlayerLocations->removeElement($plantPlayerLocation);
+        if($this->plantPlayerLocations !== null)
+        {
+            $this->plantPlayerLocations->removeElement($plantPlayerLocation);
+        }
     }
 
     /**
-     * @return Collection|null
+     * @return Collection<int, PlayerLocationsDto>|null
      */
     public function getDefusePlayerLocations(): ?Collection
     {
@@ -334,11 +337,14 @@ class RoundResultDto
      */
     public function removeDefusePlayerLocation(PlayerLocationsDto $defusePlayerLocation): void
     {
-        $this->defusePlayerLocations->removeElement($defusePlayerLocation);
+        if($this->defusePlayerLocations !== null)
+        {
+            $this->defusePlayerLocations->removeElement($defusePlayerLocation);
+        }
     }
 
     /**
-     * @return Collection
+     * @return Collection<int, PlayerRoundStatsDto>
      */
     public function getPlayerStats(): Collection
     {

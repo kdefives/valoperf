@@ -46,70 +46,72 @@ class Player implements UserInterface
      * @ORM\GeneratedValue
      * @ORM\Column(type="integer")
      */
-    private $id;
+    private int $id;
 
     /**
      * @ORM\Column(type="string", length=255)
      *
      * A gameName could be changed by a player on his Riot account.
      */
-    private $gameName;
+    private string $gameName;
 
     /**
      * @ORM\Column(type="string", length=255)
      *
      * A gameName could be changed by a player on his Riot account.
      */
-    private $tagLine;
+    private string $tagLine;
 
     /**
      * @ORM\OneToMany(targetEntity=GameStatistic::class, mappedBy="player", orphanRemoval=true)
+     * @var Collection<int, GameStatistic>
      */
-    private $gameStatistics;
+    private Collection $gameStatistics;
 
     /**
      * @ORM\Column(type="string", length=255, unique=true)
      *
      * A PUUID should never change (even if region transfers become a thing for val too)
      */
-    private $puuid;
+    private string $puuid;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isStatsInitialized = false;
+    private bool $isStatsInitialized = false;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isStatsInitInProgress = false;
+    private bool $isStatsInitInProgress = false;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $isPlayerRequester = false;
+    private bool $isPlayerRequester = false;
 
     /**
      * @ORM\Column(type="string", length=255, nullable=true)
      */
-    private $mail;
+    private ?string $mail;
 
     /**
      * @ORM\Column(type="integer", nullable=true)
      */
-    private $currentRank;
+    private ?int $currentRank;
 
     /**
      * @ORM\Column(type="boolean")
      */
-    private $hasMailValidated = false;
+    private bool $hasMailValidated = false;
 
     /**
      * @ManyToMany(targetEntity="Player", mappedBy="contactedPlayerRequesters")
+     * @var Collection<int, Player>
      *
      * Collection of players who contacted this player (as he was a Player Requester).
      */
-    private $playerRequestersContactedMe;
+    private Collection $playerRequestersContactedMe;
 
     /**
      * @ManyToMany(targetEntity="Player", inversedBy="playerRequestersContactedMe")
@@ -118,6 +120,7 @@ class Player implements UserInterface
      *     joinColumns={@JoinColumn(name="player_id", referencedColumnName="id")},
      *     inverseJoinColumns={@JoinColumn(name="player_requester_user_id", referencedColumnName="id")}
      *     )
+     * @var Collection<int, Player>
      *
      * Collection of players (player requesters) contacted.
      */
@@ -130,17 +133,17 @@ class Player implements UserInterface
         $this->contactedPlayerRequesters = new ArrayCollection();
     }
 
-    public function getId(): ?int
+    public function getId(): int
     {
         return $this->id;
     }
 
-    public function setId($id): void
+    public function setId(int $id): void
     {
         $this->id = $id;
     }
 
-    public function getGameName(): ?string
+    public function getGameName(): string
     {
         return $this->gameName;
     }
@@ -152,7 +155,7 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getTagLine(): ?string
+    public function getTagLine(): string
     {
         return $this->tagLine;
     }
@@ -165,7 +168,7 @@ class Player implements UserInterface
     }
 
     /**
-     * @return Collection|GameStatistic[]
+     * @return Collection<int, GameStatistic>
      */
     public function getGameStatistics(): Collection
     {
@@ -194,7 +197,7 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getPuuid(): ?string
+    public function getPuuid(): string
     {
         return $this->puuid;
     }
@@ -206,7 +209,7 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getIsStatsInitialized(): ?bool
+    public function getIsStatsInitialized(): bool
     {
         return $this->isStatsInitialized;
     }
@@ -218,7 +221,7 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getIsStatsInitInProgress(): ?bool
+    public function getIsStatsInitInProgress(): bool
     {
         return $this->isStatsInitInProgress;
     }
@@ -230,7 +233,7 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getIsPlayerRequester(): ?bool
+    public function getIsPlayerRequester(): bool
     {
         return $this->isPlayerRequester;
     }
@@ -293,7 +296,7 @@ class Player implements UserInterface
     /**
      * @inheritDoc
      */
-    public function eraseCredentials()
+    public function eraseCredentials(): void
     {
         // If you store any temporary, sensitive data on the user, clear it here
         // $this->plainPassword = null;
@@ -317,7 +320,8 @@ class Player implements UserInterface
     public function getNameCurrentRank(): string
     {
         // Check the name rank exists for the key
-        if(array_key_exists($this->currentRank, Player::RANK_NAMES_PER_ID))
+        if($this->currentRank !== null &&
+            array_key_exists($this->currentRank, Player::RANK_NAMES_PER_ID))
         {
             return Player::RANK_NAMES_PER_ID[$this->currentRank];
         }
@@ -325,7 +329,7 @@ class Player implements UserInterface
         return 'Undefined';
     }
 
-    public function getHasMailValidated(): ?bool
+    public function getHasMailValidated(): bool
     {
         return $this->hasMailValidated;
     }
@@ -338,7 +342,7 @@ class Player implements UserInterface
     }
 
     /**
-     * @return Collection|Player[]
+     * @return Collection<int, Player>
      */
     public function getPlayerRequestersContactedMe(): Collection
     {
@@ -368,7 +372,7 @@ class Player implements UserInterface
     }
 
     /**
-     * @return Collection|Player[]
+     * @return Collection<int, Player>
      */
     public function getContactedPlayerRequesters(): Collection
     {

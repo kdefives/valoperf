@@ -8,7 +8,6 @@ use App\Entity\Player;
 use App\Service\RiotApiService;
 use Doctrine\DBAL\Exception;
 use Doctrine\ORM\EntityManagerInterface;
-use Doctrine\ORM\ORMException;
 use GuzzleHttp\Exception\GuzzleException;
 use Psr\Log\LoggerInterface;
 use Symfony\Component\Console\Command\Command;
@@ -78,7 +77,6 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
      * @param OutputInterface $output
      * @return int
      * @throws GuzzleException
-     * @throws ORMException
      * @throws Exception
      */
     protected function execute(InputInterface $input, OutputInterface $output)
@@ -87,7 +85,8 @@ class SyncStatsCommand extends AbstractSyncStatsCommand
 
         // Lock management to ensure this command is executed once a time
         $lock = $this->lockFactory->createLock(self::LOCK_NAME, self::LOCK_TTL);
-        if (!$lock->acquire()) {
+        if (!$lock->acquire())
+        {
             $this->logger->warning('Lock name '.self::LOCK_NAME.' cannot be acquire. '.
                 'Seems this command already running. This run will be bypassed.');
 

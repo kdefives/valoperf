@@ -13,10 +13,8 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 class FinderService
 {
-    /**
-     * @var EntityManagerInterface
-     */
-    private $em;
+
+    private EntityManagerInterface $em;
 
     /**
      * FinderService constructor.
@@ -33,7 +31,7 @@ class FinderService
      * NOTE: For the moment this function analyze only players ranks.
      *
      * @param Player $player Player that will be used as "input" to found other players.
-     * @return array Return an array of compatible Players identified
+     * @return array<Player> Return an array of compatible Players identified
      * as "playerRequester". Array could be empty if not compatiblePlayer found.
      */
     public function getBestPlayerRequesterMatching(Player $player): array
