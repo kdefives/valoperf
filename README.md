@@ -33,6 +33,6 @@ Let's try to connect on php-fpm-valoperf container and execute the command below
 ## PHPStan
 - Execute this command on the php-fpm container to launch PHPStan tests:
 ```cli
-vendor/bin/phpstan analyse -l 0 src
+vendor/bin/phpstan analyse
 ```
 - You can increase the value 0 (available values are 0 to 8) to be more precise in the detection.
