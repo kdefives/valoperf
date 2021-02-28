@@ -394,6 +394,20 @@ bundles:
   ch_cookie_consent:
     intro: Vous pouvez changer vos préférences de cookie quand vous le souhaitez.
     read_more: Plus de détails concernant les cookies et notre politique de confidentialité
+  twig_bundle:
+    exception:
+      error_code_1: Erreur 404
+      error_description_1: Page non trouvée
+      error_code_2: Erreur 403
+      error_description_2: Accès interdit
+      error_code_3: Erreur 500
+      error_description_3: Erreur interne du serveur
+      error_code_4: Erreur 503
+      error_description_4: Service indisponible
+      error_code_5: Erreur 504
+      error_description_5: Le serveur n'a pas répondu
+      error_description_other: Une erreur s'est produite
+      link: Revenir à l'accueil
 
 finder:
   form:
