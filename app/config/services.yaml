@@ -11,6 +11,9 @@ parameters:
     riot_rso_client_id: '%env(resolve:RIOT_RSO_CLIENT_ID)%'
     valoperf_mail_from: '%env(resolve:VALOPERF_MAIL_FROM)%'
 
+    router.request_context.host: '%env(resolve:VALOPERF_DOMAIN)%'
+    router.request_context.scheme: 'http'
+
 services:
     # default configuration for services in *this* file
     _defaults:
