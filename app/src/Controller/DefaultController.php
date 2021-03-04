@@ -23,8 +23,7 @@ class DefaultController extends AbstractController
      *
      * @Route("/about",
      *     name="about.display",
-     *     methods={"GET"},
-     *     options={"sitemap" = {"priority" = 0.5, "changefreq" = "weekly" }}
+     *     methods={"GET"}
      * )
      *
      * @return Response
@@ -38,8 +37,7 @@ class DefaultController extends AbstractController
      *
      * @Route("/privacy-policy",
      *     name="privacyPolicy.display",
-     *     methods={"GET"},
-     *     options={"sitemap" = {"priority" = 0.5, "changefreq" = "weekly" }}
+     *     methods={"GET"}
      * )
      *
      * @return Response
@@ -53,8 +51,7 @@ class DefaultController extends AbstractController
      *
      * @Route("/",
      *     name="homepage.display",
-     *     methods={"GET"},
-     *     options={"sitemap" = {"priority" = 1, "changefreq" = "weekly" }}
+     *     methods={"GET"}
      * )
      *
      * @return Response

@@ -19,8 +19,7 @@ class CookieConsentController extends AbstractController
      *     requirements={
      *         "_locale": "%app.supported_locales%",
      *     },
-     *     methods={"GET", "POST"},
-     *     options={"sitemap" = {"priority" = 0.3, "changefreq" = "monthly" }}
+     *     methods={"GET", "POST"}
      * )
      *
      * @return Response
