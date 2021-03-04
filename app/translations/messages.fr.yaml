@@ -85,6 +85,11 @@ stats:
 loading: Chargement...
 
 privacy_policy:
+  meta:
+    description: >
+      Mentions légales et politique de confidentialité. Notre politique concernant les cookies
+      et nos partenaires.
+    keywords: valoperf, mentions légales, politique de confidentialité, partenaires
   cookie_policy_partners: Politique concernant les cookies et nos partenaires
   google_analytics:
     title: » Google Analytics
@@ -288,6 +293,13 @@ privacy_policy:
         ni ne sponsorise ce projet.
 
 home:
+  meta:
+    description: >
+      ValoPerf permet à tout les joueurs Valorant de suivre leurs statistiques, progression et
+      de trouver d'autres joueurs en analysant les statistiques de jeu.
+    keywords: >
+      valoperf, valorant, statistique, progression, analyse, riot, stats, performance,
+      mate finder, coéquipiers, joueur, api
   display:
     partners:
       title: Partenaires
@@ -325,8 +337,16 @@ home:
 
 cookie:
   preferences: Préférences cookies
+  meta:
+    description: >
+      Gérez vos préférences cookies comme vous le souhaitez.
+    keywords: valoperf, préférences cookie
 
 about:
+  meta:
+    description: >
+      ValoPerf est un site gratuit, développé avec passion pour les joueurs Valorant.
+    keywords: valoperf, informations légales, donation, sponsoring, contact
   title: A propos de nous
   what_is_valoperf:
     title: Qu'est-ce que ValoPerf ?

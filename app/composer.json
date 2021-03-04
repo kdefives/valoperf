@@ -18,6 +18,7 @@
         "knplabs/knp-paginator-bundle": "^5.4",
         "knpuniversity/oauth2-client-bundle": "^2.7",
         "phpdocumentor/reflection-docblock": "^5.2",
+        "presta/sitemap-bundle": "^2.5",
         "psr/cache": "^1.0",
         "sensio/framework-extra-bundle": "^5.5",
         "spatie/guzzle-rate-limiter-middleware": "^2.0",

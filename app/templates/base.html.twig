@@ -3,8 +3,13 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
-    <!-- Required meta tags -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    {# Required meta tags #}
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    {# meta tags for SEO #}
+    <meta name="robots" content="index,follow">
+    {% block meta_description %}{% endblock %}
+    {% block meta_keywords %}{% endblock %}
 
     {% block stylesheets %}
         {# 'app' must match the first argument to addEntry() in webpack.config.js #}
@@ -24,7 +29,7 @@
         </script>
     {% endif %}
 
-    <title>{% block title %}ValoPerf - {{ 'base.title'|trans }}{% endblock %}</title>
+    <title>Valoperf.com - {% block title %}{{ 'base.title'|trans }}{% endblock %}</title>
 
     <link rel="icon" href="{{ asset('build/favicon.svg') }}">
 </head>

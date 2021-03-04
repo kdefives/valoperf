@@ -1,4 +1,15 @@
 {% extends 'base.html.twig' %}
+
+{% block title %}{{ 'privacy_policy.title'|trans }}{% endblock %}
+
+{% block meta_description %}
+    <meta name="description" content="{{ 'privacy_policy.meta.description'|trans }}"/>
+{% endblock %}
+
+{% block meta_keywords %}
+    <meta name="keywords" content="{{ 'privacy_policy.meta.keywords'|trans }}"/>
+{% endblock %}
+
 {% block body %}
     <div class="container">
         <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">

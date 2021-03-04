@@ -1,5 +1,13 @@
 {% extends 'base.html.twig' %}
 
+{% block meta_description %}
+    <meta name="description" content="{{ 'home.meta.description'|trans }}"/>
+{% endblock %}
+
+{% block meta_keywords %}
+    <meta name="keywords" content="{{ 'home.meta.keywords'|trans }}"/>
+{% endblock %}
+
 {% block body %}
     <div class="jumbotron">
         <div class="container jumbotron-subcontainer position-relative">
