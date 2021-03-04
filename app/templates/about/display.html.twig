@@ -1,4 +1,15 @@
 {% extends 'base.html.twig' %}
+
+{% block title %}{{ 'about.title'|trans }}{% endblock %}
+
+{% block meta_description %}
+    <meta name="description" content="{{ 'about.meta.description'|trans }}"/>
+{% endblock %}
+
+{% block meta_keywords %}
+    <meta name="keywords" content="{{ 'about.meta.keywords'|trans }}"/>
+{% endblock %}
+
 {% block body %}
 
     <div class="container">

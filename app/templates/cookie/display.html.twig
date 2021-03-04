@@ -5,6 +5,16 @@
     {% include "@CHCookieConsent/cookie_consent_styling.html.twig" %}
 {% endblock %}
 
+{% block title %}{{ 'cookie.preferences'|trans }}{% endblock %}
+
+{% block meta_description %}
+    <meta name="description" content="{{ 'cookie.meta.description'|trans }}"/>
+{% endblock %}
+
+{% block meta_keywords %}
+    <meta name="keywords" content="{{ 'cookie.meta.keywords'|trans }}"/>
+{% endblock %}
+
 {% block body %}
 
     <div class="container">
