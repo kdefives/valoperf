@@ -12,7 +12,7 @@ parameters:
     valoperf_mail_from: '%env(resolve:VALOPERF_MAIL_FROM)%'
 
     router.request_context.host: '%env(resolve:VALOPERF_DOMAIN)%'
-    router.request_context.scheme: 'http'
+    router.request_context.scheme: 'https'
 
 services:
     # default configuration for services in *this* file
