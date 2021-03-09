@@ -39,26 +39,7 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     vertical-align: sub;
 }
 
-@media (min-width: 1200px) {
-
-    .container-xl, .container-lg, .container-md, .container-sm, .container {
-        max-width: 900px;
-    }
-
-    .jumbotron-subcontainer {
-        padding-right: 200px;
-    }
-
-    .cypher-img {
-        background-image: url("../images/cypher.png");
-        background-repeat: no-repeat;
-        width: 227px;
-        height: 433px;
-        background-size: 227px 433px;
-        top: -40px;
-        right: 0;
-    }
-
+@media (min-width: 1500px) {
     .brand-logo {
         display: initial;
         width: 150px;
@@ -72,6 +53,22 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
         background-image: url("../images/vyper.png");
         background-repeat: no-repeat;
         background-size: 390px 572px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .jumbotron-subcontainer {
+        padding-right: 200px;
+    }
+
+    .cypher-img {
+        background-image: url("../images/cypher.png");
+        background-repeat: no-repeat;
+        width: 227px;
+        height: 433px;
+        background-size: 227px 433px;
+        top: -40px;
+        right: 0;
     }
 
     #panel-stats-form {
