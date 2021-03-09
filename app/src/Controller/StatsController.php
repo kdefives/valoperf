@@ -6,11 +6,15 @@ use App\Entity\GameStatistic;
 use App\Entity\Player;
 use App\Form\ShowStatisticsFormType;
 use App\Form\Model\ShowStatisticsForm;
+use App\Model\AggregatedGameStatistic;
 use App\Repository\GameStatisticRepository;
+use Doctrine\Common\Collections\Collection;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
+use Symfony\UX\Chartjs\Model\Chart;
 
 
 /**
@@ -30,9 +34,10 @@ class StatsController extends AbstractController
      * @Route("/", name="statistics.display", methods={"GET","POST"})
      *
      * @param Request $request
+     * @param ChartBuilderInterface $chartBuilder
      * @return Response
      */
-    public function display(Request $request) : Response
+    public function display(Request $request, ChartBuilderInterface $chartBuilder) : Response
     {
         $stats = new ShowStatisticsForm();
 
@@ -40,6 +45,7 @@ class StatsController extends AbstractController
 
         $form->handleRequest($request);
 
+        //Form submitted, let's go display stats
         if ($form->isSubmitted() && $form->isValid())
         {
             // Fill job from data form
@@ -65,12 +71,22 @@ class StatsController extends AbstractController
                 $stats->getQueueId(),
                 $stats->getSearchPeriod());
 
+            // Build the chart with global stats
+            $playerStatsGlobalPerWeek = $gameStatisticRepository->findGlobalStatsPerWeek(
+                $player,
+                $stats->getQueueId(),
+                $stats->getSearchPeriod()
+            );
+            dd($playerStatsGlobalPerWeek);
+            $chart = $this->buildGlobalStatsChart($playerStatsGlobalPerWeek, $chartBuilder);
+
             // Display form
             return $this->render('statistics/display.html.twig', [
                 'form' => $form->createView(),
                 'statistics' => $stats,
                 'playerStatsByAgent' => $playerStatsByAgent,
-                'playerStatsGlobal' => $playerStatsGlobal
+                'playerStatsGlobal' => $playerStatsGlobal,
+                'chart' => $chart
             ]);
         }
 
@@ -78,5 +94,37 @@ class StatsController extends AbstractController
         return $this->render('statistics/display.html.twig', [
             'form' => $form->createView(),
         ]);
+    }
+
+    /**
+     * @param Collection<AggregatedGameStatistic> $aggregatedGameStatistics
+     * @param ChartBuilderInterface $chartBuilder
+     * @return Chart Return the chart related to the aggregated game statistics.
+     */
+    private function buildGlobalStatsChart(Collection $aggregatedGameStatistics,
+                                           ChartBuilderInterface $chartBuilder): Chart
+    {
+        $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
+        $chart->setData([
+            'labels' => ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            'datasets' => [
+                [
+                    'label' => 'My First dataset',
+                    'backgroundColor' => 'rgb(255, 99, 132)',
+                    'borderColor' => 'rgb(255, 99, 132)',
+                    'data' => [0, 10, 5, 2, 20, 30, 45],
+                ],
+            ],
+        ]);
+
+        $chart->setOptions([
+            'scales' => [
+                'yAxes' => [
+                    ['ticks' => ['min' => 0, 'max' => 100]],
+                ],
+            ],
+        ]);
+
+        return $chart;
     }
 }

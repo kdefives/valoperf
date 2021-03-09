@@ -19,6 +19,14 @@ use Doctrine\Persistence\ManagerRegistry;
  */
 class GameStatisticRepository extends ServiceEntityRepository
 {
+
+    const YEAR_WEEK_ALIAS = 'yearWeek'; // Alias use in database SQL requests
+
+
+    /**
+     * GameStatisticRepository constructor.
+     * @param ManagerRegistry $registry
+     */
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, GameStatistic::class);
@@ -29,13 +37,15 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
      * @param int $searchPeriod Only stats of this period will be returned
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
+     * @param bool $groupByPerWeek
      * @return array<array> Return aggregated statistics of $player
      */
     private function findAggregatedStats(
         Player $player,
         string $queueId,
         int $searchPeriod,
-        string $groupByField = null): array
+        string $groupByField = null,
+        bool $groupByPerWeek = false): array
     {
         $playerId = $player->getId();
 
@@ -68,14 +78,29 @@ class GameStatisticRepository extends ServiceEntityRepository
             $qb->setParameter('game_start_millis', $fromSearchPeriodMillis);
         }
 
-        // GroupBy
+        // GroupBy - Specific field
         if(!is_null($groupByField))
         {
             $qb->addSelect('gs.'.$groupByField);
             $qb->groupBy('gs.'.$groupByField);
         }
 
-        $qb->orderBy('matchCount', 'DESC');
+        // GroupBy per week requested (ie. for charts)
+        //@TODO: Check the calculation of average which is not correct (% HS, LS and BS different than 100%)
+        if($groupByPerWeek)
+        {
+            # Convert timestamp millesec to week-Year number
+            $qb->addSelect('YEARWEEK(FROM_UNIXTIME(DIV( gs.gameStartMillis, 1000 ))) as '.GameStatisticRepository::YEAR_WEEK_ALIAS);
+            $qb->groupBy(GameStatisticRepository::YEAR_WEEK_ALIAS);
+        }
+
+        // OrderBy perWeek if stats perWeek requested
+        if($groupByPerWeek)
+        {
+            $qb->orderBy(GameStatisticRepository::YEAR_WEEK_ALIAS, 'ASC');
+        }else {
+            $qb->orderBy('matchCount', 'DESC');
+        }
 
         $query = $qb->getQuery();
 
@@ -136,21 +161,53 @@ class GameStatisticRepository extends ServiceEntityRepository
         // Loop all result and fill the collection
         foreach ($arrayResult as $entry)
         {
-            $aggregatedGameStat = new AggregatedGameStatistic();
-            $aggregatedGameStat->setKillAverage($entry['killAverage']);
-            $aggregatedGameStat->setDeathAverage($entry['deathAverage']);
-            $aggregatedGameStat->setAssistAverage($entry['assistAverage']);
-            $aggregatedGameStat->setScoreAverage($entry['scoreAverage']);
-            $aggregatedGameStat->setHeadshotAverage($entry['headshotAverage']);
-            $aggregatedGameStat->setBodyshotAverage($entry['bodyshotAverage']);
-            $aggregatedGameStat->setLegshotAverage($entry['legshotAverage']);
-            $aggregatedGameStat->setMatchCount($entry['matchCount']);
-            $aggregatedGameStat->setWinCount($entry['winCount']);
+            $aggregatedGameStat = $this->buildAggregatedGameStatistics($entry);
 
             $collection->set($entry[$groupByField], $aggregatedGameStat);
         }
 
         return $collection;
+    }
+
+    public function findGlobalStatsPerWeek(Player $player,
+                                           string $queueId,
+                                           int $searchPeriod): Collection
+    {
+        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod, null, true);
+
+        $collection = new ArrayCollection();
+
+        // Loop all result and fill the collection
+        foreach ($arrayResult as $entry)
+        {
+            $aggregatedGameStat = $this->buildAggregatedGameStatistics($entry);
+
+            $collection->set($entry[GameStatisticRepository::YEAR_WEEK_ALIAS], $aggregatedGameStat);
+        }
+
+        return $collection;
+    }
+
+    /**
+     * @param array $dataEntry
+     * @return AggregatedGameStatistic Return the AggregatedGameStatistic instanciated and filled with data from
+     * $dataEntry.
+     */
+    private function buildAggregatedGameStatistics(array $dataEntry): AggregatedGameStatistic
+    {
+        $aggregatedGameStat = new AggregatedGameStatistic();
+
+        $aggregatedGameStat->setKillAverage($dataEntry['killAverage']);
+        $aggregatedGameStat->setDeathAverage($dataEntry['deathAverage']);
+        $aggregatedGameStat->setAssistAverage($dataEntry['assistAverage']);
+        $aggregatedGameStat->setScoreAverage($dataEntry['scoreAverage']);
+        $aggregatedGameStat->setHeadshotAverage($dataEntry['headshotAverage']);
+        $aggregatedGameStat->setBodyshotAverage($dataEntry['bodyshotAverage']);
+        $aggregatedGameStat->setLegshotAverage($dataEntry['legshotAverage']);
+        $aggregatedGameStat->setMatchCount($dataEntry['matchCount']);
+        $aggregatedGameStat->setWinCount($dataEntry['winCount']);
+
+        return $aggregatedGameStat;
     }
 
     // /**

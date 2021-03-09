@@ -20,3 +20,10 @@ doctrine:
                 dir: '%kernel.project_dir%/src/Entity'
                 prefix: 'App\Entity'
                 alias: App
+
+        # Use DoctrineExtensions to use MariaDB/MySQL function in queries
+        dql:
+            string_functions:
+                YEARWEEK: DoctrineExtensions\Query\Mysql\YearWeek
+                FROM_UNIXTIME: DoctrineExtensions\Query\Mysql\FromUnixtime
+                DIV: DoctrineExtensions\Query\Mysql\Div
