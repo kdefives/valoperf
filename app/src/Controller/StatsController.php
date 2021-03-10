@@ -13,6 +13,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
 use Symfony\UX\Chartjs\Model\Chart;
 
@@ -29,15 +30,19 @@ use Symfony\UX\Chartjs\Model\Chart;
  */
 class StatsController extends AbstractController
 {
+
     /**
      *
      * @Route("/", name="statistics.display", methods={"GET","POST"})
      *
      * @param Request $request
      * @param ChartBuilderInterface $chartBuilder
+     * @param TranslatorInterface $translator
      * @return Response
      */
-    public function display(Request $request, ChartBuilderInterface $chartBuilder) : Response
+    public function display(Request $request,
+                            ChartBuilderInterface $chartBuilder,
+                            TranslatorInterface $translator) : Response
     {
         $stats = new ShowStatisticsForm();
 
@@ -77,8 +82,7 @@ class StatsController extends AbstractController
                 $stats->getQueueId(),
                 $stats->getSearchPeriod()
             );
-            dd($playerStatsGlobalPerWeek);
-            $chart = $this->buildGlobalStatsChart($playerStatsGlobalPerWeek, $chartBuilder);
+            $chart = $this->buildGlobalStatsChart($playerStatsGlobalPerWeek, $chartBuilder, $translator);
 
             // Display form
             return $this->render('statistics/display.html.twig', [
@@ -99,22 +103,66 @@ class StatsController extends AbstractController
     /**
      * @param Collection<AggregatedGameStatistic> $aggregatedGameStatistics
      * @param ChartBuilderInterface $chartBuilder
+     * @param TranslatorInterface $translator
      * @return Chart Return the chart related to the aggregated game statistics.
      */
     private function buildGlobalStatsChart(Collection $aggregatedGameStatistics,
-                                           ChartBuilderInterface $chartBuilder): Chart
+                                           ChartBuilderInterface $chartBuilder,
+                                           TranslatorInterface $translator): Chart
     {
+        // Build labels
+        $labels = [];
+        foreach ($aggregatedGameStatistics->getKeys() as $key)
+        {
+            $year = substr($key, 0, 4);
+            $weekNumber = substr($key, 4);
+            $labels[]= $year. ' - '.
+                $translator->trans('stats.chart.global_stats.label.week').' '.$weekNumber;
+        }
+
+        // Builds datasets values
+        $headshotRateValues = [];
+        $bodyshotRateValues = [];
+        $legshotRateValues = [];
+        $winRateValues = [];
+        /** @var AggregatedGameStatistic $aggregatedGameStatistic */
+        foreach ($aggregatedGameStatistics as $aggregatedGameStatistic)
+        {
+            $headshotRateValues[] = round($aggregatedGameStatistic->getHeadshotRate(), 2);
+            $bodyshotRateValues[] = round($aggregatedGameStatistic->getBodyshotRate(), 2);
+            $legshotRateValues[] = round($aggregatedGameStatistic->getLegshotRate(), 2);
+            $winRateValues[] = round($aggregatedGameStatistic->getWinRate(), 2);
+        }
+
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
         $chart->setData([
-            'labels' => ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
+            'labels' => $labels,
             'datasets' => [
                 [
-                    'label' => 'My First dataset',
-                    'backgroundColor' => 'rgb(255, 99, 132)',
-                    'borderColor' => 'rgb(255, 99, 132)',
-                    'data' => [0, 10, 5, 2, 20, 30, 45],
+                    'label' => $translator->trans('stats.chart.global_stats.label.winrate_percentage'),
+                    'borderColor' => 'rgb(75, 192, 192)',
+                    'data' => $winRateValues,
+                    'fill'=> false,
                 ],
-            ],
+                [
+                    'label' => $translator->trans('stats.chart.global_stats.label.headshot_percentage'),
+                    'borderColor' => 'rgb(255, 99, 132)',
+                    'data' => $headshotRateValues,
+                    'fill'=> false,
+                ],
+                [
+                    'label' => $translator->trans('stats.chart.global_stats.label.bodyshot_percentage'),
+                    'borderColor' => 'rgb(54, 162, 234)',
+                    'data' => $bodyshotRateValues,
+                    'fill'=> false,
+                ],
+                [
+                    'label' => $translator->trans('stats.chart.global_stats.label.legshot_percentage'),
+                    'borderColor' => 'rgb(255, 205, 86)',
+                    'data' => $legshotRateValues,
+                    'fill'=> false,
+                ],
+            ]
         ]);
 
         $chart->setOptions([

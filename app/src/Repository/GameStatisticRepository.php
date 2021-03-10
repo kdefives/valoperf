@@ -86,7 +86,6 @@ class GameStatisticRepository extends ServiceEntityRepository
         }
 
         // GroupBy per week requested (ie. for charts)
-        //@TODO: Check the calculation of average which is not correct (% HS, LS and BS different than 100%)
         if($groupByPerWeek)
         {
             # Convert timestamp millesec to week-Year number
@@ -169,6 +168,12 @@ class GameStatisticRepository extends ServiceEntityRepository
         return $collection;
     }
 
+    /**
+     * @param Player $player
+     * @param string $queueId
+     * @param int $searchPeriod
+     * @return Collection<AggregatedGameStatistic>
+     */
     public function findGlobalStatsPerWeek(Player $player,
                                            string $queueId,
                                            int $searchPeriod): Collection

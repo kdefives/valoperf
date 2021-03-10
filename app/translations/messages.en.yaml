@@ -47,6 +47,15 @@ base:
       button: Accept Cookies
 
 stats:
+  chart:
+    global_stats:
+      title: Global stats trend per week
+      label:
+        headshot_percentage: Headshot %
+        bodyshot_percentage: Bodyshot %
+        legshot_percentage: Legshot %
+        winrate_percentage: Win rate %
+        week: Week
   no_stat_found: >
     No statistic found. This can happen if you did not played since long time
     ago. Your statistics will be refreshed after your next games.
