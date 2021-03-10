@@ -172,7 +172,8 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param Player $player
      * @param string $queueId
      * @param int $searchPeriod
-     * @return Collection<AggregatedGameStatistic>
+     * @return Collection<int, AggregatedGameStatistic> Return a collection of AggregatedGameStatistic per week number.
+     * The week number will be use as key inside collection (ie. 202104).
      */
     public function findGlobalStatsPerWeek(Player $player,
                                            string $queueId,
@@ -194,7 +195,7 @@ class GameStatisticRepository extends ServiceEntityRepository
     }
 
     /**
-     * @param array $dataEntry
+     * @param array<string, string|int> $dataEntry
      * @return AggregatedGameStatistic Return the AggregatedGameStatistic instanciated and filled with data from
      * $dataEntry.
      */
@@ -202,15 +203,15 @@ class GameStatisticRepository extends ServiceEntityRepository
     {
         $aggregatedGameStat = new AggregatedGameStatistic();
 
-        $aggregatedGameStat->setKillAverage($dataEntry['killAverage']);
-        $aggregatedGameStat->setDeathAverage($dataEntry['deathAverage']);
-        $aggregatedGameStat->setAssistAverage($dataEntry['assistAverage']);
-        $aggregatedGameStat->setScoreAverage($dataEntry['scoreAverage']);
-        $aggregatedGameStat->setHeadshotAverage($dataEntry['headshotAverage']);
-        $aggregatedGameStat->setBodyshotAverage($dataEntry['bodyshotAverage']);
-        $aggregatedGameStat->setLegshotAverage($dataEntry['legshotAverage']);
-        $aggregatedGameStat->setMatchCount($dataEntry['matchCount']);
-        $aggregatedGameStat->setWinCount($dataEntry['winCount']);
+        $aggregatedGameStat->setKillAverage(intval($dataEntry['killAverage']));
+        $aggregatedGameStat->setDeathAverage(intval($dataEntry['deathAverage']));
+        $aggregatedGameStat->setAssistAverage(intval($dataEntry['assistAverage']));
+        $aggregatedGameStat->setScoreAverage(intval($dataEntry['scoreAverage']));
+        $aggregatedGameStat->setHeadshotAverage(floatval($dataEntry['headshotAverage']));
+        $aggregatedGameStat->setBodyshotAverage(floatval($dataEntry['bodyshotAverage']));
+        $aggregatedGameStat->setLegshotAverage(floatval($dataEntry['legshotAverage']));
+        $aggregatedGameStat->setMatchCount(intval($dataEntry['matchCount']));
+        $aggregatedGameStat->setWinCount(intval($dataEntry['winCount']));
 
         return $aggregatedGameStat;
     }

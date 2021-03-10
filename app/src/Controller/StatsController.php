@@ -101,7 +101,8 @@ class StatsController extends AbstractController
     }
 
     /**
-     * @param Collection<AggregatedGameStatistic> $aggregatedGameStatistics
+     * @param Collection<int, AggregatedGameStatistic> $aggregatedGameStatistics Collection with AggregatedGameStatistic
+     * as a value and the grouped by week (ie. 202103) for the related AggregatedGameStatistic value.
      * @param ChartBuilderInterface $chartBuilder
      * @param TranslatorInterface $translator
      * @return Chart Return the chart related to the aggregated game statistics.
@@ -114,8 +115,8 @@ class StatsController extends AbstractController
         $labels = [];
         foreach ($aggregatedGameStatistics->getKeys() as $key)
         {
-            $year = substr($key, 0, 4);
-            $weekNumber = substr($key, 4);
+            $year = substr(strval($key), 0, 4);
+            $weekNumber = substr(strval($key), 4);
             $labels[]= $year. ' - '.
                 $translator->trans('stats.chart.global_stats.label.week').' '.$weekNumber;
         }
@@ -128,10 +129,17 @@ class StatsController extends AbstractController
         /** @var AggregatedGameStatistic $aggregatedGameStatistic */
         foreach ($aggregatedGameStatistics as $aggregatedGameStatistic)
         {
-            $headshotRateValues[] = round($aggregatedGameStatistic->getHeadshotRate(), 2);
-            $bodyshotRateValues[] = round($aggregatedGameStatistic->getBodyshotRate(), 2);
-            $legshotRateValues[] = round($aggregatedGameStatistic->getLegshotRate(), 2);
-            $winRateValues[] = round($aggregatedGameStatistic->getWinRate(), 2);
+            $headshotRateValues[] = $aggregatedGameStatistic->getHeadshotRate() !== null ?
+                round($aggregatedGameStatistic->getHeadshotRate(), 2) : null;
+
+            $bodyshotRateValues[] = $aggregatedGameStatistic->getBodyshotRate() !== null ?
+                round($aggregatedGameStatistic->getBodyshotRate(), 2) : null;
+
+            $legshotRateValues[] = $aggregatedGameStatistic->getLegshotRate() !== null ?
+                round($aggregatedGameStatistic->getLegshotRate(), 2) : null;
+
+            $winRateValues[] = $aggregatedGameStatistic->getWinRate() !== null ?
+                round($aggregatedGameStatistic->getWinRate(), 2) : null;
         }
 
         $chart = $chartBuilder->createChart(Chart::TYPE_LINE);
