@@ -33,6 +33,9 @@ base:
     logout: Deconnexion
   footer:
     privacy_legal: Politique de confidentialité et mentions légales
+    follow_us: Suivez-nous sur
+    release: >
+      Version :
   cookie_consent:
     allow_all_cookie: Autoriser les cookies
     description: >

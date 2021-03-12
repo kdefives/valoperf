@@ -33,6 +33,9 @@ base:
     logout: Logout
   footer:
     privacy_legal: Privacy and legal mentions
+    follow_us: Follow us on
+    release: >
+      Release:
   cookie_consent:
     allow_all_cookie: Allow Cookies
     description: >
