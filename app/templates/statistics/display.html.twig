@@ -88,6 +88,13 @@
                             </tbody>
                         </table>
                     </div>
+
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h4>{{ 'stats.chart.global_stats.title'|trans }}</h4>
+                    </div>
+                    {# Display global stats chart #}
+                    {{ render_chart(chart) }}
+
                 {% else  %} {# No stats found #}
                     <br>
                     <div class="alert alert-warning" role="alert">
