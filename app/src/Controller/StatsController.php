@@ -150,25 +150,26 @@ class StatsController extends AbstractController
                     'label' => $translator->trans('stats.chart.global_stats.label.winrate_percentage'),
                     'borderColor' => 'rgb(75, 192, 192)',
                     'data' => $winRateValues,
-                    'fill'=> false,
+                    'fill' => false,
+                    'borderDash' => [5, 5],
                 ],
                 [
                     'label' => $translator->trans('stats.chart.global_stats.label.headshot_percentage'),
                     'borderColor' => 'rgb(255, 99, 132)',
                     'data' => $headshotRateValues,
-                    'fill'=> false,
+                    'fill' => false,
                 ],
                 [
                     'label' => $translator->trans('stats.chart.global_stats.label.bodyshot_percentage'),
                     'borderColor' => 'rgb(54, 162, 234)',
                     'data' => $bodyshotRateValues,
-                    'fill'=> false,
+                    'fill' => false,
                 ],
                 [
                     'label' => $translator->trans('stats.chart.global_stats.label.legshot_percentage'),
                     'borderColor' => 'rgb(255, 205, 86)',
                     'data' => $legshotRateValues,
-                    'fill'=> false,
+                    'fill' => false,
                 ],
             ]
         ]);
