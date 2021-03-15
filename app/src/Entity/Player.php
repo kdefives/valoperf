@@ -124,7 +124,12 @@ class Player implements UserInterface
      *
      * Collection of players (player requesters) contacted.
      */
-    private $contactedPlayerRequesters;
+    private Collection $contactedPlayerRequesters;
+
+    /**
+     * @ORM\Column(type="string", length=20, nullable=true)
+     */
+    private ?string $activeShardRegion;
 
     public function __construct()
     {
@@ -397,6 +402,18 @@ class Player implements UserInterface
                 $player->removePlayerRequestersContactedMe($this);
             }
         }
+
+        return $this;
+    }
+
+    public function getActiveShardRegion(): ?string
+    {
+        return $this->activeShardRegion;
+    }
+
+    public function setActiveShardRegion(?string $activeShardRegion): self
+    {
+        $this->activeShardRegion = $activeShardRegion;
 
         return $this;
     }

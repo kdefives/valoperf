@@ -279,47 +279,58 @@ class AbstractSyncStatsCommand extends Command
     {
         $matchProcessed = 0;
 
-        // Get matchlists of player
-        $matchlists = $this->riotApiService->getMatchLists($player->getPuuid());
+        // Check and update the active shard region of current player before getting stats
+        $this->updatePlayerActiveShardRegion($player);
 
-        // Get matchIds from matchlists
-        $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {
-            return $match->getMatchId();
-        })->toArray();
+        if($player->getActiveShardRegion() !== null) // Player have active shard region
+        {
+            // Get matchlists of player
+            $matchlists = $this->riotApiService->getMatchLists($player);
 
-        // Get matchlists already in database
-        $gameStatistics = $this->entityManager->getRepository(GameStatistic::class)->findBy(
-            array(
-                'player' => $player,
-                'matchId' => $matchIds
-            )
-        );
+            // Get matchIds from matchlists
+            $matchIds = $matchlists->map(function (MatchlistEntryDto $match) {
+                return $match->getMatchId();
+            })->toArray();
 
-        // Create array containing only existingMatchIds from database
-        $existingMatchIds = array_map(function (GameStatistic $gameStatistic) {
-            return $gameStatistic->getMatchId();
-        }, $gameStatistics);
+            // Get matchlists already in database
+            $gameStatistics = $this->entityManager->getRepository(GameStatistic::class)->findBy(
+                array(
+                    'player' => $player,
+                    'matchId' => $matchIds
+                )
+            );
 
-        // Get matchId not already in database
-        $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
+            // Create array containing only existingMatchIds from database
+            $existingMatchIds = array_map(function (GameStatistic $gameStatistic) {
+                return $gameStatistic->getMatchId();
+            }, $gameStatistics);
 
-        // Loop all matchIds not already synchronized to get data
-        foreach ($matchIdsToSynchronize as $matchId) {
-            $this->logger->notice('Processing matchId ' . $matchId . ' ...');
+            // Get matchId not already in database
+            $matchIdsToSynchronize = array_diff($matchIds, $existingMatchIds);
 
-            // Get match details
-            $matchDto = $this->riotApiService->getMatch($matchId);
-            $matchProcessed++;
+            // Loop all matchIds not already synchronized to get data
+            foreach ($matchIdsToSynchronize as $matchId) {
+                $this->logger->notice('Processing matchId ' . $matchId . ' ...');
 
-            if ($matchDto->getMatchInfo()->isCompleted()) {
-                // Persist game statistics of player
-                $this->addGameStatisticToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
+                // Get match details
+                $matchDto = $this->riotApiService->getMatch($matchId, $player);
+                $matchProcessed++;
+
+                if ($matchDto->getMatchInfo()->isCompleted()) {
+                    // Persist game statistics of player
+                    $this->addGameStatisticToPlayer($matchDto, $player, $valAgentsMap, $valSeasonsMap);
+                }
             }
-        }
 
-        // Update PlayerRank if new gameStats inserted
-        if(!empty($matchIdsToSynchronize)){
-            $this->updatePlayerRank($player);
+            // Update PlayerRank if new gameStats inserted
+            if(!empty($matchIdsToSynchronize))
+            {
+                $this->updatePlayerRank($player);
+            }
+
+        }else{
+            $this->logger->notice('Active shard region of player '.$player->getPuuid().
+                ' is null, no need to check his match history.');
         }
 
         return $matchProcessed;
@@ -359,5 +370,27 @@ class AbstractSyncStatsCommand extends Command
                 ' Player rank not updated.');
         }
 
+    }
+
+    /**
+     * @param Player $player
+     * Get and update $player active shard region from Riot API for the $player. If no active
+     * shard region found, then value will be set to null.
+     * @throws GuzzleException
+     */
+    protected function updatePlayerActiveShardRegion(Player $player): void
+    {
+        $activeShardDto = $this->riotApiService->getActiveShardRegion($player->getPuuid());
+
+        if($activeShardDto !== null) // Active shard region found
+        {
+            $player->setActiveShardRegion($activeShardDto->getActiveShard());
+
+        }else{ // No active shard region found
+            $player->setActiveShardRegion(null);
+        }
+
+        $this->entityManager->persist($player);
+        $this->entityManager->flush();
     }
 }

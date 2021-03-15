@@ -5,10 +5,12 @@ namespace App\Service;
 
 
 use App\Dto\Account\AccountDto;
+use App\Dto\Account\ActiveShardDto;
 use App\Dto\ContentDto;
 use App\Dto\MatchDto;
 use App\Dto\ValMatch\MatchlistDto;
 use App\Dto\ValMatch\MatchlistEntryDto;
+use App\Entity\Player;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use GuzzleHttp\Client;
@@ -138,16 +140,27 @@ class RiotApiService
     }
 
     /**
-     * @param string $puuid
-     * @return Collection<int, MatchlistEntryDto> Return a collection of matches of $puuid.
+     * @param Player $player
+     * @return Collection<int, MatchlistEntryDto> Return a collection of matches of $player.
      * @throws GuzzleException
      */
-    public function getMatchLists(string $puuid): Collection
+    public function getMatchLists(Player $player): Collection
     {
         try {
+            // Built the URI to target the correct shard region for the current Player
+            $regionalizedBaseUri = '';
+            if($player->getActiveShardRegion() !== null)
+            {
+                $regionalizedBaseUri = str_replace(
+                    '{{REGION}}',
+                    $player->getActiveShardRegion(),
+                    $this->valMatchRiotApiBaseUri
+                );
+            }
+
             $apiRequest = $this->httpClientRiotApi->request(
                 'GET',
-                $this->valMatchRiotApiBaseUri . '/val/match/v1/matchlists/by-puuid/' . $puuid
+                $regionalizedBaseUri.'/val/match/v1/matchlists/by-puuid/'.$player->getPuuid()
             );
 
             $jsonContent = $apiRequest->getBody()->__toString();
@@ -180,18 +193,67 @@ class RiotApiService
 
     /**
      * @param string $matchId
-     * @return MatchDto Return matchDto informations of $matchId
+     * @param Player $player
+     * @return MatchDto Return matchDto information of $matchId
      * @throws GuzzleException
      */
-    public function getMatch(string $matchId): MatchDto
+    public function getMatch(string $matchId, Player $player): MatchDto
     {
+        // Built the URI to target the correct shard region for the current Player
+        $regionalizedBaseUri = '';
+        if($player->getActiveShardRegion() !== null)
+        {
+            $regionalizedBaseUri = str_replace(
+                '{{REGION}}',
+                $player->getActiveShardRegion(),
+                $this->valMatchRiotApiBaseUri
+            );
+        }
+
         $apiRequest = $this->httpClientRiotApi->request(
             'GET',
-            $this->valMatchRiotApiBaseUri.'/val/match/v1/matches/'.$matchId
+            $regionalizedBaseUri.'/val/match/v1/matches/'.$matchId
         );
 
         $jsonContent = $apiRequest->getBody()->__toString();
 
         return $this->serializer->deserialize($jsonContent, MatchDto::class, 'json');
+    }
+
+    /**
+     * @param string $puuid
+     * @return ActiveShardDto|null Return the ActiveShard region DTO. Null returned if no active
+     * shard found.
+     * @throws GuzzleException
+     */
+    public function getActiveShardRegion(string $puuid): ?ActiveShardDto
+    {
+        try {
+            $apiRequest = $this->httpClientRiotApi->request(
+                'GET',
+                $this->accountRiotApiBaseUri . '/riot/account/v1/active-shards/by-game/val/by-puuid/' . $puuid
+            );
+
+            $jsonContent = $apiRequest->getBody()->__toString();
+
+            return $this->serializer->deserialize($jsonContent, ActiveShardDto::class, 'json');
+
+        }catch (GuzzleException $exception){
+
+            // 404 Data not found - Could happen for players who never played any game in Valorant
+            if($exception->getCode() === Response::HTTP_NOT_FOUND)
+            {
+                // Log this exception
+                $this->logger->notice('404 not found catched, '
+                    .'No active shard found - Detailled error : '
+                    .$exception->getMessage());
+
+                // Return null if no active shard found
+                return null;
+            }
+
+            // Throw exception for all other exception cases
+            throw $exception;
+        }
     }
 }
