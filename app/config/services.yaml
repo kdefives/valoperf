@@ -59,7 +59,7 @@ services:
 
     Symfony\Component\Cache\Adapter\FilesystemAdapter:
         class: Symfony\Component\Cache\Adapter\FilesystemAdapter
-        arguments: ['fs-adapter-cache']
+        arguments: ['fs-adapter-cache', 0, '%env(FS_SYSTEM_CACHE_DIR)%']
 
     App\Store\RateLimiterStorePerMinute:
         class: App\Store\RateLimiterStore
