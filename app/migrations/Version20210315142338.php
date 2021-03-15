@@ -20,7 +20,7 @@ final class Version20210315142338 extends AbstractMigration
     public function up(Schema $schema) : void
     {
         // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('DROP TABLE copy_player');
+        //$this->addSql('DROP TABLE copy_player');
         $this->addSql('ALTER TABLE player ADD active_shard_region VARCHAR(20) DEFAULT NULL');
     }
 
