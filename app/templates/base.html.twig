@@ -59,7 +59,9 @@
                     <ul class="navbar-nav dropdown-menu-right">
                         {% if is_granted('IS_AUTHENTICATED_REMEMBERED') %}
                             <li class="nav-item">
-                                <a class="nav-link disabled text-white" href="#">{{ app.user.gameName ~'#'~ app.user.tagLine }}</a>
+                                <a class="nav-link" href="{{ path('settings.display') }}">
+                                    {{ app.user.gameName ~'#'~ app.user.tagLine }} <i class="fas fa-user-cog"></i>
+                                </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="{{ path('app_logout') }}">{{ 'base.menu.logout'|trans }}</a>
@@ -74,9 +76,15 @@
                             <li class="nav-item">
                                 {# current_route can be null if no route matched (ie. 404 error custom page...) #}
                                 {% if current_route is not null %}
-                                    <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
-                                        <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
-                                    </a>
+                                    {% if app.request.attributes.get('id') is defined and app.request.attributes.get('id') is not null %}
+                                        <a class="nav-link" href="{{ path(current_route, { _locale: locale, 'id' : app.request.attributes.get('id') }) }}">
+                                            <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                        </a>
+                                    {% else %}
+                                        <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
+                                            <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                        </a>
+                                    {% endif %}
                                 {% else %}
                                     <a class="nav-link" href="{{ path('homepage.display', { _locale: locale }) }}">
                                         <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>

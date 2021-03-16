@@ -16,6 +16,10 @@ flash:
       error: Erreur pendant l'annulation des autorisations. Formulaire invalide.
     mail_verified:
       success: Votre adresse mail a été confirmée.
+    settings_updated:
+      success: Vos paramètres ont été mis à jour.
+    statistics_not_public:
+      error: Le joueur n'a pas ses statistiques publiques.
 
 mail:
   contact_player_requester:
@@ -81,6 +85,10 @@ stats:
     title: Statistiques globales
   detailed_stats:
     title: Statistiques détaillées
+  public_global_stats:
+    title: Statistiques globales – Compétition – Depuis le début du jeu
+  public_detailed_stats:
+    title: Statistiques détaillées – Compétition – Depuis le début du jeu
 
 loading: Chargement...
 
@@ -503,3 +511,15 @@ finder:
         button: Envoyer le mail de confirmation »
       revoke:
         button: Annuler les autorisations »
+
+settings:
+  title: Paramètres
+  form:
+    public_stats_check:
+      label: Permettre le partage de mes statistiques
+      description: >
+        Partager vos statistiques avec vos amis, les autres joueurs et sur les réseaux sociaux :
+      clipboard:
+        button: Copier
+    update_settings:
+      button: Modifier

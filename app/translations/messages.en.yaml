@@ -16,6 +16,10 @@ flash:
       error: Error during authorizations revokation. Invalid form.
     mail_verified:
       success: Your e-mail address has been verified.
+    settings_updated:
+      success: Your settings have been updated.
+    statistics_not_public:
+      error: The player doesn't have his public statistics.
 
 mail:
   contact_player_requester:
@@ -81,6 +85,10 @@ stats:
     title: Global stats
   detailed_stats:
     title: Detailed stats
+  public_global_stats:
+    title: Global stats – Competitive – Since the beginning of the game
+  public_detailed_stats:
+    title: Detailed stats – Competitive – Since the beginning of the game
 
 loading: Loading...
 
@@ -460,3 +468,15 @@ finder:
         button: Send verification mail »
       revoke:
         button: Revoke authorizations »
+
+settings:
+  title: Settings
+  form:
+    public_stats_check:
+      label: Allow sharing of my statistics
+      description: >
+        Share your statistics with your friends, other players and on social networks :
+      clipboard:
+        button: Copy
+    update_settings:
+      button: Update

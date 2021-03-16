@@ -126,6 +126,11 @@ class Player implements UserInterface
      */
     private $contactedPlayerRequesters;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private bool $hasPublicStats = false;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -290,7 +295,7 @@ class Player implements UserInterface
      */
     public function getUsername(): string
     {
-        return $this->id.'#'.$this->gameName.'#'.$this->tagLine;
+        return $this->id . '#' . $this->gameName . '#' . $this->tagLine;
     }
 
     /**
@@ -320,9 +325,8 @@ class Player implements UserInterface
     public function getNameCurrentRank(): string
     {
         // Check the name rank exists for the key
-        if($this->currentRank !== null &&
-            array_key_exists($this->currentRank, Player::RANK_NAMES_PER_ID))
-        {
+        if ($this->currentRank !== null &&
+            array_key_exists($this->currentRank, Player::RANK_NAMES_PER_ID)) {
             return Player::RANK_NAMES_PER_ID[$this->currentRank];
         }
 
@@ -397,6 +401,18 @@ class Player implements UserInterface
                 $player->removePlayerRequestersContactedMe($this);
             }
         }
+
+        return $this;
+    }
+
+    public function getHasPublicStats(): bool
+    {
+        return $this->hasPublicStats;
+    }
+
+    public function setHasPublicStats(bool $hasPublicStats): self
+    {
+        $this->hasPublicStats = $hasPublicStats;
 
         return $this;
     }

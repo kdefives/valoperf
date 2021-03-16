@@ -93,10 +93,6 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     right: 0;
     border-radius: 4px;
 }
-.fas{
-    cursor: pointer;
-    font-size: 24px;
-}
 
 #table-recommended-players .form-group{
     margin-bottom: initial;
@@ -322,4 +318,27 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
         padding: 7px 15px;
         font-size: 14px;
     }
+}
+
+.btn-social {
+    border: 0;
+    font-size: .75rem;
+}
+
+.btn-facebook {
+    color: #fff;
+    background-color: #3b5998;
+    border-color: rgba(0,0,0,0.2);
+}
+
+.btn-twitter {
+    color: #fff;
+    background-color: #55ACEE;
+    border-color: rgba(0,0,0,0.2);
+}
+
+.btn-reddit {
+    color: #fff;
+    background-color: #FF5700;
+    border-color: rgba(0,0,0,0.2);
 }
