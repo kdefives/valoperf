@@ -79,13 +79,20 @@ services:
         factory: [ 'Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddleware', perSecond ]
         arguments: [ '%env(int:RIOT_API_RATE_LIMIT_PER_SECOND)%', '@App\Store\RateLimiterStorePerSecond' ]
 
+    Caseyamcl\GuzzleRetryMiddleware:
+        class: GuzzleRetry\GuzzleRetryMiddleware
+        factory: [ 'GuzzleRetry\GuzzleRetryMiddleware', factory ]
+        arguments:
+            - retry_on_timeout: 'true'
+
     GuzzleHttp\HandlerStack:
         class: GuzzleHttp\HandlerStack
         factory: [ 'GuzzleHttp\HandlerStack', create ]
         calls:
             - [ push, [ '@log_middleware', 'log' ] ]
-            - [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerMinute', 'rate-limit-minute' ] ]
-            - [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerSecond', 'rate-limit-second' ] ]
+            #- [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerSecond', 'rate-limit-second' ] ]
+            #- [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerMinute', 'rate-limit-minute' ] ]
+            - [ push, [ '@Caseyamcl\GuzzleRetryMiddleware', 'caseyamlcl-retry-middleware' ] ]
 
     http_client_riot_api:
         class: GuzzleHttp\Client

@@ -2,6 +2,9 @@
     "beberlei/doctrineextensions": {
         "version": "v1.3.0"
     },
+    "caseyamcl/guzzle_retry_middleware": {
+        "version": "v2.6.1"
+    },
     "connectholland/cookie-consent-bundle": {
         "version": "0.4",
         "recipe": {
