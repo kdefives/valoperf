@@ -92,7 +92,7 @@ services:
             - [ push, [ '@log_middleware', 'log' ] ]
             #- [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerSecond', 'rate-limit-second' ] ]
             #- [ push, [ '@Spatie\GuzzleRateLimiterMiddleware\RateLimiterMiddlewarePerMinute', 'rate-limit-minute' ] ]
-            - [ push, [ '@Caseyamcl\GuzzleRetryMiddleware', 'caseyamlcl-retry-middleware' ] ]
+            - [ push, [ '@Caseyamcl\GuzzleRetryMiddleware', 'caseyamcl-retry-middleware' ] ]
 
     http_client_riot_api:
         class: GuzzleHttp\Client
