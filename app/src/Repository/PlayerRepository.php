@@ -5,6 +5,8 @@ namespace App\Repository;
 use App\Entity\Player;
 use App\Model\FinderEngine;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -40,6 +42,46 @@ class PlayerRepository extends ServiceEntityRepository
         $query = $qb->getQuery();
 
         return $query->execute();
+    }
+
+    /**
+     * @return int|mixed|string Return the total number of players with stats initialized flag set to true.
+     */
+    public function getCountTotalPlayersWithStatsInitialized()
+    {
+        $qb = $this->createQueryBuilder('p');
+
+        $qb->select('count(p.id)')
+            ->where($qb->expr()->eq('p.isStatsInitialized', ':is_stats_initialized'))
+            ->setParameter('is_stats_initialized', true)
+        ;
+
+        try {
+            return $qb->getQuery()->getSingleScalarResult();
+        } catch (NoResultException | NonUniqueResultException $e) {
+            return 0;
+        }
+    }
+
+    /**
+     * @param int $minimumId
+     * @param int $limit
+     * @return Player[] Return the array containing X player for which X = $limit. We used $minimumId with orderBy
+     * Id in order to not use OFFSET for better performances.
+     */
+    public function findPlayersWithLimitOffsetForBatchProcessingOrderById(int $minimumId, int $limit): array
+    {
+        $qb = $this->createQueryBuilder('p');
+
+        return $qb->andWhere($qb->expr()->eq('p.isStatsInitialized', ':is_stats_initialized'))
+            ->andWhere('p.id >= :minimum_id')
+            ->setParameter('minimum_id', $minimumId)
+            ->setParameter('is_stats_initialized', true)
+            ->orderBy('p.id', 'ASC')
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult()
+            ;
     }
 
     // /**
