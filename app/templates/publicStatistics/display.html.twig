@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+    <div class="background-red" id="panel-stats-form">
+        <div class="container">
+            <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                <h1 class="h2">
+                    {{ 'stats.title'|trans }} {{ (player is defined and player.hasPublicStats) ? '- '~ player.gameName }}
+                </h1>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        {% if player.hasPublicStats == false %} {# If player doesn't have his public statistics #}
+            <br>
+            <div class="alert alert-warning" role="alert">
+                {{ 'flash.message.statistics_not_public.error'|trans }}
+            </div>
+        {% else %}
+
+            {% if player.isStatsInitialized == false %}
+                <br>
+                <div class="alert alert-primary" role="alert">
+                    {{ 'stats.processing_first_time'|trans }}
+                    <div class="spinner-border text-primary spinner-border-sm" role="status">
+                        <span class="sr-only">{{ 'loading'|trans }}</span>
+                    </div>
+                </div>
+            {% endif %}
+
+            {% if playerStatsGlobal is defined %}
+                {% if playerStatsGlobal is not null %}
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h4>{{ 'stats.public_global_stats.title'|trans }}</h4>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-sm">
+                            <thead>
+                                <tr>
+                                    <th scope="col">{{ 'stats.column.win_rate'|trans }}</th>
+                                    <th scope="col">{{ 'stats.column.average_kda'|trans }}</th>
+                                    <th scope="col">{{ 'stats.column.average_score'|trans }}</th>
+                                    <th scope="col">{{ 'stats.column.headshot_rate'|trans }}</th>
+                                    <th scope="col">{{ 'stats.column.bodyshot_rate'|trans }}</th>
+                                    <th scope="col">{{ 'stats.column.legshot_rate'|trans }}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>{{ playerStatsGlobal.winRate is not null ? playerStatsGlobal.winRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.killAverage }} / {{ playerStatsGlobal.deathAverage }} / {{ playerStatsGlobal.assistAverage }}</td>
+                                <td>{{ playerStatsGlobal.scoreAverage }}</td>
+                                <td>{{ playerStatsGlobal.headshotRate is not null ? playerStatsGlobal.headshotRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.bodyshotRate is not null ? playerStatsGlobal.bodyshotRate|round(2)~' %' : 'n/a' }}</td>
+                                <td>{{ playerStatsGlobal.legshotRate is not null ? playerStatsGlobal.legshotRate|round(2)~' %' : 'n/a' }}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h4>{{ 'stats.public_detailed_stats.title'|trans }}</h4>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-sm">
+                            <thead>
+                            <tr>
+                                <th scope="col">{{ 'stats.column.agent'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.match_counter'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.win_rate'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.average_kda'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.average_score'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.headshot_rate'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.bodyshot_rate'|trans }}</th>
+                                <th scope="col">{{ 'stats.column.legshot_rate'|trans }}</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for keyAgent, stats in playerStatsByAgent %}
+                                <tr>
+                                    <td>{{ keyAgent }}</td>
+                                    <td>{{ stats.matchCount }}</td>
+                                    <td>{{ stats.winRate is not null ? stats.winRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.killAverage }} / {{ stats.deathAverage }} / {{ stats.assistAverage }}</td>
+                                    <td>{{ stats.scoreAverage }}</td>
+                                    <td>{{ stats.headshotRate is not null ? stats.headshotRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.bodyshotRate is not null ? stats.bodyshotRate|round(2)~' %' : 'n/a' }}</td>
+                                    <td>{{ stats.legshotRate is not null ? stats.legshotRate|round(2)~' %' : 'n/a' }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                {% else  %} {# No stats found #}
+                    <br>
+                    <div class="alert alert-warning" role="alert">
+                        {{ 'stats.no_stat_found'|trans }}
+                    </div>
+                {% endif %}
+            {% endif %}
+        {% endif %}
+    </div>
+
+{% endblock %}
+

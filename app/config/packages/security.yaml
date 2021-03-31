@@ -51,4 +51,5 @@ security:
     access_control:
         - { path: ^/(%app.supported_locales%)/statistics, role: IS_AUTHENTICATED_REMEMBERED }
         - { path: ^/(%app.supported_locales%)/mate-finder, role: IS_AUTHENTICATED_REMEMBERED }
+        - { path: ^/(%app.supported_locales%)/settings, role: IS_AUTHENTICATED_REMEMBERED }
         - { path: ^/*, role: IS_AUTHENTICATED_ANONYMOUSLY }

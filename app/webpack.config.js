@@ -43,6 +43,9 @@ Encore
     .addEntry('finder', './assets/finder.js')
     .addEntry('simpleCookieConsentUsingBootstrap_4', './assets/simpleCookieConsentUsingBootstrap_4.js')
     .addEntry('custom_cookie_consent', './assets/custom_cookie_consent.js')
+    .addEntry('copy_clipboard', './assets/copy_clipboard.js')
+    .addEntry('social', './assets/social.js')
+    .addEntry('submit_enabled', './assets/submit_enabled.js')
 
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)

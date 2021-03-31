@@ -16,6 +16,10 @@ flash:
       error: Erreur pendant l'annulation des autorisations. Formulaire invalide.
     mail_verified:
       success: Votre adresse mail a été confirmée.
+    settings_updated:
+      success: Vos paramètres ont été mis à jour.
+    statistics_not_public:
+      error: Désolé, les statistiques de ce joueur ne sont pas publiques.
 
 mail:
   contact_player_requester:
@@ -59,6 +63,8 @@ stats:
         legshot_percentage: Legshot %
         winrate_percentage: Victoire %
         week: Semaine
+  sharing_stats:
+    link: Partager mes statistiques
   no_stat_found: >
     Aucune statistique trouvée. Cela peut arriver si vous n'avez pas jouer depuis longtemps.
     Vos statistiques seront à nouveau disponibles après vos prochaines parties.
@@ -93,6 +99,10 @@ stats:
     title: Statistiques globales
   detailed_stats:
     title: Statistiques détaillées
+  public_global_stats:
+    title: Statistiques globales – Compétition – Depuis le début du jeu
+  public_detailed_stats:
+    title: Statistiques détaillées – Compétition – Depuis le début du jeu
 
 loading: Chargement...
 
@@ -305,13 +315,6 @@ privacy_policy:
         ni ne sponsorise ce projet.
 
 home:
-  meta:
-    description: >
-      ValoPerf permet à tout les joueurs Valorant de suivre leurs statistiques, progression et
-      de trouver d'autres joueurs en analysant les statistiques de jeu.
-    keywords: >
-      valoperf, valorant, statistique, progression, analyse, riot, stats, performance,
-      mate finder, coéquipiers, joueur, api
   display:
     partners:
       title: Partenaires
@@ -349,16 +352,8 @@ home:
 
 cookie:
   preferences: Préférences cookies
-  meta:
-    description: >
-      Gérez vos préférences cookies comme vous le souhaitez.
-    keywords: valoperf, préférences cookie
 
 about:
-  meta:
-    description: >
-      ValoPerf est un site gratuit, développé avec passion pour les joueurs Valorant.
-    keywords: valoperf, informations légales, donation, sponsoring, contact
   title: A propos de nous
   what_is_valoperf:
     title: Qu'est-ce que ValoPerf ?
@@ -535,3 +530,16 @@ finder:
         button: Envoyer le mail de confirmation »
       revoke:
         button: Annuler les autorisations »
+
+settings:
+  title: Paramètres
+  form:
+    public_stats_check:
+      label: Activer le partage public de mes statistiques
+      description: >
+        Partagez vos statistiques (mode compétitif) avec vos amis, les autres joueurs et sur les réseaux sociaux avec ce lien :
+      clipboard:
+        button: Copier
+        tooltip_click_button: Lien copié !
+    update_settings:
+      button: Enregistrer les paramètres

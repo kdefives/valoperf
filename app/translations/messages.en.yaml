@@ -16,6 +16,10 @@ flash:
       error: Error during authorizations revokation. Invalid form.
     mail_verified:
       success: Your e-mail address has been verified.
+    settings_updated:
+      success: Your settings have been updated.
+    statistics_not_public:
+      error: Sorry, this player do not share his statistics publicly.
 
 mail:
   contact_player_requester:
@@ -59,6 +63,8 @@ stats:
         legshot_percentage: Legshot %
         winrate_percentage: Win rate %
         week: Week
+  sharing_stats:
+    link: Sharing my stats
   no_stat_found: >
     No statistic found. This can happen if you did not played since long time
     ago. Your statistics will be refreshed after your next games.
@@ -93,6 +99,10 @@ stats:
     title: Global stats
   detailed_stats:
     title: Detailed stats
+  public_global_stats:
+    title: Global stats – Competitive – Since the beginning of the game
+  public_detailed_stats:
+    title: Detailed stats – Competitive – Since the beginning of the game
 
 loading: Loading...
 
@@ -275,13 +285,6 @@ privacy_policy:
 
 
 home:
-  meta:
-    description: >
-      ValoPerf allows any Valorant player to follow their statistics, progression and to find
-      teammates by analyzing game statistics.
-    keywords: >
-      valoperf, valorant, statistics, progression, analyze, riot, stats, performance,
-      mate finder, mates, teammates, players, api
   display:
     partners:
       title: Partners
@@ -319,16 +322,8 @@ home:
 
 cookie:
   preferences: Cookies preferences
-  meta:
-    description: >
-      Manage your cookie preferences as you want.
-    keywords: valoperf, cookie preferences
 
 about:
-  meta:
-    description: >
-      ValoPerf is a free fan projects developed with love for Valorant gamers.
-    keywords: valoperf, legals information, donation, sponsoring, contact
   title: About us
   what_is_valoperf:
     title: What is ValoPerf?
@@ -491,3 +486,16 @@ finder:
         button: Send verification mail »
       revoke:
         button: Revoke authorizations »
+
+settings:
+  title: Settings
+  form:
+    public_stats_check:
+      label: Enable public sharing of my statistics
+      description: >
+        Share your statistics (competitive stats only) with your friends, other players and on social networks with this link:
+      clipboard:
+        button: Copy
+        tooltip_click_button: Link copied!
+    update_settings:
+      button: Save settings

@@ -131,6 +131,11 @@ class Player implements UserInterface
      */
     private ?string $activeShardRegion;
 
+    /**
+     * @ORM\Column(type="boolean")
+     */
+    private bool $hasPublicStats = false;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
@@ -414,6 +419,18 @@ class Player implements UserInterface
     public function setActiveShardRegion(?string $activeShardRegion): self
     {
         $this->activeShardRegion = $activeShardRegion;
+
+        return $this;
+    }
+
+    public function getHasPublicStats(): bool
+    {
+        return $this->hasPublicStats;
+    }
+
+    public function setHasPublicStats(bool $hasPublicStats): self
+    {
+        $this->hasPublicStats = $hasPublicStats;
 
         return $this;
     }

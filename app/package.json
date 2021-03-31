@@ -23,6 +23,8 @@
     },
     "dependencies": {
         "node-sass": "^5.0.0",
+        "bootstrap-social": "^5.1.1",
+        "clipboard": "^2.0.8",
         "sass": "^1.32.8"
     }
 }
