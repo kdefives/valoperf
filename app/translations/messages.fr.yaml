@@ -51,6 +51,8 @@ base:
       button: Accepter les cookies
 
 stats:
+  sharing_stats:
+    link: Partager mes statistiques
   no_stat_found: >
     Aucune statistique trouvée. Cela peut arriver si vous n'avez pas jouer depuis longtemps.
     Vos statistiques seront à nouveau disponibles après vos prochaines parties.

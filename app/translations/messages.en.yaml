@@ -51,6 +51,8 @@ base:
       button: Accept Cookies
 
 stats:
+  sharing_stats:
+    link: Sharing my stats
   no_stat_found: >
     No statistic found. This can happen if you did not played since long time
     ago. Your statistics will be refreshed after your next games.
