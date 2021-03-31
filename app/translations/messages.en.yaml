@@ -285,6 +285,13 @@ privacy_policy:
 
 
 home:
+  meta:
+    description: >
+      ValoPerf allows any Valorant player to follow their statistics, progression and to find
+      teammates by analyzing game statistics.
+    keywords: >
+      valoperf, valorant, statistics, progression, analyze, riot, stats, performance,
+      mate finder, mates, teammates, players, api
   display:
     partners:
       title: Partners
@@ -321,9 +328,17 @@ home:
         button: Show my stats »
 
 cookie:
+  meta:
+    description: >
+      Manage your cookie preferences as you want.
+    keywords: valoperf, cookie preferences
   preferences: Cookies preferences
 
 about:
+  meta:
+    description: >
+      ValoPerf is a free fan projects developed with love for Valorant gamers.
+    keywords: valoperf, legals information, donation, sponsoring, contact
   title: About us
   what_is_valoperf:
     title: What is ValoPerf?
