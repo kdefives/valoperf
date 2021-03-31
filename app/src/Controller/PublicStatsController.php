@@ -4,6 +4,7 @@ namespace App\Controller;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
+use App\Form\Model\ShowStatisticsForm;
 use App\Repository\GameStatisticRepository;
 use App\Repository\PlayerRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -24,7 +25,7 @@ class PublicStatsController extends AbstractController
 {
     /**
      * @Route("/statistics/{id}", name="public.statistics.display", methods={"GET"})
-     * @param int $id
+     * @param int $id Player Id for which stats will be displayed
      * @return Response
      */
     public function display(int $id): Response
@@ -58,12 +59,12 @@ class PublicStatsController extends AbstractController
                 $player,
                 'playedAgent',
                 'Competitive',
-                99999999);
+                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
 
             $playerStatsGlobal = $gameStatisticRepository -> findGlobalStats(
                 $player,
                 'Competitive',
-                99999999);
+                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
         }
 
         //Display form
