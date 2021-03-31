@@ -16,6 +16,8 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method GameStatistic|null findOneBy(array $criteria, array $orderBy = null)
  * @method GameStatistic[]    findAll()
  * @method GameStatistic[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
+ *
+ * @extends ServiceEntityRepository<GameStatistic>
  */
 class GameStatisticRepository extends ServiceEntityRepository
 {

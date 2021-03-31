@@ -137,7 +137,7 @@ class SitemapSubscriber implements EventSubscriberInterface
      * This function register public stats pages for all players who enable the
      * stats sharing.
      */
-    private function registerPublicStatsPages(UrlContainerInterface $urls)
+    private function registerPublicStatsPages(UrlContainerInterface $urls): void
     {
         $players = $this->playerRepository->findBy(
             ['hasPublicStats' => true],
