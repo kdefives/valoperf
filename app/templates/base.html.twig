@@ -76,15 +76,10 @@
                             <li class="nav-item">
                                 {# current_route can be null if no route matched (ie. 404 error custom page...) #}
                                 {% if current_route is not null %}
-                                    {% if app.request.attributes.get('id') is defined and app.request.attributes.get('id') is not null %}
-                                        <a class="nav-link" href="{{ path(current_route, { _locale: locale, 'id' : app.request.attributes.get('id') }) }}">
-                                            <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
-                                        </a>
-                                    {% else %}
-                                        <a class="nav-link" href="{{ path(current_route, { _locale: locale }) }}">
-                                            <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
-                                        </a>
-                                    {% endif %}
+                                    <a class="nav-link" href="{{ path(current_route,
+                                        app.request.attributes.get('_route_params')|merge({'_locale' : locale})) }}">
+                                        <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
+                                    </a>
                                 {% else %}
                                     <a class="nav-link" href="{{ path('homepage.display', { _locale: locale }) }}">
                                         <img width="20" height="15" alt="{{ locale }}" src="{{ asset('build/flag_' ~ locale ~ '.png') }}"/>
