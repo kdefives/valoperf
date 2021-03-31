@@ -19,6 +19,7 @@ class RouteSiteMapped
      */
     const CHANGE_FREQ_WEEKLY = 'weekly';
     const CHANGE_FREQ_MONTHLY = 'monthly';
+    const CHANGE_FREQ_HOURLY = 'hourly';
 
     /**
      * @var string The route name (cf. controller annotation).

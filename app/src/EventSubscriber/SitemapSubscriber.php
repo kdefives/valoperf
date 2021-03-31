@@ -5,6 +5,7 @@ namespace App\EventSubscriber;
 
 
 use App\EventSubscriber\Model\RouteSiteMapped;
+use App\Repository\PlayerRepository;
 use Presta\SitemapBundle\Event\SitemapPopulateEvent;
 use Presta\SitemapBundle\Service\UrlContainerInterface;
 use Presta\SitemapBundle\Sitemap\Url\UrlConcrete;
@@ -34,14 +35,20 @@ class SitemapSubscriber implements EventSubscriberInterface
      */
     private array $supportedLocales;
 
+    private PlayerRepository $playerRepository;
+
     /**
      * SitemapSubscriber constructor.
      * @param UrlGeneratorInterface $urlGenerator
+     * @param PlayerRepository $playerRepository
      * @param string $supportedLocales
      */
-    public function __construct(UrlGeneratorInterface $urlGenerator, string $supportedLocales)
+    public function __construct(UrlGeneratorInterface $urlGenerator,
+                                PlayerRepository $playerRepository,
+                                string $supportedLocales)
     {
         $this->urlGenerator = $urlGenerator;
+        $this->playerRepository = $playerRepository;
         $this->supportedLocales = explode('|', $supportedLocales);
 
         // Initialise routes will be included inside sitemap
@@ -58,9 +65,16 @@ class SitemapSubscriber implements EventSubscriberInterface
         ];
     }
 
+    /**
+     * @param SitemapPopulateEvent $event
+     */
     public function populate(SitemapPopulateEvent $event): void
     {
+        // Register static page
         $this->registerStaticPages($event->getUrlContainer());
+
+        // Register public stats pages
+        $this->registerPublicStatsPages($event->getUrlContainer());
     }
 
     /**
@@ -89,6 +103,8 @@ class SitemapSubscriber implements EventSubscriberInterface
 
     /**
      * @param UrlContainerInterface $urls
+     *
+     * This function register static pages.
      */
     private function registerStaticPages(UrlContainerInterface $urls): void
     {
@@ -110,6 +126,43 @@ class SitemapSubscriber implements EventSubscriberInterface
                         $routeSiteMapped->getPriority()
                     ),
                     $routeSiteMapped->getSection()
+                );
+            }
+        }
+    }
+
+    /**
+     * @param UrlContainerInterface $urls
+     *
+     * This function register public stats pages for all players who enable the
+     * stats sharing.
+     */
+    private function registerPublicStatsPages(UrlContainerInterface $urls)
+    {
+        $players = $this->playerRepository->findBy(
+            ['hasPublicStats' => true],
+            ['id' => 'ASC']
+        );
+
+        foreach ($this->supportedLocales as $locale)
+        {
+            foreach ($players as $player)
+            {
+                $urls->addUrl(
+                    new UrlConcrete(
+                        $this->urlGenerator->generate(
+                            'public.statistics.display',
+                            [
+                                '_locale' => $locale,
+                                'id' => $player->getId()
+                            ],
+                            UrlGeneratorInterface::ABSOLUTE_URL
+                        ),
+                        null,
+                        RouteSiteMapped::CHANGE_FREQ_HOURLY,
+                        0.8
+                    ),
+                    'default'
                 );
             }
         }
