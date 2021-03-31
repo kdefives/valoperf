@@ -19,7 +19,7 @@ flash:
     settings_updated:
       success: Vos paramètres ont été mis à jour.
     statistics_not_public:
-      error: Le joueur n'a pas ses statistiques publiques.
+      error: Désolé, les statistiques de ce joueur ne sont pas publiques.
 
 mail:
   contact_player_requester:
@@ -518,11 +518,11 @@ settings:
   title: Paramètres
   form:
     public_stats_check:
-      label: Permettre le partage de mes statistiques
+      label: Activer le partage public de mes statistiques
       description: >
-        Partager vos statistiques avec vos amis, les autres joueurs et sur les réseaux sociaux :
+        Partagez vos statistiques (mode compétitif) avec vos amis, les autres joueurs et sur les réseaux sociaux avec ce lien :
       clipboard:
         button: Copier
         tooltip_click_button: Lien copié !
     update_settings:
-      button: Modifier
+      button: Enregistrer les paramètres
