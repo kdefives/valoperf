@@ -28,7 +28,7 @@ mail:
     subject: Valoperf.com - Mail verification
 
 base:
-  title: Analyze your performances in Valorant
+  title: Valorant stats, performances - Analyze your performances in Valorant
   menu:
     home: Home
     stats: Stats
