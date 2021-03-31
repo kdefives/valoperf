@@ -5,10 +5,8 @@
     <div class="background-red" id="panel-stats-form">
         <div class="container">
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-                <h1 class="h2">{{ 'stats.title'|trans }}
-                    {% if player is defined %}
-                        {{ player.gameName ~'#'~ player.tagLine }}
-                    {% endif %}
+                <h1 class="h2">
+                    {{ 'stats.title'|trans }} {{ (player is defined and player.hasPublicStats) ? '- '~ player.gameName ~'#'~ player.tagLine }}
                 </h1>
             </div>
         </div>
