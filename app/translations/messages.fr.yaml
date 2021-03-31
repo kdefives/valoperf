@@ -100,9 +100,11 @@ stats:
   detailed_stats:
     title: Statistiques détaillées
   public_global_stats:
-    title: Statistiques globales – Compétition – Depuis le début du jeu
+    title: Statistiques globales - Compétition - Depuis le début du jeu
   public_detailed_stats:
-    title: Statistiques détaillées – Compétition – Depuis le début du jeu
+    title: Statistiques détaillées - Compétition - Depuis le début du jeu
+  public_chart_stats:
+    title: Evolution des statistiques globales par semaine - Compétition - Depuis le début du jeu
 
 loading: Chargement...
 

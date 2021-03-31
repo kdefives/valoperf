@@ -100,9 +100,11 @@ stats:
   detailed_stats:
     title: Detailed stats
   public_global_stats:
-    title: Global stats – Competitive – Since the beginning of the game
+    title: Global stats - Competitive - Since the beginning of the game
   public_detailed_stats:
-    title: Detailed stats – Competitive – Since the beginning of the game
+    title: Detailed stats - Competitive - Since the beginning of the game
+  public_chart_stats:
+    title: Global stats trend per week - Competitive - Since the beginning of the game
 
 loading: Loading...
 

@@ -7,6 +7,7 @@ use App\Entity\Player;
 use App\Form\Model\ShowStatisticsForm;
 use App\Repository\GameStatisticRepository;
 use App\Repository\PlayerRepository;
+use App\Service\ChartJsService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -28,11 +29,12 @@ class PublicStatsController extends AbstractController
      * @param int $id Player Id for which stats will be displayed
      * @return Response
      */
-    public function display(int $id): Response
+    public function display(int $id, ChartJsService $chartJsService): Response
     {
         //Initialize if player doesn't have his public stats
         $playerStatsByAgent = null;
         $playerStatsGlobal = null;
+        $chart = null;
 
         //Get player who shares his stats to check if their statistics are public
         /** @var PlayerRepository $playerRepository */
@@ -51,27 +53,36 @@ class PublicStatsController extends AbstractController
         {
             // Calculate player statistics
             /** @var GameStatisticRepository $gameStatisticRepository */
-            $gameStatisticRepository = $this -> getDoctrine()
+            $gameStatisticRepository = $this->getDoctrine()
                 -> getRepository(GameStatistic::class);
 
             // Get Competitive playerStats grouped by agents since the start of the game
-            $playerStatsByAgent = $gameStatisticRepository -> findAggregatedStatsGroupBy(
+            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy(
                 $player,
                 'playedAgent',
                 'Competitive',
                 ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
 
-            $playerStatsGlobal = $gameStatisticRepository -> findGlobalStats(
+            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats(
                 $player,
                 'Competitive',
                 ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
+
+            // Build the chart with global stats
+            $playerStatsGlobalPerWeek = $gameStatisticRepository->findGlobalStatsPerWeek(
+                $player,
+                'Competitive',
+                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
+
+            $chart = $chartJsService->buildGlobalStatsChart($playerStatsGlobalPerWeek);
         }
 
         //Display form
         return $this->render('publicStatistics/display.html.twig', [
             'player' => $player,
             'playerStatsByAgent' => $playerStatsByAgent,
-            'playerStatsGlobal' => $playerStatsGlobal
+            'playerStatsGlobal' => $playerStatsGlobal,
+            'chart' => $chart
         ]);
     }
 }
