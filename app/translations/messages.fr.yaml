@@ -521,5 +521,6 @@ settings:
         Partager vos statistiques avec vos amis, les autres joueurs et sur les réseaux sociaux :
       clipboard:
         button: Copier
+        tooltip_click_button: Lien copié !
     update_settings:
       button: Modifier

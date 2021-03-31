@@ -478,5 +478,6 @@ settings:
         Share your statistics with your friends, other players and on social networks :
       clipboard:
         button: Copy
+        tooltip_click_button: Link copied!
     update_settings:
       button: Update

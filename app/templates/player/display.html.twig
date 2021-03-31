@@ -21,7 +21,7 @@
         {% if (app.user.hasPublicStats == true) %}
             <div class="row container d-flex">
                 <div class="col">
-                    <p class="font-weight-light">{{ 'settings.form.public_stats_check.description'|trans }}</p>
+                    <label for="publicStatsUrl" class="font-weight-light">{{ 'settings.form.public_stats_check.description'|trans }}</label>
                 </div>
             </div>
             <div class="row container d-flex">
@@ -29,7 +29,12 @@
                     <input id="publicStatsUrl" class="form-control" value="{{ absolute_url(path('public.statistics.display', {'id': app.user.id})) }}" readonly>
                 </div>
                 <div class="col-sm-5">
-                    <button type="button" class="btn btn-dark btn-clipboard" data-clipboard-action="copy" data-clipboard-target="#publicStatsUrl">{{ 'settings.form.public_stats_check.clipboard.button'|trans }}</button>
+                    <button id="btn-clipboard-copy-link" type="button" class="btn btn-dark btn-clipboard" data-clipboard-action="copy"
+                            data-clipboard-target="#publicStatsUrl" data-trigger="manual"
+                            data-toggle="tooltip" data-placement="bottom"
+                            title="{{ 'settings.form.public_stats_check.clipboard.tooltip_click_button'|trans }}">
+                        {{ 'settings.form.public_stats_check.clipboard.button'|trans }}
+                    </button>
                 </div>
             </div>
             <div class="row container d-flex">

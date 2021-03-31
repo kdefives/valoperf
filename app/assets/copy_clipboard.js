@@ -4,6 +4,11 @@ const $ = require('jquery');
 
 $( document ).ready(function() {
 
-    new ClipboardJS('.btn');
+    // Activate clipboard button feature
+    const clipboard = new ClipboardJS('.btn');
 
+    // Display tooltip onClick
+    clipboard.on('success', function() {
+        $('#btn-clipboard-copy-link').tooltip('show');
+    });
 });
