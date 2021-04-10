@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\PlayerRepository;
+use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -136,11 +137,29 @@ class Player implements UserInterface
      */
     private bool $hasPublicStats = false;
 
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $createdAt;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $updatedAt;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $lastLoginAt;
+
     public function __construct()
     {
         $this->gameStatistics = new ArrayCollection();
         $this->playerRequestersContactedMe = new ArrayCollection();
         $this->contactedPlayerRequesters = new ArrayCollection();
+        $this->createdAt = new DateTime('now');
+        $this->updatedAt = new DateTime('now');
+        $this->lastLoginAt = new DateTime('now');
     }
 
     public function getId(): int
@@ -431,6 +450,42 @@ class Player implements UserInterface
     public function setHasPublicStats(bool $hasPublicStats): self
     {
         $this->hasPublicStats = $hasPublicStats;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+
+        return $this;
+    }
+
+    public function getUpdatedAt(): ?\DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(\DateTimeInterface $updatedAt): self
+    {
+        $this->updatedAt = $updatedAt;
+
+        return $this;
+    }
+
+    public function getLastLoginAt(): ?\DateTimeInterface
+    {
+        return $this->lastLoginAt;
+    }
+
+    public function setLastLoginAt(\DateTimeInterface $lastLoginAt): self
+    {
+        $this->lastLoginAt = $lastLoginAt;
 
         return $this;
     }

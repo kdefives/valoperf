@@ -41,6 +41,7 @@ class PlayerController extends AbstractController
 
         if($form->isSubmitted() && $form->isValid())
         {
+            $loggedPlayer->setUpdatedAt(new \DateTime('now'));
             $em = $this->getDoctrine()->getManager();
             $em->persist($loggedPlayer);
             $em->flush();
