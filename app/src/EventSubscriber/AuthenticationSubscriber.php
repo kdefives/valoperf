@@ -8,7 +8,7 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
 use Symfony\Component\Security\Http\SecurityEvents;
 
-class AuthenticatorSubscriber implements EventSubscriberInterface
+class AuthenticationSubscriber implements EventSubscriberInterface
 {
     /**
      * @var EntityManagerInterface
@@ -16,7 +16,7 @@ class AuthenticatorSubscriber implements EventSubscriberInterface
     private EntityManagerInterface $em;
 
     /**
-     * AuthenticatorSubscriber constructor.
+     * AuthenticationSubscriber constructor.
      * @param EntityManagerInterface $em
      */
     public function __construct(EntityManagerInterface $em)
@@ -43,7 +43,7 @@ class AuthenticatorSubscriber implements EventSubscriberInterface
         $loggedPlayer = $event->getAuthenticationToken()->getUser();
 
         // Update last login date each time the player connects
-        $loggedPlayer->setLastLoginAt(new \DateTime('now'));
+        $loggedPlayer->setLastLoginAt();
 
         $this->em->persist($loggedPlayer);
         $this->em->flush();

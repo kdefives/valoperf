@@ -3,7 +3,6 @@
 namespace App\Entity;
 
 use App\Repository\PlayerRepository;
-use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -14,6 +13,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @ORM\Entity(repositoryClass=PlayerRepository::class)
+ * @ORM\HasLifecycleCallbacks()
  */
 class Player implements UserInterface
 {
@@ -157,9 +157,6 @@ class Player implements UserInterface
         $this->gameStatistics = new ArrayCollection();
         $this->playerRequestersContactedMe = new ArrayCollection();
         $this->contactedPlayerRequesters = new ArrayCollection();
-        $this->createdAt = new DateTime('now');
-        $this->updatedAt = new DateTime('now');
-        $this->lastLoginAt = new DateTime('now');
     }
 
     public function getId(): int
@@ -454,38 +451,48 @@ class Player implements UserInterface
         return $this;
     }
 
-    public function getCreatedAt(): ?\DateTimeInterface
+    public function getCreatedAt(): \DateTimeInterface
     {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    /**
+     * @ORM\PrePersist()
+     */
+    public function setCreatedAt(): self
     {
-        $this->createdAt = $createdAt;
+        $this->createdAt = new \DateTime('now');
 
         return $this;
     }
 
-    public function getUpdatedAt(): ?\DateTimeInterface
+    public function getUpdatedAt(): \DateTimeInterface
     {
         return $this->updatedAt;
     }
 
-    public function setUpdatedAt(\DateTimeInterface $updatedAt): self
+    /**
+     * @ORM\PrePersist()
+     * @ORM\PreUpdate()
+     */
+    public function setUpdatedAt(): self
     {
-        $this->updatedAt = $updatedAt;
+        $this->updatedAt = new \DateTime('now');
 
         return $this;
     }
 
-    public function getLastLoginAt(): ?\DateTimeInterface
+    public function getLastLoginAt(): \DateTimeInterface
     {
         return $this->lastLoginAt;
     }
 
-    public function setLastLoginAt(\DateTimeInterface $lastLoginAt): self
+    /**
+     * @ORM\PrePersist()
+     */
+    public function setLastLoginAt(): self
     {
-        $this->lastLoginAt = $lastLoginAt;
+        $this->lastLoginAt = new \DateTime('now');
 
         return $this;
     }
