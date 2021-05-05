@@ -13,6 +13,7 @@ use Symfony\Component\Security\Core\User\UserInterface;
 
 /**
  * @ORM\Entity(repositoryClass=PlayerRepository::class)
+ * @ORM\HasLifecycleCallbacks()
  */
 class Player implements UserInterface
 {
@@ -135,6 +136,21 @@ class Player implements UserInterface
      * @ORM\Column(type="boolean")
      */
     private bool $hasPublicStats = false;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $createdAt;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $updatedAt;
+
+    /**
+     * @ORM\Column(type="datetime")
+     */
+    private \DateTimeInterface $lastLoginAt;
 
     public function __construct()
     {
@@ -431,6 +447,52 @@ class Player implements UserInterface
     public function setHasPublicStats(bool $hasPublicStats): self
     {
         $this->hasPublicStats = $hasPublicStats;
+
+        return $this;
+    }
+
+    public function getCreatedAt(): \DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    /**
+     * @ORM\PrePersist()
+     */
+    public function setCreatedAt(): self
+    {
+        $this->createdAt = new \DateTime('now');
+
+        return $this;
+    }
+
+    public function getUpdatedAt(): \DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+
+    /**
+     * @ORM\PrePersist()
+     * @ORM\PreUpdate()
+     */
+    public function setUpdatedAt(): self
+    {
+        $this->updatedAt = new \DateTime('now');
+
+        return $this;
+    }
+
+    public function getLastLoginAt(): \DateTimeInterface
+    {
+        return $this->lastLoginAt;
+    }
+
+    /**
+     * @ORM\PrePersist()
+     */
+    public function setLastLoginAt(): self
+    {
+        $this->lastLoginAt = new \DateTime('now');
 
         return $this;
     }
