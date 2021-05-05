@@ -28,7 +28,7 @@ class FinderService
     /**
      * This function is the Finder engine in order to find the best mates.
      *
-     * NOTE: For the moment this function analyze only players ranks.
+     * NOTE: This function analyzes players ranks/regions and when players are playing to "build" a relevance.
      *
      * @param Player $player Player that will be used as "input" to found other players.
      * @return array<Player> Return an array of compatible Players identified
@@ -45,7 +45,7 @@ class FinderService
         /** @var PlayerRepository $playerRepository */
         $playerRepository = $this->em->getRepository(Player::class);
 
-        return $playerRepository->findPlayerRequestersCompatibleRanks($player);
+        return $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
     }
 
     /**

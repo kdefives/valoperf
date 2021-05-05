@@ -25,21 +25,24 @@ class PlayerRepository extends ServiceEntityRepository
     }
 
     /**
-     * Find Players for which the Player $player can play together. If the ranks are
+     * Find Players for which the Player $player can play together. If the ranks and the shard region are
      * compatible to play together in competitive mode.
      *
      * @param Player $player
      * @return array<Player>
      */
-    public function findPlayerRequestersCompatibleRanks(Player $player): array
+    public function findPlayerRequestersCompatibleRanksAndShardRegion(Player $player): array
     {
         $qb = $this->createQueryBuilder('p')
             ->where('p.id <> :id')
             ->andWhere('p.currentRank BETWEEN :minRank AND :maxRank')
             ->andWhere('p.isPlayerRequester = true')
+            ->andWhere('p.activeShardRegion = :activeShardRegion')
             ->setParameter('id', $player->getId())
             ->setParameter('minRank', $player->getCurrentRank() - FinderEngine::MAX_RANKS_GAP_COMPETITIVE)
-            ->setParameter('maxRank', $player->getCurrentRank() + FinderEngine::MAX_RANKS_GAP_COMPETITIVE);
+            ->setParameter('maxRank', $player->getCurrentRank() + FinderEngine::MAX_RANKS_GAP_COMPETITIVE)
+            ->setParameter('activeShardRegion', $player->getActiveShardRegion())
+        ;
 
         $query = $qb->getQuery();
 
