@@ -3,7 +3,10 @@
 
 namespace App\Service;
 
+use App\Entity\GameStatistic;
 use App\Entity\Player;
+use App\Model\PlayerCompatible;
+use App\Repository\GameStatisticRepository;
 use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,6 +16,12 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 class FinderService
 {
+
+    /**
+     * This value is used during the relevance calculation in order to analyze game statistics of
+     * NUMBER_OF_WEEKS_RELEVANCE_CALCULATION previous weeks.
+     */
+    const NUMBER_OF_WEEKS_RELEVANCE_CALCULATION = 4;
 
     private EntityManagerInterface $em;
 
@@ -31,7 +40,7 @@ class FinderService
      * NOTE: This function analyzes players ranks/regions and when players are playing to "build" a relevance.
      *
      * @param Player $player Player that will be used as "input" to found other players.
-     * @return array<Player> Return an array of compatible Players identified
+     * @return array<PlayerCompatible> Return an array of compatible Players identified
      * as "playerRequester". Array could be empty if not compatiblePlayer found.
      */
     public function getBestPlayerRequesterMatching(Player $player): array
@@ -45,7 +54,44 @@ class FinderService
         /** @var PlayerRepository $playerRepository */
         $playerRepository = $this->em->getRepository(Player::class);
 
-        return $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
+        // Get players with ranks and shard region compatibilities
+        $compatiblePlayers = $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
+
+        return $this->getCompatiblePlayersWithRelevanceCalculation($player, $compatiblePlayers);
+    }
+
+    /**
+     * This function is calculating the relevance value for all $compatiblePlayer relating to the $player.
+     *
+     * @param Player $player
+     * @param array<Player> $compatiblePlayers
+     * @return array<PlayerCompatible> Return an array of PlayerCompatible with the calculated relevance value.
+     */
+    private function getCompatiblePlayersWithRelevanceCalculation(
+        Player $player,
+        array $compatiblePlayers): array
+    {
+        /** @var GameStatisticRepository $gameStatisticRepository */
+        $gameStatisticRepository = $this->em->getRepository(GameStatistic::class);
+
+        // Calculate current time in milliseconds
+        $currentTimestampMillis = intval(microtime(true) * 1000);
+
+        // Get current player game stats from last 4 weeks
+        $searchPeriodMillis = FinderService::NUMBER_OF_WEEKS_RELEVANCE_CALCULATION * 7 * 86400000;
+        $fromSearchPeriodMillis = $currentTimestampMillis - $searchPeriodMillis;
+        $playerGameStatistics = $gameStatisticRepository->findByPlayerIdWithGameStartMillisGreaterThan(
+            $player->getId(),
+            strval($fromSearchPeriodMillis)
+        );
+
+        foreach ($compatiblePlayers as $compatiblePlayer)
+        {
+            //@TODO... get gameStats of $compatiblePlayer and loop on it to calculate relavance score
+        }
+
+        //@TODO... return PlayerCompatible with relevance calculated...
+        return array();
     }
 
     /**
@@ -61,7 +107,6 @@ class FinderService
     {
         $recommendedPlayers = $this->getBestPlayerRequesterMatching($player);
 
-        /** @var Player $recommendedPlayer */
         foreach ($recommendedPlayers as $recommendedPlayer)
         {
             // Return true if the player is really recommended for the $player
