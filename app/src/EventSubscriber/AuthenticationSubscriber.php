@@ -8,6 +8,13 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Security\Http\Event\InteractiveLoginEvent;
 use Symfony\Component\Security\Http\SecurityEvents;
 
+/**
+ * Class AuthenticationSubscriber
+ * @package App\EventSubscriber
+ *
+ * This subscriber is used to detect a login (using RSO or Remember me cookie) in order to store the last login
+ * date in User database.
+ */
 class AuthenticationSubscriber implements EventSubscriberInterface
 {
     /**
