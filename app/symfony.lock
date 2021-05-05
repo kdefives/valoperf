@@ -223,9 +223,6 @@
             "config/packages/sensio_framework_extra.yaml"
         ]
     },
-    "spatie/guzzle-rate-limiter-middleware": {
-        "version": "2.0.0"
-    },
     "symfony/apache-pack": {
         "version": "1.0",
         "recipe": {
