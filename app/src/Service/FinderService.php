@@ -35,15 +35,15 @@ class FinderService
     }
 
     /**
-     * This function is the Finder engine in order to find the best mates.
+     * This engine function find Player (player requester) which are compatible (ranks + shard region).
      *
-     * NOTE: This function analyzes players ranks/regions and when players are playing to "build" a relevance.
+     * NOTE: This function analyzes players ranks/regions. Relevance calculation not done inside this function.
      *
      * @param Player $player Player that will be used as "input" to found other players.
-     * @return array<PlayerCompatible> Return an array of compatible Players identified
-     * as "playerRequester". Array could be empty if not compatiblePlayer found.
+     * @return array<Player> Return an array of Players identified
+     * as "playerRequester". Array could be empty if not Player found.
      */
-    public function getBestPlayerRequesterMatching(Player $player): array
+    public function getPlayerRequesterMatchingRankAndShardRegion(Player $player): array
     {
         // No matching can be found because no rank can be compared
         if($player->getCurrentRank() === null)
@@ -55,9 +55,7 @@ class FinderService
         $playerRepository = $this->em->getRepository(Player::class);
 
         // Get players with ranks and shard region compatibilities
-        $compatiblePlayers = $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
-
-        return $this->getCompatiblePlayersWithRelevanceCalculation($player, $compatiblePlayers);
+        return $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
     }
 
     /**
@@ -67,7 +65,7 @@ class FinderService
      * @param array<Player> $compatiblePlayers
      * @return array<PlayerCompatible> Return an array of PlayerCompatible with the calculated relevance value.
      */
-    private function getCompatiblePlayersWithRelevanceCalculation(
+    public function getCompatiblePlayersWithRelevanceCalculation(
         Player $player,
         array $compatiblePlayers): array
     {
@@ -85,9 +83,20 @@ class FinderService
             strval($fromSearchPeriodMillis)
         );
 
+        // Get game stats of all compatiblePlayers from last 4 weeks
+        $compatiblePlayersGameStats = $gameStatisticRepository->findByPlayerIdsWithGameStartMillisGreaterThan(
+            array_column($compatiblePlayers, 'id'),
+            strval($fromSearchPeriodMillis)
+        );
+
+        dd(array_column($compatiblePlayers, 'id'));
+
+        //@TODO: loop all game stats to build PlayerCompatible...
         foreach ($compatiblePlayers as $compatiblePlayer)
         {
-            //@TODO... get gameStats of $compatiblePlayer and loop on it to calculate relavance score
+
+
+
         }
 
         //@TODO... return PlayerCompatible with relevance calculated...
@@ -105,7 +114,7 @@ class FinderService
         Player $player,
         Player $recommendedPlayerToCheck): bool
     {
-        $recommendedPlayers = $this->getBestPlayerRequesterMatching($player);
+        $recommendedPlayers = $this->getPlayerRequesterMatchingRankAndShardRegion($player);
 
         foreach ($recommendedPlayers as $recommendedPlayer)
         {
