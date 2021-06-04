@@ -35,4 +35,4 @@ FROM base as php-fpm
 
 EXPOSE 9000
 
-CMD composer install ; yarn add sass-loader sass --only=dev ; yarn install --force ; yarn encore dev ; wait-for-it database-valoperf:3306 -- php bin/console doctrine:migrations:migrate --no-interaction ;  php-fpm
+CMD composer install ; yarn add sass-loader@^11.0.0 sass --only=dev ; yarn install --force ; yarn encore dev ; wait-for-it database-valoperf:3306 -- php bin/console doctrine:migrations:migrate --no-interaction ;  php-fpm
