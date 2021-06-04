@@ -38,7 +38,7 @@ class GameStatistic
     private int $deathCounter;
 
     /**
-     * @ORM\Column(type="smallint")
+     * @ORM\Column(type="integer")
      */
     private int $score;
 
