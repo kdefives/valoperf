@@ -45,10 +45,7 @@ class PlayerController extends AbstractController
             $em->persist($loggedPlayer);
             $em->flush();
 
-            $this->addFlash('success',
-                $translator->trans('flash.message.settings_updated.success'));
-
-            return $this->redirectToRoute('settings.display');
+            $this->addFlash('success', $translator->trans('flash.message.settings_updated.success'));
         }
 
         //Display form

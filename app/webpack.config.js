@@ -46,7 +46,7 @@ Encore
     .addEntry('copy_clipboard', './assets/copy_clipboard.js')
     .addEntry('social', './assets/social.js')
     .addEntry('submit_enabled', './assets/submit_enabled.js')
-
+    .addEntry('datepicker_stats_form', './assets/datepicker_stats_form.js')
 
     // enables the Symfony UX Stimulus bridge (used in assets/bootstrap.js)
     .enableStimulusBridge('./assets/controllers.json')

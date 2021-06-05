@@ -76,7 +76,7 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     }
 
     #panel-stats-display {
-        background-position: right -120px top -334px;
+        background-position: right -120px top -381px;
         min-height: 240px;
     }
 }
@@ -338,4 +338,10 @@ h2, h4, .navbar-dark .navbar-nav .show > .nav-link, .navbar-dark .navbar-nav .ac
     color: #fff;
     background-color: #FF5700;
     border-color: rgba(0,0,0,0.2);
+}
+
+.btn-date {
+    width: 84px;
+    font-size: 12px;
+    border-color: #000000;
 }

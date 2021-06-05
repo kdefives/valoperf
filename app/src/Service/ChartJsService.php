@@ -33,20 +33,19 @@ class ChartJsService
 
     /**
      * @param Collection<int, AggregatedGameStatistic> $aggregatedGameStatistics Collection with AggregatedGameStatistic
-     * as a value and the grouped by week (ie. 202103) for the related AggregatedGameStatistic value.
-     *
-     * @return Chart Return the chart related to the aggregated game statistics.
+     * as a value and the grouped by week (ie. 202103) or day (ie. 2021-03-01) for the related AggregatedGameStatistic value.
+     * @return Chart Return the chart related to the aggregated game statistics per weeks.
      */
-    public function buildGlobalStatsChart(Collection $aggregatedGameStatistics): Chart
+    public function buildGlobalStatsChartPerWeek(Collection $aggregatedGameStatistics): Chart
     {
         // Build labels
         $labels = [];
-        foreach ($aggregatedGameStatistics->getKeys() as $key)
-        {
+
+        foreach ($aggregatedGameStatistics -> getKeys() as $key) {
             $year = substr(strval($key), 0, 4);
             $weekNumber = substr(strval($key), 4);
-            $labels[]= $year. ' - '.
-                $this->translator->trans('stats.chart.global_stats.label.week').' '.$weekNumber;
+            $labels[] = $year . ' - ' .
+                $this -> translator -> trans('stats.chart.global_stats.label.week') . ' ' . $weekNumber;
         }
 
         // Builds datasets values

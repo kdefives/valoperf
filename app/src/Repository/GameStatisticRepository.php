@@ -4,8 +4,8 @@ namespace App\Repository;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
-use App\Form\Model\ShowStatisticsForm;
 use App\Model\AggregatedGameStatistic;
+use DateTime;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -22,8 +22,8 @@ use Doctrine\Persistence\ManagerRegistry;
 class GameStatisticRepository extends ServiceEntityRepository
 {
 
-    const YEAR_WEEK_ALIAS = 'yearWeek'; // Alias use in database SQL requests
-
+    // Alias use in database SQL requests
+    const YEAR_WEEK_ALIAS = 'yearWeek';
 
     /**
      * GameStatisticRepository constructor.
@@ -37,15 +37,17 @@ class GameStatisticRepository extends ServiceEntityRepository
     /**
      * @param Player $player Player used to get stats
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
-     * @param int $searchPeriod Only stats of this period will be returned
+     * @param DateTime $searchStartAt Only stats after this date will be returned
+     * @param DateTime $searchEndAt Only stats before this date will be returned
      * @param string|null $groupByField Optionnal field to groupBy using $groupByField field.
      * @param bool $groupByPerWeek
      * @return array<array> Return aggregated statistics of $player
      */
-    private function findAggregatedStats(
+    private function findAggregatedStatsByWeek(
         Player $player,
         string $queueId,
-        int $searchPeriod,
+        DateTime $searchStartAt,
+        DateTime $searchEndAt,
         string $groupByField = null,
         bool $groupByPerWeek = false): array
     {
@@ -68,17 +70,14 @@ class GameStatisticRepository extends ServiceEntityRepository
             ->setParameter('player_id', $playerId)
             ->setParameter('queue_id', $queueId);
 
-        // Search Period
-        if($searchPeriod != ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all'])
-        {
-            // Calculate search Period in milliseconds
-            $currentTimestampMillis = intval(microtime(true) * 1000);
-            $searchPeriodMillis = $searchPeriod * 86400000;
-            $fromSearchPeriodMillis = $currentTimestampMillis - $searchPeriodMillis;
+        // Convert date to timestamp in millisecond
+        $searchStartAtMillis = $searchStartAt->getTimestamp() * 1000;
+        $searchEndAtMillis = ($searchEndAt->getTimestamp()+86400) * 1000;
 
-            $qb->andWhere('gs.gameStartMillis >= :game_start_millis');
-            $qb->setParameter('game_start_millis', $fromSearchPeriodMillis);
-        }
+        $qb->andWhere('gs.gameStartMillis >= :search_start_at');
+        $qb->andWhere('gs.gameStartMillis < :search_end_at');
+        $qb->setParameter('search_start_at', $searchStartAtMillis);
+        $qb->setParameter('search_end_at', $searchEndAtMillis);
 
         // GroupBy - Specific field
         if(!is_null($groupByField))
@@ -96,10 +95,9 @@ class GameStatisticRepository extends ServiceEntityRepository
         }
 
         // OrderBy perWeek if stats perWeek requested
-        if($groupByPerWeek)
-        {
-            $qb->orderBy(GameStatisticRepository::YEAR_WEEK_ALIAS, 'ASC');
-        }else {
+        if($groupByPerWeek) {
+            $qb -> orderBy(GameStatisticRepository::YEAR_WEEK_ALIAS, 'ASC');
+        } else {
             $qb->orderBy('matchCount', 'DESC');
         }
 
@@ -111,15 +109,18 @@ class GameStatisticRepository extends ServiceEntityRepository
     /**
      * @param Player $player
      * @param string $queueId Only stats of given queueId will be returned (ie. competitive, unrated...)
-     * @param int $searchPeriod Only stats of given period will be returned
+     * @param DateTime $searchStartAt Only stats after this date will be returned
+     * @param DateTime $searchEndAt Only stats before this date will be returned
      * @return AggregatedGameStatistic|null
      * Return $player global statistics. Null returned if not data found.
      */
-    public function findGlobalStats(Player $player,
-                                    string $queueId,
-                                    int $searchPeriod): ?AggregatedGameStatistic
+    public function findGlobalStatsByWeek(Player $player,
+                                            string $queueId,
+                                            DateTime $searchStartAt,
+                                            DateTime $searchEndAt): ?AggregatedGameStatistic
     {
-        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod);
+
+        $arrayResult = $this->findAggregatedStatsByWeek($player, $queueId, $searchStartAt, $searchEndAt);
 
         // Return null if no data found
         if($arrayResult[0]['matchCount'] == 0)
@@ -145,17 +146,19 @@ class GameStatisticRepository extends ServiceEntityRepository
      * @param Player $player Player used to get stats
      * @param string $groupByField Field to groupBy statistics using $groupByField field.
      * @param string $queueId Only stats of given queueId will be return (ie. competitive, unrated...)
-     * @param int $searchPeriod Only stats of given period will be returned
+     * @param DateTime $searchStartAt Only stats after this date will be returned
+     * @param DateTime $searchEndAt Only stats before this date will be returned
      * @return Collection<string, AggregatedGameStatistic> Each key of collection
      * returned are $groupByField.
      */
-    public function findAggregatedStatsGroupBy(
-        Player $player,
-        string $groupByField,
-        string $queueId,
-        int $searchPeriod): Collection
+    public function findAggregatedStatsByWeekGroupBy(Player $player,
+                                                     string $groupByField,
+                                                     string $queueId,
+                                                     DateTime $searchStartAt,
+                                                     DateTime $searchEndAt): Collection
     {
-        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod, $groupByField);
+
+        $arrayResult = $this -> findAggregatedStatsByWeek($player, $queueId, $searchStartAt, $searchEndAt, $groupByField);
 
         $collection = new ArrayCollection();
 
@@ -173,15 +176,17 @@ class GameStatisticRepository extends ServiceEntityRepository
     /**
      * @param Player $player
      * @param string $queueId
-     * @param int $searchPeriod
+     * @param DateTime $searchStartAt Only stats after this date will be returned
+     * @param DateTime $searchEndAt Only stats before this date will be returned
      * @return Collection<int, AggregatedGameStatistic> Return a collection of AggregatedGameStatistic per week number.
      * The week number will be use as key inside collection (ie. 202104).
      */
     public function findGlobalStatsPerWeek(Player $player,
                                            string $queueId,
-                                           int $searchPeriod): Collection
+                                           DateTime $searchStartAt,
+                                           DateTime $searchEndAt): Collection
     {
-        $arrayResult = $this->findAggregatedStats($player, $queueId, $searchPeriod, null, true);
+        $arrayResult = $this->findAggregatedStatsByWeek($player, $queueId, $searchStartAt, $searchEndAt, null, true);
 
         $collection = new ArrayCollection();
 
@@ -218,32 +223,4 @@ class GameStatisticRepository extends ServiceEntityRepository
         return $aggregatedGameStat;
     }
 
-    // /**
-    //  * @return GameStatistic[] Returns an array of GameStatistic objects
-    //  */
-    /*
-    public function findByExampleField($value)
-    {
-        return $this->createQueryBuilder('g')
-            ->andWhere('g.exampleField = :val')
-            ->setParameter('val', $value)
-            ->orderBy('g.id', 'ASC')
-            ->setMaxResults(10)
-            ->getQuery()
-            ->getResult()
-        ;
-    }
-    */
-
-    /*
-    public function findOneBySomeField($value): ?GameStatistic
-    {
-        return $this->createQueryBuilder('g')
-            ->andWhere('g.exampleField = :val')
-            ->setParameter('val', $value)
-            ->getQuery()
-            ->getOneOrNullResult()
-        ;
-    }
-    */
 }

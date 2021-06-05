@@ -9,7 +9,55 @@
             <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
                 <h1 class="h2">{{ 'stats.title'|trans }}</h1>
             </div>
-            {{ form(form) }}
+
+            {# Display error message #}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-warning" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+
+            {{ form_start(form) }}
+
+            {# Display form-period if the user chooses by date #}
+            <div class="form-date">
+                <div class="row row-cols-sm-4">
+                    <div class="col-sm">
+                        {{ form_row(form.searchStartAt, {'id': 'startDateId'}) }}
+                    </div>
+                    <div class="col-sm">
+                        {{ form_row(form.searchEndAt, {'id': 'endDateId'}) }}
+                    </div>
+                </div>
+            </div>
+            <div class="form-button-date d-flex">
+                <div class="row row-cols-sm">
+                    <div class="col-sm">
+                        <div id="btn-oneWeekId">
+                            {{ form_row(form.button_1week, {'id': 'oneWeekId'}) }}
+                        </div>
+                    </div>
+                    <div class="col-sm">
+                        <div id="btn-oneMonthId">
+                            {{ form_row(form.button_1month, {'id': 'oneMonthId'}) }}
+                        </div>
+                    </div>
+                    <div class="col-sm">
+                        <div id="btn-threeMonthId">
+                            {{ form_row(form.button_3month, {'id': 'threeMonthId'}) }}
+                        </div>
+                    </div>
+                    <div class="col-sm">
+                        <div id="btn-allId">
+                            {{ form_row(form.button_all, {'id': 'allId'}) }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {{ form_row(form.queueId) }}
+            {{ form_row(form.save) }}
+
+            {{ form_end(form) }}
         </div>
     </div>
 
@@ -107,4 +155,9 @@
             {% endif %}
         </div>
     </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {{ encore_entry_script_tags('datepicker_stats_form') }}
 {% endblock %}

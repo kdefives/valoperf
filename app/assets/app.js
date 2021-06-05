@@ -24,6 +24,12 @@ const $ = require('jquery');
 // the bootstrap module doesn't export/return anything
 require('bootstrap');
 
+// Import to use datepicker
+require('bootstrap-datepicker');
+
+// css datepicker
+require('bootstrap-datepicker/dist/css/bootstrap-datepicker3.css');
+
 // or you can include specific pieces
 // require('bootstrap/js/dist/tooltip');
 // require('bootstrap/js/dist/popover');

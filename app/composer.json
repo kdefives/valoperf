@@ -10,7 +10,7 @@
         "caseyamcl/guzzle_retry_middleware": "^2.6",
         "composer/package-versions-deprecated": "^1.10",
         "connectholland/cookie-consent-bundle": "^0.9.6",
-        "doctrine/annotations": "^1.10",
+        "doctrine/annotations": "^1.12",
         "doctrine/doctrine-bundle": "^2.1",
         "doctrine/doctrine-migrations-bundle": "^3.0",
         "doctrine/orm": "^2.7",
