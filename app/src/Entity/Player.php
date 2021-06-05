@@ -159,6 +159,20 @@ class Player implements UserInterface
         $this->contactedPlayerRequesters = new ArrayCollection();
     }
 
+    /**
+     * @param string $prop
+     * @return mixed
+     */
+    public function __get(string $prop)
+    {
+        return $this->$prop;
+    }
+
+    public function __isset(string $prop) : bool
+    {
+        return isset($this->$prop);
+    }
+
     public function getId(): int
     {
         return $this->id;

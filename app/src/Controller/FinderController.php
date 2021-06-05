@@ -107,7 +107,12 @@ class FinderController extends AbstractController
             $loggedPlayer = $this->getUser();
 
             // Get compatible players using Finder engine recommendation
-            $compatiblePlayers = $finderService->getBestPlayerRequesterMatching($loggedPlayer);
+            $compatiblePlayers = $finderService->getPlayerRequesterMatchingRankAndShardRegion($loggedPlayer);
+
+            // Relevance calculation for compatible players
+            $compatiblePlayersWithRelevance = $finderService->getCompatiblePlayersWithRelevanceCalculation(
+                $loggedPlayer, $compatiblePlayers);
+            // @TODO: Display below $compatiblePlayersWithRelevance instead of $compatiblePlayers
 
             // Use pagination to filter compatible players displayed based on page number
             $compatiblePlayersPaginated = $paginator->paginate(

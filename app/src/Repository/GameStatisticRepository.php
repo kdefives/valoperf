@@ -218,6 +218,48 @@ class GameStatisticRepository extends ServiceEntityRepository
         return $aggregatedGameStat;
     }
 
+    /**
+     * Select GameStatistics for which playerId equals $playerId and gameStartMillis is greater than
+     * $gameStartMillis.
+     *
+     * @param int $playerId
+     * @param string $gameStartMillis
+     * @return array<GameStatistic> Return an array of GameStatistics.
+     */
+    public function findByPlayerIdWithGameStartMillisGreaterThan(int $playerId, string $gameStartMillis): array
+    {
+        $qb = $this->createQueryBuilder('gs')
+            ->where('gs.player = :player_id')
+            ->andWhere('gs.gameStartMillis >= :game_start_millis')
+            ->setParameter('player_id', $playerId)
+            ->setParameter('game_start_millis', $gameStartMillis);
+
+        $query = $qb->getQuery();
+
+        return $query->execute();
+    }
+
+    /**
+     * Select GameStatistics for which are playerId value is inside $playerIds list and gameStartMillis is greater than
+     * $gameStartMillis.
+     *
+     * @param array<int> $playerIds
+     * @param string $gameStartMillis
+     * @return array<GameStatistic> Return an array of GameStatistics.
+     */
+    public function findByPlayerIdsWithGameStartMillisGreaterThan(array $playerIds, string $gameStartMillis): array
+    {
+        $qb = $this->createQueryBuilder('gs')
+            ->where('gs.player IN (:player_ids)')
+            ->andWhere('gs.gameStartMillis >= :game_start_millis')
+            ->setParameter('player_ids', $playerIds)
+            ->setParameter('game_start_millis', $gameStartMillis);
+
+        $query = $qb->getQuery();
+
+        return $query->execute();
+    }
+
     // /**
     //  * @return GameStatistic[] Returns an array of GameStatistic objects
     //  */

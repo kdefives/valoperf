@@ -3,7 +3,10 @@
 
 namespace App\Service;
 
+use App\Entity\GameStatistic;
 use App\Entity\Player;
+use App\Model\PlayerCompatible;
+use App\Repository\GameStatisticRepository;
 use App\Repository\PlayerRepository;
 use Doctrine\ORM\EntityManagerInterface;
 
@@ -13,6 +16,12 @@ use Doctrine\ORM\EntityManagerInterface;
  */
 class FinderService
 {
+
+    /**
+     * This value is used during the relevance calculation in order to analyze game statistics of
+     * NUMBER_OF_WEEKS_RELEVANCE_CALCULATION previous weeks.
+     */
+    const NUMBER_OF_WEEKS_RELEVANCE_CALCULATION = 4;
 
     private EntityManagerInterface $em;
 
@@ -26,15 +35,15 @@ class FinderService
     }
 
     /**
-     * This function is the Finder engine in order to find the best mates.
+     * This engine function find Player (player requester) which are compatible (ranks + shard region).
      *
-     * NOTE: For the moment this function analyze only players ranks.
+     * NOTE: This function analyzes players ranks/regions. Relevance calculation not done inside this function.
      *
      * @param Player $player Player that will be used as "input" to found other players.
-     * @return array<Player> Return an array of compatible Players identified
-     * as "playerRequester". Array could be empty if not compatiblePlayer found.
+     * @return array<Player> Return an array of Players identified
+     * as "playerRequester". Array could be empty if not Player found.
      */
-    public function getBestPlayerRequesterMatching(Player $player): array
+    public function getPlayerRequesterMatchingRankAndShardRegion(Player $player): array
     {
         // No matching can be found because no rank can be compared
         if($player->getCurrentRank() === null)
@@ -45,7 +54,53 @@ class FinderService
         /** @var PlayerRepository $playerRepository */
         $playerRepository = $this->em->getRepository(Player::class);
 
-        return $playerRepository->findPlayerRequestersCompatibleRanks($player);
+        // Get players with ranks and shard region compatibilities
+        return $playerRepository->findPlayerRequestersCompatibleRanksAndShardRegion($player);
+    }
+
+    /**
+     * This function is calculating the relevance value for all $compatiblePlayer relating to the $player.
+     *
+     * @param Player $player
+     * @param array<Player> $compatiblePlayers
+     * @return array<PlayerCompatible> Return an array of PlayerCompatible with the calculated relevance value.
+     */
+    public function getCompatiblePlayersWithRelevanceCalculation(
+        Player $player,
+        array $compatiblePlayers): array
+    {
+        /** @var GameStatisticRepository $gameStatisticRepository */
+        $gameStatisticRepository = $this->em->getRepository(GameStatistic::class);
+
+        // Calculate current time in milliseconds
+        $currentTimestampMillis = intval(microtime(true) * 1000);
+
+        // Get current player game stats from last 4 weeks
+        $searchPeriodMillis = FinderService::NUMBER_OF_WEEKS_RELEVANCE_CALCULATION * 7 * 86400000;
+        $fromSearchPeriodMillis = $currentTimestampMillis - $searchPeriodMillis;
+        $playerGameStatistics = $gameStatisticRepository->findByPlayerIdWithGameStartMillisGreaterThan(
+            $player->getId(),
+            strval($fromSearchPeriodMillis)
+        );
+
+        // Get game stats of all compatiblePlayers from last 4 weeks
+        $compatiblePlayersGameStats = $gameStatisticRepository->findByPlayerIdsWithGameStartMillisGreaterThan(
+            array_column($compatiblePlayers, 'id'),
+            strval($fromSearchPeriodMillis)
+        );
+
+        dd(array_column($compatiblePlayers, 'id'));
+
+        //@TODO: loop all game stats to build PlayerCompatible...
+        foreach ($compatiblePlayers as $compatiblePlayer)
+        {
+
+
+
+        }
+
+        //@TODO... return PlayerCompatible with relevance calculated...
+        return array();
     }
 
     /**
@@ -59,9 +114,8 @@ class FinderService
         Player $player,
         Player $recommendedPlayerToCheck): bool
     {
-        $recommendedPlayers = $this->getBestPlayerRequesterMatching($player);
+        $recommendedPlayers = $this->getPlayerRequesterMatchingRankAndShardRegion($player);
 
-        /** @var Player $recommendedPlayer */
         foreach ($recommendedPlayers as $recommendedPlayer)
         {
             // Return true if the player is really recommended for the $player
