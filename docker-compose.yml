@@ -4,14 +4,14 @@ services:
   database-valoperf:
     #build:
       #context: ./database
-    image: mysql:8.0.25
+    image: mariadb:10.3.29
     environment:
       - MYSQL_ROOT_PASSWORD=${DATABASE_ROOT_PASSWORD}
       - MYSQL_DATABASE=${DATABASE_NAME}
       - MYSQL_USER=${DATABASE_USER}
       - MYSQL_PASSWORD=${DATABASE_PASSWORD}
     ports:
-      - "60901:3306"
+      - "60989:3306"
     networks:
       - decathlon
       - adminer_database

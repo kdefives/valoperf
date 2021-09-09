@@ -1,3 +1,3 @@
-FROM mysql:8.0.25
+FROM mariadb:10.3.29
 
 #EXPOSE 3306
