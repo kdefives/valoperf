@@ -193,8 +193,10 @@ class FinderController extends AbstractController
             ContactPlayerType::class
         );
 
+        /** @var array<string,string> $selectedForm */
+        $selectedForm = $request->request->get($customFormName);
         // Use submit instead of handleRequest due to custom name form
-        $form->submit($request->request->get($customFormName));
+        $form->submit($selectedForm);
 
         if ($form->isSubmitted() && $form->isValid())
         {
