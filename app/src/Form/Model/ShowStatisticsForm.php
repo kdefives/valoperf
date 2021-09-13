@@ -3,25 +3,18 @@
 
 namespace App\Form\Model;
 
+use DateTime;
+
 /**
  * Class ShowStatisticsForm
  * @package App\Model
  */
 class ShowStatisticsForm
 {
-    /**
-     * Representation (in number of day) of search time to search statistics
-     */
-    const SEARCH_PERIOD = array(
-        'stats.form.period.all' => 999999999, //day
-        'stats.form.period.1_week' => 7, //day
-        'stats.form.period.1_month' => 30, //day
-        'stats.form.period.3_months' => 90, //day
-        'stats.form.period.6_months' => 180 //day
-    );
 
     const QUEUE_ID = array(
         'stats.form.mode.competitive' => 'competitive', // ranked
+        'stats.form.mode.custom' => 'custom', // Custom
         'stats.form.mode.unranked' => 'unrated' // Unranked
     );
 
@@ -31,6 +24,17 @@ class ShowStatisticsForm
      * Timeline used to search statistics in the past (ie. last 1 weeks, last 1 one month...)
      */
     private $searchPeriod;
+
+
+    /**
+     * @var DateTime
+     */
+    private $searchStartAt;
+
+    /**
+     * @var DateTime
+     */
+    private $searchEndAt;
 
     /**
      * @var string
@@ -45,12 +49,46 @@ class ShowStatisticsForm
         return $this->searchPeriod;
     }
 
+
     /**
      * @param int $searchPeriod
      */
+
     public function setSearchPeriod(int $searchPeriod): void
     {
         $this->searchPeriod = $searchPeriod;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getSearchStartAt(): ?DateTime
+    {
+        return $this->searchStartAt;
+    }
+
+    /**
+     * @param DateTime $searchStartAt
+     */
+    public function setSearchStartAt(DateTime $searchStartAt): void
+    {
+        $this->searchStartAt = $searchStartAt;
+    }
+
+    /**
+     * @return DateTime
+     */
+    public function getSearchEndAt(): ?DateTime
+    {
+        return $this->searchEndAt;
+    }
+
+    /**
+     * @param DateTime $searchEndAt
+     */
+    public function setSearchEndAt(DateTime $searchEndAt): void
+    {
+        $this->searchEndAt = $searchEndAt;
     }
 
     /**

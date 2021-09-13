@@ -20,6 +20,10 @@ flash:
       success: Vos paramètres ont été mis à jour.
     statistics_not_public:
       error: Désolé, les statistiques de ce joueur ne sont pas publiques.
+    date_not_specified:
+      error: Les dates doivent être renseignées.
+    invalid_dates:
+      error: La date de début doit être antérieure à la date de fin.
 
 mail:
   contact_player_requester:
@@ -69,17 +73,31 @@ stats:
     Aucune statistique trouvée. Cela peut arriver si vous n'avez pas jouer depuis longtemps.
     Vos statistiques seront à nouveau disponibles après vos prochaines parties.
   form:
+    search_type: Type de recherche
     search_period: Période de recherche
     queue_id: Mode de jeu
+    type:
+      by_period: Par période
+      by_date: Par date
     period:
       all: Depuis le début du jeu
       1_week: Depuis 1 semaine
       1_month: Depuis 1 mois
       3_months: Depuis 3 mois
       6_months: Depuis 6 mois
+    date:
+      start_date: Date de début
+      end_date: Date de fin
+      placeholder : jj/mm/aaaa
+    button:
+      1_week: 1 semaine
+      1_month: 1 mois
+      3_months: 3 mois
+      all: Tous
     mode:
       competitive: Compétition
-      unranked: Non classé
+      custom: Personnalisée
+      unranked: Non classée
     show_stats:
       button: Afficher les stats »
   title: Statistiques

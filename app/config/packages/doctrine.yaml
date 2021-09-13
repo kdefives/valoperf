@@ -27,3 +27,4 @@ doctrine:
                 YEARWEEK: DoctrineExtensions\Query\Mysql\YearWeek
                 FROM_UNIXTIME: DoctrineExtensions\Query\Mysql\FromUnixtime
                 DIV: DoctrineExtensions\Query\Mysql\Div
+                DATE: DoctrineExtensions\Query\Mysql\Date

@@ -20,6 +20,10 @@ flash:
       success: Your settings have been updated.
     statistics_not_public:
       error: Sorry, this player do not share his statistics publicly.
+    date_not_specified:
+      error: The dates must be filled in.
+    invalid_dates:
+      error: Start date must be earlier than end date.
 
 mail:
   contact_player_requester:
@@ -69,17 +73,31 @@ stats:
     No statistic found. This can happen if you did not played since long time
     ago. Your statistics will be refreshed after your next games.
   form:
+    search_type: Search type
     search_period: Search period
     queue_id: Mode
+    type:
+      by_period: By period
+      by_date: By date
     period:
       all: Since the beginning of the game
       1_week: Since 1 week
       1_month: Since 1 month
       3_months: Since 3 months
       6_months: Since 6 months
+    date:
+      start_date: Start date
+      end_date: End date
+      placeholder : dd/mm/yyyy
+    button:
+      1_week: 1 week
+      1_month: 1 month
+      3_months: 3 months
+      all: All
     mode:
       competitive: Competitive
-      unranked: Unranked
+      custom: Custom
+      unranked: Unrated
     show_stats:
       button: Show stats »
   title: Statistics

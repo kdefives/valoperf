@@ -12,6 +12,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Contracts\Translation\TranslatorInterface;
 
 
 /**
@@ -36,7 +37,8 @@ class StatsController extends AbstractController
      * @return Response
      */
     public function display(Request $request,
-                            ChartJsService $chartJsService) : Response
+                            ChartJsService $chartJsService,
+                            TranslatorInterface $translator) : Response
     {
         $stats = new ShowStatisticsForm();
 
@@ -47,6 +49,7 @@ class StatsController extends AbstractController
         //Form submitted, let's go display stats
         if ($form->isSubmitted() && $form->isValid())
         {
+
             // Fill job from data form
             $stats = $form->getData();
 
@@ -58,25 +61,52 @@ class StatsController extends AbstractController
             $gameStatisticRepository = $this->getDoctrine()
                 ->getRepository(GameStatistic::class);
 
+            // Display form with error if one of this date is null
+            if($stats->getSearchStartAt() == null || $stats->getSearchEndAt() == null )
+            {
+                $this->addFlash('error',
+                    $translator->trans('flash.message.date_not_specified.error'));
+
+                return $this->render('statistics/display.html.twig', [
+                        'form' => $form->createView()
+                        ]);
+            }
+            // Display form with error if start date greater than end date
+            elseif($stats->getSearchStartAt() > $stats->getSearchEndAt())
+            {
+                $this->addFlash('error',
+                    $translator->trans('flash.message.invalid_dates.error'));
+
+                return $this->render('statistics/display.html.twig', [
+                    'form' => $form->createView()
+                    ]);
+            }
+
             // Get playerStats grouped by agents for the selected queue ID
-            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy(
+            $playerStatsByAgent = $gameStatisticRepository -> findAggregatedStatsByWeekGroupBy(
                 $player,
                 'playedAgent',
-                $stats->getQueueId(),
-                $stats->getSearchPeriod());
+                $stats -> getQueueId(),
+                $stats -> getSearchStartAt(),
+                $stats -> getSearchEndAt()
+            );
 
-            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats(
+            $playerStatsGlobal = $gameStatisticRepository -> findGlobalStatsByWeek(
                 $player,
-                $stats->getQueueId(),
-                $stats->getSearchPeriod());
+                $stats -> getQueueId(),
+                $stats -> getSearchStartAt(),
+                $stats -> getSearchEndAt()
+            );
 
             // Build the chart with global stats
-            $playerStatsGlobalPerWeek = $gameStatisticRepository->findGlobalStatsPerWeek(
+            $playerStatsGlobalPerWeek = $gameStatisticRepository -> findGlobalStatsPerWeek(
                 $player,
-                $stats->getQueueId(),
-                $stats->getSearchPeriod()
+                $stats -> getQueueId(),
+                $stats -> getSearchStartAt(),
+                $stats -> getSearchEndAt()
             );
-            $chart = $chartJsService->buildGlobalStatsChart($playerStatsGlobalPerWeek);
+
+            $chart = $chartJsService -> buildGlobalStatsChartPerWeek($playerStatsGlobalPerWeek);
 
             // Display form
             return $this->render('statistics/display.html.twig', [

@@ -4,10 +4,10 @@ namespace App\Controller;
 
 use App\Entity\GameStatistic;
 use App\Entity\Player;
-use App\Form\Model\ShowStatisticsForm;
 use App\Repository\GameStatisticRepository;
 use App\Repository\PlayerRepository;
 use App\Service\ChartJsService;
+use DateTime;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -56,25 +56,32 @@ class PublicStatsController extends AbstractController
             $gameStatisticRepository = $this->getDoctrine()
                 -> getRepository(GameStatistic::class);
 
+            $startDate = new DateTime('2020-01-01');
+            $endDate = new DateTime('now');
+
             // Get Competitive playerStats grouped by agents since the start of the game
-            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsGroupBy(
+            $playerStatsByAgent = $gameStatisticRepository->findAggregatedStatsByWeekGroupBy(
                 $player,
                 'playedAgent',
                 'Competitive',
-                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
+                $startDate,
+                $endDate
+            );
 
-            $playerStatsGlobal = $gameStatisticRepository->findGlobalStats(
+            $playerStatsGlobal = $gameStatisticRepository->findGlobalStatsByWeek(
                 $player,
                 'Competitive',
-                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
+                $startDate,
+                $endDate);
 
             // Build the chart with global stats
             $playerStatsGlobalPerWeek = $gameStatisticRepository->findGlobalStatsPerWeek(
                 $player,
                 'Competitive',
-                ShowStatisticsForm::SEARCH_PERIOD['stats.form.period.all']);
+                $startDate,
+                $endDate);
 
-            $chart = $chartJsService->buildGlobalStatsChart($playerStatsGlobalPerWeek);
+            $chart = $chartJsService->buildGlobalStatsChartPerWeek($playerStatsGlobalPerWeek);
         }
 
         //Display form
