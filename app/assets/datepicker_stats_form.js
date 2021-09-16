@@ -116,7 +116,7 @@ $( document ).ready( function() {
         oneWeekIdButton.css("border-color", C_BLACK);
     });
 
-    $('#startDateId, #endDateId').datepicker().on('changeDate', function () {
+    $('#startDateId, #endDateId').change(function () {
         allIdButton.css("border-color", C_BLACK);
         threeMonthIdButton.css("border-color", C_BLACK);
         oneMonthIdButton.css("border-color", C_BLACK);
