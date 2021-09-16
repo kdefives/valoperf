@@ -27,6 +27,6 @@
         "bootstrap-social": "^5.1.1",
         "clipboard": "^2.0.8",
         "node-sass": "^5.0.0",
-        "sass": "^1.39.2"
+        "sass": "^1.41.0"
     }
 }
