@@ -284,16 +284,16 @@ privacy_policy:
   content:
     intellectual_property: Valoperf.com is the intellectual property of Kevin D.
     hosted_by: >
-      Valoperf.com is hosted by <a target="_blank" href="https://netheberg.fr">NetHeberg association</a>
+      Valoperf.com is hosted by <a target="_blank" href="https://dedigo.fr">DediGo Sàrl</a>
     netheberg:
       address: >
-        <u>NetHeberg association headquarters:</u>
+        <u>DediGo Sàrl headquarters:</u>
         <br>
-        4 rue de chantilly
+        Dedigo Sàrl, Rue Centrale 29, 1983
         <br>
-        75009 Paris (France)
+        Evolène, Suisse
         <br>
-        Mail contact: <a href="mailto:contact@netheberg.fr">contact@netheberg.fr</a>
+        Mail contact: <a href="mailto:contact@dedigo.fr">contact@dedigo.fr</a>
     riot:
       legal_mentions: >
         Valoperf.com isn't endorsed by Riot Games and doesn't reflect the views or
@@ -316,10 +316,8 @@ home:
     partners:
       title: Partners
       description: >
-        Thanks to NetHeberg for hosting this website. NetHeberg is a French association
-        offering professional quality services free of charge to help projects with limited
-        resources by taking charge of their hosting on the web, while trying to remain
-        eco-responsible.
+        Thanks to DediGo for hosting this website. DediGo is a company which provides cloud hosting solutions as great
+        low-cost rates VPS. Moreover, they provides web solutions, game servers and dedicated servers.
       view_more:
         button: View more »
     find_mate:
