@@ -11,6 +11,6 @@ COPY docker/nginx/nginx.conf /etc/nginx/
 COPY docker/nginx/sites/ /etc/nginx/sites-available
 COPY docker/nginx/conf.d/ /etc/nginx/conf.d
 
-EXPOSE 80
+EXPOSE 8081
 
 CMD ["nginx"]

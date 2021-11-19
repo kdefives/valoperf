@@ -4,7 +4,7 @@ services:
   database-valoperf:
     #build:
       #context: ./database
-    image: mariadb:10.3.29
+    image: mysql:8.0.27
     environment:
       - MYSQL_ROOT_PASSWORD=${DATABASE_ROOT_PASSWORD}
       - MYSQL_DATABASE=${DATABASE_NAME}
@@ -45,7 +45,7 @@ services:
     depends_on:
       - php-fpm-valoperf
     ports:
-      - "80:80"
+      - "8081:8081"
     networks:
       - decathlon
       - adminer_database

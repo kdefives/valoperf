@@ -10,7 +10,7 @@
         "jquery": "^3.5.1",
         "popper.js": "^1.16.1",
         "regenerator-runtime": "^0.13.2",
-        "sass-loader": "^12.1.0",
+        "sass-loader": "^11.0.0",
         "stimulus": "^2.0.0",
         "webpack-notifier": "^1.6.0"
     },
@@ -27,6 +27,6 @@
         "bootstrap-social": "^5.1.1",
         "clipboard": "^2.0.8",
         "node-sass": "^5.0.0",
-        "sass": "^1.41.0"
+        "sass": "^1.43.4"
     }
 }

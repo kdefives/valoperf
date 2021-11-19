@@ -36,3 +36,7 @@ Let's try to connect on php-fpm-valoperf container and execute the command below
 vendor/bin/phpstan analyse
 ```
 - You can increase the value 0 (available values are 0 to 8) to be more precise in the detection.
+
+## How to access application
+- localhost:8080 using adminer to manage database
+- local.valoperf.com:8081 to access and test application
