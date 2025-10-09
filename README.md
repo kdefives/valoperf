@@ -1,5 +1,13 @@
 # valoperf
 
+## Quick brief
+
+Valoperf was a website to analyze Valorant player stats. Since now, the website is not offline because i was alone to manage it and i do not have time anymore to work on it. Consequently, i decide to publish the code publicly to let anyone to reuse it 
+if anybody want to revive the website. Feel free, the code is under MIT.
+What was Valoperf:
+- https://x.com/valoperf
+- https://www.gamechampions.com/fr/blog/valorant-tracker-sites/
+
 ## How to setup your dev environment
 
 ### Prerequisites
