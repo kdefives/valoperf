@@ -15,12 +15,3 @@ framework:
     #fragments: true
     php_errors:
         log: true
-
-    #http_client:
-    #    scoped_clients:
-            # only requests matching scope will use these options
-    #        github:
-    #            base_uri: 'http://api-global.preprod.decathlon.net/one_catalog/v1/'
-    #            headers:
-    #                #Accept: 'application/vnd.github.v3+json'
-    #                x-api-key: '%env(resolve:OC_API_KEY)%'
