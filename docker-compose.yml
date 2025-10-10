@@ -13,7 +13,7 @@ services:
     ports:
       - "60989:3306"
     networks:
-      - decathlon
+      - valoperf_network
       - adminer_database
 
   php-fpm-valoperf:
@@ -30,7 +30,7 @@ services:
     volumes:
       - ./app:/var/www
     networks:
-      - decathlon
+      - valoperf_network
 
   nginx-valoperf:
     build:
@@ -47,7 +47,7 @@ services:
     ports:
       - "8081:8081"
     networks:
-      - decathlon
+      - valoperf_network
       - adminer_database
 
   adminer:
